@@ -1,0 +1,16 @@
+# Curated rules for the 2018-standard build (tools/dict/build-2018.ts).
+# Columns (TAB-separated): action	word	params	source
+#   forbid  word   by=<2018 form>                     force-forbid a superseded spelling
+#   keep    word                                      veto an automatic forbid (word stays valid)
+#   reflag  word   accept=a,b;reject=c;analog=x       re-derive inflection flags so that the
+#                                                     listed forms are accepted / rejected
+#   add     word   accept=...;analog=...              add a word not found automatically
+# Sources refer to the numbered principles in the foreword of «Монгол хэлний
+# зөв бичих дүрмийн журамласан толь» (2018), pp. x–xiv.
+#
+# 1.12 Ethnonyms keep the reduced vowel before case endings.
+reflag	ойрад	accept=ойрадын;reject=ойрдын	1.12
+reflag	зүрчин	accept=зүрчиний;reject=зүрчний	1.12
+reflag	төвөд	accept=төвөдийн	1.12
+# 1.2 Newly standardised spellings whose old form differs in the first syllable.
+forbid	Түвд	by=Төвөд	1.2

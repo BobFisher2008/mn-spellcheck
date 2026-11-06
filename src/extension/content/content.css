@@ -1,0 +1,5 @@
+/* Injected into pages: only styles the extension's own highlight name. */
+::highlight(mn-spell-error) {
+  text-decoration: underline wavy #d93025;
+  text-decoration-skip-ink: none;
+}

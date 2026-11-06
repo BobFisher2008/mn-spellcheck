@@ -1,0 +1,19 @@
+{
+ "upstream": "dict-mn 2026.09.21",
+ "headwords_2018": 31090,
+ "rejected_by_upstream": 1096,
+ "forbidden_superseded": 3592,
+ "forbidden_exact_forms_marked_in_book": 28,
+ "derived_2018_counterparts_added": 3348,
+ "review_pairs_not_applied": 170,
+ "added_or_reflagged": 1097,
+ "verified_with_book_forms": 208,
+ "explicit_forms_added": 42,
+ "explicit_forms_forbidden": [
+  "ойрдын"
+ ],
+ "unresolved_after_retries": 0,
+ "forbidden_still_accepted": [],
+ "headwords_still_rejected": 0,
+ "headwords_still_rejected_sample": []
+}

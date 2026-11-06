@@ -1,0 +1,14 @@
+node_modules/
+dist/
+# Evaluation data extracted from the 2018 dictionary PDF: local use only,
+# redistribution rights unknown. Regenerate with tools/eval/extract_pdf_corpus.py
+eval-data/
+# Source PDF (third-party copyrighted book) and its plain-text export - keep out of version control
+*.pdf
+Mongol_zov_bichih_toli.txt
+# Emscripten / Hunspell build scratch
+wasm/.build/
+*.log
+
+# Backups from the 2026-11-06 repair of the unrelated "MnSpell" app (keep locally, do not commit)
+repair-backup-*/

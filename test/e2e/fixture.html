@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="mn">
+<head>
+  <meta charset="utf-8">
+  <title>mn-spell e2e fixture</title>
+  <style>
+    body { font: 16px/1.5 Arial, sans-serif; margin: 24px; }
+    #ce { border: 1px solid #999; padding: 8px; min-height: 80px; width: 600px; }
+    textarea { width: 600px; height: 120px; font: 16px/1.5 Arial, sans-serif; padding: 6px; }
+    input { width: 300px; font: 16px Arial, sans-serif; }
+  </style>
+</head>
+<body>
+  <!-- Gmail-like rich editor: same attributes as real Gmail's compose/reply body (checked 2026-11-06) -->
+  <div id="ce" contenteditable="true" role="textbox" aria-label="Message Body" g_editable="true" spellcheck="false"></div>
+  <p><textarea id="ta"></textarea></p>
+  <p><input id="tx" type="text"></p>
+  <p><input id="pw" type="password"></p>
+  <p><input id="otp" type="text" autocomplete="one-time-code"></p>
+  <div id="code" contenteditable="true" spellcheck="false"></div>
+  <script>
+    // Record every input event the page sees, like a real editor would.
+    window.__inputs = [];
+    document.addEventListener("input", (e) => window.__inputs.push({ id: e.target.id, type: e.inputType, trusted: e.isTrusted }), true);
+  </script>
+</body>
+</html>

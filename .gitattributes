@@ -1,0 +1,4 @@
+# Keep files byte-identical to what was built and tested (Hunspell .aff/.dic, test cases, sources).
+* text=auto eol=lf
+*.png binary
+*.ico binary

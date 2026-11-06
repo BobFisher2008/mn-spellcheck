@@ -1,0 +1,41 @@
+{
+  "name": "mn-spellcheck",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Mongolian (Cyrillic) spellchecker following the 2018 orthographic standard, for browsers (Chrome/Edge, Gmail, Outlook on the web) and Microsoft Word/Outlook add-ins; built on dict-mn and Hunspell.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "node build/build.mjs",
+    "build:extension": "node build/build.mjs extension",
+    "build:office": "node build/build.mjs office",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"test/unit/*.test.ts\"",
+    "test:engine": "node --test \"test/engine/*.test.ts\"",
+    "pretest:e2e": "node build/build.mjs",
+    "test:e2e": "node --test --test-concurrency=1 \"test/e2e/*.test.mjs\"",
+    "eval": "node tools/eval/eval_engine.ts",
+    "eval:compare": "node tools/eval/compare_dicts.ts",
+    "dict:2018": "node tools/dict/build-2018.ts",
+    "serve:office": "node build/serve-office.mjs",
+    "build:installer": "node build/build-installer.mjs",
+    "test:installer": "node --test test/installer/*.test.mjs",
+    "deploy:pages": "node build/deploy-pages.mjs",
+    "build:desktop": "node build/build-desktop.mjs",
+    "test:desktop": "node desktop/tests/parity.mjs desktop/tests/parity-cases.txt && node desktop/tests/parity.mjs test/rules/cases.tsv"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.3.7",
+    "@types/node": "^26.6.6",
+    "@types/office-js": "^1.0.616",
+    "esbuild": "^0.25.12",
+    "puppeteer-core": "^25.16.0",
+    "typescript": "5.9"
+  },
+  "dependencies": {
+    "@farscrl/hunspell-wasm": "1.0.1"
+  }
+}

@@ -1,0 +1,60 @@
+/* Styles inside the extension's shadow root (overlay + suggestion card). */
+:host { all: initial; }
+
+.mirror {
+  position: fixed;
+  margin: 0;
+  color: transparent;
+  background: transparent;
+  pointer-events: none;
+  overflow: hidden;
+  border-color: transparent;
+}
+.mirror .err {
+  text-decoration: underline wavy #d93025;
+  text-decoration-skip-ink: none;
+}
+
+.card {
+  position: fixed;
+  pointer-events: auto;
+  min-width: 160px;
+  max-width: 320px;
+  padding: 6px;
+  background: #fff;
+  color: #1f1f1f;
+  border: 1px solid #c4c7c5;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+  font: 14px/1.35 system-ui, "Segoe UI", Roboto, sans-serif;
+}
+.suggestions { display: flex; flex-direction: column; gap: 2px; }
+.none { padding: 4px 8px; color: #5f6368; }
+.actions {
+  display: flex;
+  gap: 4px;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid #e3e3e3;
+}
+button {
+  font: inherit;
+  cursor: pointer;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  padding: 4px 8px;
+}
+button.suggestion { font-weight: 600; color: #0b57d0; }
+button.secondary { font-size: 12px; color: #444746; }
+button:hover, button:focus-visible { background: #e8f0fe; outline: none; }
+
+@media (prefers-color-scheme: dark) {
+  .card { background: #2d2f31; color: #e3e3e3; border-color: #5f6368; }
+  button.suggestion { color: #a8c7fa; }
+  button.secondary { color: #c4c7c5; }
+  .actions { border-top-color: #444746; }
+  button:hover, button:focus-visible { background: #3c4043; }
+}

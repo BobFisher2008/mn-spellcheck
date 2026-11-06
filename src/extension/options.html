@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="mn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Монгол үг шалгагч</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <h1>Монгол үг шалгагч</h1>
+    <p class="sub">2018 оны журамласан толийн дагуу · dict-mn · бүрэн офлайн</p>
+
+    <section>
+      <label class="row"><input type="checkbox" id="enabled"> <span>Үг шалгахыг идэвхжүүлэх <small>Enable checking</small></span></label>
+      <label class="row"><input type="checkbox" id="ignoreUppercase"> <span>ТОМ үсгээр бичсэн үгийг алгасах <small>Ignore words in UPPERCASE (abbreviations)</small></span></label>
+      <label class="row" id="siteRow" hidden><input type="checkbox" id="siteEnabled"> <span>Энэ сайтад шалгах: <b id="siteName"></b> <small>Check on this site</small></span></label>
+    </section>
+
+    <section>
+      <h2>Ажиллах сайтууд <small>Where it runs</small></h2>
+      <p>Анхдагчаар зөвхөн Gmail болон Outlook (web) дээр ажиллана.
+        <small>By default only Gmail and Outlook on the web.</small></p>
+      <button id="allSites" type="button">Бүх сайтад зөвшөөрөх <small>Enable on all websites</small></button>
+      <button id="revokeAll" type="button" hidden>Бүх сайтын зөвшөөрлийг цуцлах <small>Revoke</small></button>
+      <p id="allSitesStatus" class="status"></p>
+    </section>
+
+    <section>
+      <h2>Хувийн толь <small>Personal dictionary</small></h2>
+      <form id="addForm" class="row">
+        <input id="newWord" placeholder="Үг нэмэх…" autocomplete="off" spellcheck="false" aria-label="Add word">
+        <button type="submit">Нэмэх</button>
+      </form>
+      <ul id="words"></ul>
+      <p id="emptyWords" class="status">Хоосон. <small>Empty.</small></p>
+    </section>
+
+    <section class="privacy">
+      <h2>Нууцлал <small>Privacy</small></h2>
+      <p>Бичвэрийг зөвхөн таны компьютер дээр шалгана. Сүлжээгээр юу ч илгээхгүй, хадгалахгүй.
+        Нууц үг, имэйл, утас, картын талбарыг огт уншихгүй.</p>
+      <p><small>All checking runs locally in your browser. No text is sent over the network or stored.
+        Password, e-mail, phone, card and one-time-code fields are never read. Only words you add to the
+        personal dictionary are saved (chrome.storage.local, this device only).</small></p>
+    </section>
+  </main>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+# Rule cases shared by src/core/rules.ts (test/unit/rules.test.ts) and desktop/src/Rules.cs (desktop/tests).
+# Columns (TAB): expect (flag|ok)  rule  text  [replacement]   - "␠" in the replacement stands for a space.
+# "flag": the rule must report a finding whose first replacement equals [replacement] (if given).
+# "ok":   the rule must report nothing for this text.
+# Owner review 2026-11-06 (toli.gov.mn, mongoltoli.mn): rules 3, 4 (бэ after в/м/н; л undecided; ф undecided -
+# the 2018 book writes «шкаф бэ?»), 5; repetition only for function words (content words are reduplicated on purpose);
+# repetition and capitalisation are suggestions/hints, not errors.
+
+# question-particle: юу/юү after a long vowel or diphthong, otherwise уу/үү, by vowel harmony
+ok	question-particle	Сайн байна уу?
+flag	question-particle	Сайн байна үү?	уу
+ok	question-particle	Сайн уу?
+ok	question-particle	Ширээ юү?
+flag	question-particle	Ширээ үү?	юү
+flag	question-particle	Ширээ юу?	юү
+ok	question-particle	Цай юу?
+flag	question-particle	Цай уу?	юу
+ok	question-particle	Ном уу?
+flag	question-particle	Ном үү?	уу
+ok	question-particle	Хүүхэд үү?
+flag	question-particle	Хүүхэд уу?	үү
+ok	question-particle	Мөнгө үү?
+ok	question-particle	Тийм үү?
+flag	question-particle	Тийм уу?	үү
+ok	question-particle	Жил үү?
+ok	question-particle	Чи ирэх үү, ирэхгүй юү?
+ok	question-particle	Чи юу хийж байна?
+ok	question-particle	Цай уу.
+ok	question-particle	Компьютер уу?
+
+# be-ve: бэ after в, м, н; вэ otherwise; nothing decided after л
+ok	be-ve	Чи хэн бэ?
+flag	be-ve	Чи хэн вэ?	бэ
+ok	be-ve	Энэ юу вэ?
+flag	be-ve	Энэ юу бэ?	вэ
+ok	be-ve	Хэд вэ?
+flag	be-ve	Хэд бэ?	вэ
+ok	be-ve	Энэ ном бэ?
+flag	be-ve	Энэ ном вэ?	бэ
+ok	be-ve	Хаана вэ?
+ok	be-ve	Ямар вэ?
+ok	be-ve	Ийм сул бэ?
+ok	be-ve	Ийм сул вэ?
+ok	be-ve	Энэ хэний шкаф бэ?
+ok	be-ve	Энэ хэний шкаф вэ?
+
+# repeated-word (hint)
+ok	repeated-word	Би ном ном уншлаа.
+ok	repeated-word	Том том толь.
+ok	repeated-word	Түргэн түргэн амьсгалах.
+ok	repeated-word	байн байн хөдлөх
+flag	repeated-word	Би энэ энэ номыг уншлаа.	энэ
+flag	repeated-word	Ном болон болон дэвтэр.	болон
+flag	repeated-word	Сайн байна байна.	байна
+ok	repeated-word	Би ном уншлаа.
+ok	repeated-word	Ном, ном бол мэдлэгийн булаг.
+ok	repeated-word	а а
+
+# space-before-punct / space-after-punct (suggestions)
+flag	space-before-punct	Улаанбаатар хотод ,маргааш очно.	,
+flag	space-after-punct	Улаанбаатар хотод,маргааш очно.	,␠
+flag	space-before-punct	Тэр ирлээ .	.
+flag	space-after-punct	Тэр ирлээ.Маргааш явна.	.␠
+ok	space-after-punct	Үнэ нь 3,5 сая төгрөг.
+ok	space-after-punct	Ц.Дамдинсүрэн бичжээ.
+ok	space-after-punct	г.м. зүйлс
+ok	space-before-punct	Тэгээд ...
+ok	space-before-punct	Тэр ирлээ.
+ok	space-before-punct	эхнэр ~ , чийг ~
+ok	space-after-punct	үгийн дунд ж,ч,ш-ийн ард
+
+# sentence-capital (suggestion)
+flag	sentence-capital	Тэр ирлээ. маргааш явна.	Маргааш
+flag	sentence-capital	манай компани шинэ эм гаргалаа.	Манай
+ok	sentence-capital	Тэр ирлээ. Маргааш явна.
+ok	sentence-capital	ном, дэвтэр, үзэг
+ok	sentence-capital	Хүнс, эм зэрэг бараа г.м. зүйлс байна.
+ok	sentence-capital	Ц. Дамдинсүрэн бичжээ.
+ok	sentence-capital	1. эм
+ok	sentence-capital	Тэр ирлээ... маргааш явна.
+ok	sentence-capital	зэрэг үгтэй адил. х гуалиг
+ok	sentence-capital	гэж бичнэ. бэлгэ- язгуур үндсэн
+ok	repeated-word	юм юм руу савчсан
+ok	repeated-word	зэрэг зэрэг унагах
