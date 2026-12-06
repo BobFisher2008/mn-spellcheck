@@ -42,6 +42,7 @@ them, or set `JAVA_HOME` / `ANDROID_HOME`). Gradle is downloaded by the wrapper 
 ```powershell
 npm run build:android            # -> dist/android/zov-biche-debug.apk
 npm run build:android:release    # -> dist/android/zov-biche-release(-unsigned).apk
+npm run release:android          # publish the signed APK to the public download page (below)
 ```
 
 Install on a phone: `adb install -r dist/android/zov-biche-debug.apk`, or copy the APK to the phone
@@ -51,7 +52,7 @@ and open it (allow "install unknown apps").
 `android/keystore.properties` (gitignored):
 
 ```
-storeFile=../zov-biche.jks
+storeFile=zov-biche.jks
 storePassword=...
 keyAlias=zov-biche
 keyPassword=...
@@ -60,6 +61,31 @@ keyPassword=...
 ```powershell
 keytool -genkeypair -v -keystore android/zov-biche.jks -alias zov-biche -keyalg RSA -keysize 2048 -validity 10000
 ```
+
+`storeFile` is relative to `android/`. **Keep a backup of `android/zov-biche.jks` and
+`android/keystore.properties` outside this repository** (both are gitignored). Phones only install an
+update signed with the same key. If the key is lost, users must uninstall the app, and lose their
+progress, before they can install a new version.
+
+## Download link (public)
+
+This repository is private, so the APK is published in the public repository
+[BobFisher2008/zov-biche-app](https://github.com/BobFisher2008/zov-biche-app), which holds only a
+download page and the releases:
+
+- Page: https://bobfisher2008.github.io/zov-biche-app/
+- Direct link (always the latest version):
+  https://github.com/BobFisher2008/zov-biche-app/releases/latest/download/zov-biche.apk
+
+To publish a new version, raise `versionCode` and `versionName` in `android/app/build.gradle.kts`,
+then:
+
+```powershell
+npm run release:android   # signed release build -> GitHub release v<versionName> with zov-biche.apk
+```
+
+The script (`build/publish-android.mjs`) refuses to publish without the keystore or with a version
+that is already released. It uses the `gh` CLI, which must be logged in.
 
 ## Tests
 

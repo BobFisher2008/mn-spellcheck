@@ -15,6 +15,7 @@
     "build:games": "node build/build.mjs games",
     "build:android": "node build/build-android.mjs",
     "build:android:release": "node build/build-android.mjs release",
+    "release:android": "node build/publish-android.mjs",
     "typecheck": "tsc --noEmit",
     "test": "node --test \"test/unit/*.test.ts\"",
     "test:engine": "node --test \"test/engine/*.test.ts\"",
