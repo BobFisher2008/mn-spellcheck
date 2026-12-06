@@ -32,6 +32,7 @@ Hunspell compiled to WebAssembly. Everything runs locally — no text leaves the
 npm install
 npm run build          # dist/extension, dist/office
 npm test; npm run test:engine; npm run test:e2e
+npm run test:games     # spelling games agree with the checker
 ```
 
 Load `dist/extension` via `chrome://extensions` → Developer mode → Load unpacked.
@@ -46,7 +47,7 @@ src/extension/   MV3: background (storage), offscreen (engine), content script, 
 src/office/      engine worker, Word task pane, Outlook task pane, XML manifests
 dictionaries/    dict-mn (unmodified, MPL-2.0) + supplement.dic (documented additions)
 tools/eval/      PDF corpus extraction, spylls baseline, engine evaluation (local data only)
-test/            unit, engine integration, real-browser e2e
+test/            unit, engine integration, real-browser e2e, games backtest
 ```
 
 ## Licences
