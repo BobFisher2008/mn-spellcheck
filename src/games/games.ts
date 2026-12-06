@@ -1,156 +1,169 @@
 /**
- * Spelling games page. All questions and answers come from bank.json, which
+ * Kids' spelling games (ages 3-8). All questions and answers come from bank.json, which
  * tools/games/build-bank.ts generates from the checker; nothing here decides what is correct.
+ * Rounds of 5; a wrong answer is greyed out and the child tries again; a star for each question
+ * answered right first time.
  */
-import type { Bank, ChoiceItem } from "../../tools/games/build-bank.ts";
+import type { Bank, GameId, Item } from "../../tools/games/build-bank.ts";
 
-type DrillId = "particle" | "beve" | "spelling";
-const DRILLS: { id: DrillId; name: string; desc: string }[] = [
-  { id: "particle", name: "уу, үү, юу, юү", desc: "Асуух сул үгийг зөв сонгох" },
-  { id: "beve", name: "бэ, вэ", desc: "«бэ», «вэ»-г зөв сонгох" },
-  { id: "spelling", name: "Зөв бичлэг", desc: "Зөв бичигдсэн үгийг олох" },
+export const GAMES: { id: GameId; age: "young" | "older"; icon: string; name: string; desc: string; ask: string }[] = [
+  { id: "match", age: "young", icon: "🐶", name: "Зураг, үг", desc: "Зурагт тохирох үгийг ол", ask: "Энэ юу вэ?" },
+  { id: "letter", age: "young", icon: "🔤", name: "Эхний үсэг", desc: "Эхний үсгийг ол", ask: "Ямар үсгээр эхэлдэг вэ?" },
+  { id: "spelling", age: "older", icon: "✏️", name: "Зөв бичлэг", desc: "Зөв бичсэн үгийг ол", ask: "Аль нь зөв бэ?" },
+  { id: "particle", age: "older", icon: "❓", name: "уу, үү", desc: "Асуултаа зөв дуусга", ask: "" },
+  { id: "beve", age: "older", icon: "💬", name: "бэ, вэ", desc: "Асуултаа зөв дуусга", ask: "" },
 ];
-const ROUND = 10;
-const STORE = "mn-spellcheck-games-v1";
+export const PRAISE = ["Гайхалтай!", "Сайн байна!", "Ёстой мундаг!", "Зөв!"];
+export const TRY_AGAIN = "Дахиад оролдоорой!";
+const ROUND = 5;
+const STORE = "mn-spellcheck-kids-v1";
+const NEXT_DELAY = 1300;
 
-const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
-const best: Partial<Record<DrillId, number>> = (() => {
+const $ = (id: string) => document.getElementById(id)!;
+const best: Partial<Record<GameId, number>> = (() => {
   try { return JSON.parse(localStorage.getItem(STORE) ?? "{}"); } catch { return {}; }
 })();
 const saveBest = () => { try { localStorage.setItem(STORE, JSON.stringify(best)); } catch { /* private mode */ } };
-
-function shuffle<T>(arr: T[]): T[] {
+const shuffle = <T>(arr: T[]): T[] => {
   const a = arr.slice();
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j]!, a[i]!];
-  }
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j]!, a[i]!]; }
   return a;
-}
+};
+const starText = (n: number) => "⭐".repeat(n) || "☆";
 
 let bank: Bank;
-let drill: DrillId = "particle";
-let items: ChoiceItem[] = [];
+let game = GAMES[0]!;
+let items: Item[] = [];
 let index = 0;
-let score = 0;
-let answered = false;
+let stars = 0;
+let missed = false;
+let locked = false;
+let timer = 0;
 
-function show(section: "home" | "play" | "done") {
-  for (const s of ["home", "play", "done"]) $(s).hidden = s !== section;
+function show(id: "home" | "play" | "done") {
+  for (const s of ["home", "play", "done"]) $(s).hidden = s !== id;
   window.scrollTo(0, 0);
 }
 
 function renderHome() {
-  const cards = $("cards");
-  cards.replaceChildren(...DRILLS.map((d) => {
-    const b = document.createElement("button");
-    b.className = "card";
-    const b0 = best[d.id];
-    b.innerHTML = `<span><h2></h2><p></p></span><span class="best"></span>`;
-    b.querySelector("h2")!.textContent = d.name;
-    b.querySelector("p")!.textContent = d.desc;
-    b.querySelector(".best")!.textContent = b0 === undefined ? `${bank[d.id].length} асуулт` : `Шилдэг: ${b0}/${ROUND}`;
-    b.addEventListener("click", () => start(d.id));
-    return b;
-  }));
+  clearTimeout(timer);
+  for (const age of ["young", "older"] as const) {
+    $(age).replaceChildren(...GAMES.filter((g) => g.age === age).map((g) => {
+      const b = document.createElement("button");
+      b.className = "card";
+      b.innerHTML = `<span class="ic" aria-hidden="true"></span><span><b></b><small></small></span><span class="best"></span>`;
+      b.querySelector(".ic")!.textContent = g.icon;
+      b.querySelector("b")!.textContent = g.name;
+      b.querySelector("small")!.textContent = g.desc;
+      const n = best[g.id];
+      b.querySelector(".best")!.textContent = n === undefined ? "" : `${starText(n)}`;
+      b.addEventListener("click", () => start(g));
+      return b;
+    }));
+  }
   show("home");
 }
 
-function start(id: DrillId) {
-  drill = id;
-  items = shuffle(bank[id]).slice(0, ROUND);
+function start(g: (typeof GAMES)[number]) {
+  game = g;
+  items = shuffle(bank.games[g.id]).slice(0, ROUND);
   index = 0;
-  score = 0;
-  $("drill-name").textContent = DRILLS.find((d) => d.id === id)!.name;
+  stars = 0;
   show("play");
   renderQuestion();
 }
 
-function renderPrompt(item: ChoiceItem, filled?: string) {
-  const p = $("prompt");
-  p.replaceChildren();
-  const [before, after] = item.prompt.includes("___") ? item.prompt.split("___") : [item.prompt, ""];
-  p.append(before!);
-  if (item.prompt.includes("___")) {
-    const blank = document.createElement("span");
-    blank.className = filled ? "blank ok" : "blank";
-    blank.textContent = filled ?? " ";
-    p.append(blank, after!);
-  }
+function renderDots() {
+  $("dots").replaceChildren(...items.map((_, i) => {
+    const d = document.createElement("i");
+    if (i < index) d.className = "done";
+    else if (i === index) d.className = "now";
+    return d;
+  }));
+}
+
+function renderAsk(item: Item, filled: boolean) {
+  const q = $("q");
+  q.replaceChildren();
+  if (!item.prompt) { q.textContent = game.ask; return; }
+  const [before, after] = item.prompt.split("___");
+  const gap = document.createElement("span");
+  gap.className = filled ? "gap filled" : "gap";
+  gap.textContent = filled ? item.answer : " ";
+  q.append(before!, gap, after!);
 }
 
 function renderQuestion() {
   const item = items[index]!;
-  answered = false;
-  $("counter").textContent = `Асуулт ${index + 1}/${items.length}`;
-  $("progress").style.width = `${(100 * index) / items.length}%`;
-  renderPrompt(item);
-  const opts = drill === "spelling" ? shuffle(item.options) : item.options;
-  $("options").replaceChildren(...opts.map((o, i) => {
+  missed = false;
+  locked = false;
+  renderDots();
+  const pic = $("pic");
+  pic.classList.remove("cheer");
+  pic.textContent = item.emoji;
+  pic.setAttribute("aria-label", item.word);
+  renderAsk(item, false);
+  const say = $("say");
+  say.textContent = "";
+  say.className = "say";
+  $("opts").replaceChildren(...shuffle(item.options).map((o) => {
     const b = document.createElement("button");
     b.className = "opt";
-    b.dataset.value = o;
-    b.innerHTML = `<kbd></kbd><span></span>`;
-    b.querySelector("kbd")!.textContent = String(i + 1);
-    b.querySelector("span")!.textContent = o;
-    b.addEventListener("click", () => answer(o));
+    b.textContent = o;
+    b.addEventListener("click", () => choose(b, o));
     return b;
   }));
-  $("feedback").replaceChildren();
-  $("next").hidden = true;
 }
 
-function answer(choice: string) {
-  if (answered) return;
-  answered = true;
+function choose(button: HTMLButtonElement, value: string) {
+  if (locked) return;
   const item = items[index]!;
-  const right = choice === item.answer;
-  if (right) score++;
-  for (const b of $("options").querySelectorAll<HTMLButtonElement>(".opt")) {
-    b.disabled = true;
-    if (b.dataset.value === item.answer) b.classList.add("ok");
-    else if (b.dataset.value === choice) b.classList.add("err");
+  const say = $("say");
+  if (value !== item.answer) {
+    missed = true;
+    button.disabled = true;
+    button.classList.add("no");
+    say.textContent = `${TRY_AGAIN} 💪`;
+    say.className = "say no";
+    return;
   }
-  renderPrompt(item, item.answer);
-  const fb = $("feedback");
-  const head = document.createElement("b");
-  head.className = right ? "ok" : "err";
-  head.textContent = right ? "Зөв!" : `Буруу. Зөв хариулт: «${item.answer}»`;
-  const why = document.createElement("p");
-  why.textContent = item.why;
-  fb.replaceChildren(head, why);
-  const next = $<HTMLButtonElement>("next");
-  next.textContent = index + 1 < items.length ? "Дараах" : "Дүн харах";
-  next.hidden = false;
-  next.focus();
+  locked = true;
+  if (!missed) stars++;
+  button.classList.add("ok");
+  for (const b of $("opts").querySelectorAll<HTMLButtonElement>(".opt")) b.disabled = true;
+  renderAsk(item, true);
+  $("pic").classList.add("cheer");
+  say.textContent = `${PRAISE[Math.floor(Math.random() * PRAISE.length)]} ${missed ? "👍" : "⭐"}`;
+  say.className = "say ok";
+  timer = window.setTimeout(next, NEXT_DELAY);
 }
 
-function nextQuestion() {
-  if (index + 1 < items.length) { index++; renderQuestion(); return; }
-  $("progress").style.width = "100%";
-  const prev = best[drill];
-  if (prev === undefined || score > prev) { best[drill] = score; saveBest(); }
-  $("score").textContent = `${score}/${items.length}`;
-  $("score-note").textContent = score === items.length ? "Бүгдийг зөв хариуллаа!"
-    : prev !== undefined && score > prev ? "Шинэ шилдэг оноо!"
-    : `Шилдэг оноо: ${best[drill]}/${items.length}`;
+function next() {
+  if (++index < items.length) { renderQuestion(); return; }
+  const prev = best[game.id];
+  if (prev === undefined || stars > prev) { best[game.id] = stars; saveBest(); }
+  const row = $("stars");
+  row.replaceChildren(...items.map((_, i) => {
+    const s = document.createElement("span");
+    s.textContent = "⭐";
+    if (i >= stars) s.className = "off";
+    return s;
+  }));
+  row.setAttribute("aria-label", `${stars} / ${items.length}`);
+  $("msg").textContent = stars === items.length ? "Бүгд зөв! Чи ёстой мундаг!" : stars >= 3 ? "Сайн байна!" : "Дахиад тоглоод үзье!";
   show("done");
-  $("again").focus();
 }
 
-$("next").addEventListener("click", nextQuestion);
-$("again").addEventListener("click", () => start(drill));
+$("quit").addEventListener("click", renderHome);
+$("again").addEventListener("click", () => start(game));
 $("menu").addEventListener("click", renderHome);
-document.addEventListener("keydown", (e) => {
-  if ($("play").hidden || e.ctrlKey || e.metaKey || e.altKey) return;
-  const n = Number(e.key);
-  if (!answered && n >= 1) {
-    const b = $("options").querySelectorAll<HTMLButtonElement>(".opt")[n - 1];
-    if (b) { e.preventDefault(); b.click(); }
-  }
-});
 
 fetch("bank.json")
   .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json() as Promise<Bank>; })
-  .then((b) => { bank = b; renderHome(); })
+  .then((b) => {
+    bank = b;
+    $("rule-particle").textContent = b.rules.particle;
+    $("rule-beve").textContent = b.rules.beve;
+    renderHome();
+  })
   .catch(() => { $("load-error").hidden = false; });

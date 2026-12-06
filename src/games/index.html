@@ -3,87 +3,129 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Зөв бичих дасгал · Монгол үг шалгагч</title>
-  <meta name="description" content="Асуух сул үг (уу, үү, юу, юү, бэ, вэ) болон зөв бичлэгийн дасгал. Хариулт бүрийг Монгол үг шалгагчийн дүрэм, 2018 оны журамласан толиор шалгасан.">
+  <title>Зөв бичье! · Монгол үг шалгагч</title>
+  <meta name="description" content="3–8 настай хүүхдэд зориулсан зөв бичих тоглоом. Хариулт бүрийг Монгол үг шалгагчийн дүрэм, 2018 оны журамласан толиор шалгасан.">
   <link rel="icon" href="../icons/icon32.png">
   <style>
-    :root { --bg: #fbfbfa; --fg: #1d1d1b; --muted: #5d5d58; --line: #e4e3df; --card: #ffffff; --accent: #173f87; --accent-fg: #ffffff; --ok: #1e7a3c; --err: #c5221f; --ok-bg: #e7f4ea; --err-bg: #fce8e6; }
-    @media (prefers-color-scheme: dark) {
-      :root { --bg: #161615; --fg: #ecebe7; --muted: #a8a7a1; --line: #2f2f2c; --card: #1f1f1d; --accent: #8fb0ef; --accent-fg: #0d1a33; --ok: #81c995; --err: #f28b82; --ok-bg: #1b2e21; --err-bg: #3a1f1d; }
-    }
-    * { box-sizing: border-box; }
-    body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.55 "Segoe UI", system-ui, -apple-system, sans-serif; }
-    main { max-width: 640px; margin: 0 auto; padding: 32px 16px 56px; }
-    a { color: var(--accent); }
-    .back { font-size: 14px; }
-    h1 { font-size: 28px; margin: 8px 0 0; letter-spacing: -0.01em; }
-    .lede { color: var(--muted); margin: 4px 0 24px; }
+    /*
+      VOICE   cheerful, calm, one thing at a time: a picture book for ages 3-8
+      IDEA    flash cards: one big picture card, big answer buttons under it
+      PICTURE the emoji itself, large on a white card
+      COLOUR  sky ground, sunny yellow band, blue buttons, green for right, soft red for "try again"
+      TYPE    system sans (full Mongolian Cyrillic on Android), 4 sizes; LAYOUT one column, thumb-reachable
+    */
+    :root { --bg: #eaf6ff; --band: #ffd23f; --band-ink: #1b2a41; --ink: #1b2a41; --muted: #52627a; --card: #ffffff; --line: #cfe3f5;
+      --blue: #2f80ed; --blue-ink: #ffffff; --ok: #138a52; --ok-bg: #dbf5e7; --no: #c9353a; --no-bg: #fde3e4; --star: #f5b400; color-scheme: light; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme=light]) { --bg: #0f1b2d; --band: #ffd23f; --band-ink: #1b2a41; --ink: #eaf2ff; --muted: #a3b3cc; --card: #182840; --line: #2a3d5c;
+      --blue: #7fb2ff; --blue-ink: #0b1a33; --ok: #6fdba3; --ok-bg: #143628; --no: #ff8a8e; --no-bg: #3d1d22; --star: #ffd23f; color-scheme: dark; } }
+    :root[data-theme=dark] { --bg: #0f1b2d; --band: #ffd23f; --band-ink: #1b2a41; --ink: #eaf2ff; --muted: #a3b3cc; --card: #182840; --line: #2a3d5c;
+      --blue: #7fb2ff; --blue-ink: #0b1a33; --ok: #6fdba3; --ok-bg: #143628; --no: #ff8a8e; --no-bg: #3d1d22; --star: #ffd23f; color-scheme: dark; }
+    * { box-sizing: border-box; min-width: 0; -webkit-tap-highlight-color: transparent; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 18px/1.45 Roboto, "Segoe UI", system-ui, -apple-system, sans-serif; overflow-x: clip; }
+    button { font: inherit; color: inherit; touch-action: manipulation; user-select: none; -webkit-user-select: none; cursor: pointer; }
+    a { color: var(--blue); }
+    .band { background: var(--band); color: var(--band-ink); padding: 20px max(5vw, 16px) 24px; }
+    .band a { color: var(--band-ink); font-size: 15px; }
+    .band h1 { font-size: clamp(36px, 10vw, 52px); line-height: 1.05; margin: 10px 0 4px; }
+    .band p { margin: 0; font-size: 18px; }
+    .pics { font-size: 30px; letter-spacing: 6px; margin-top: 8px; }
+    main { max-width: 620px; margin: 0 auto; padding: 8px 16px 48px; }
+    h2 { font-size: 22px; margin: 24px 4px 10px; }
     .cards { display: grid; gap: 12px; }
-    .card { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; text-align: left; font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; cursor: pointer; }
-    .card:hover, .card:focus-visible { border-color: var(--accent); outline: none; }
-    .card h2 { margin: 0; font-size: 18px; }
-    .card p { margin: 2px 0 0; color: var(--muted); font-size: 14.5px; }
-    .best { color: var(--muted); font-size: 13px; white-space: nowrap; }
-    .bar { display: flex; justify-content: space-between; color: var(--muted); font-size: 14px; margin-bottom: 10px; }
-    .progress { height: 4px; background: var(--line); border-radius: 2px; margin-bottom: 24px; overflow: hidden; }
-    .progress div { height: 100%; background: var(--accent); transition: width .2s; }
-    .prompt { font-size: 26px; font-weight: 600; margin: 0 0 20px; }
-    .blank { display: inline-block; min-width: 2.2em; border-bottom: 3px solid var(--accent); text-align: center; }
-    .blank.ok { color: var(--ok); border-color: var(--ok); }
-    .options { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); }
-    .opt { font: inherit; font-size: 20px; padding: 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--fg); cursor: pointer; }
-    .opt:hover:not(:disabled) { border-color: var(--accent); }
+    .card { display: grid; grid-template-columns: 64px 1fr auto; align-items: center; gap: 14px; width: 100%; min-height: 88px; text-align: left; background: var(--card); border: 2px solid var(--line); border-radius: 20px; padding: 12px 16px; }
+    .card:active { transform: scale(.98); }
+    .card:focus-visible, .opt:focus-visible, .btn:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+    .card .ic { font-size: 44px; text-align: center; }
+    .card b { display: block; font-size: 22px; }
+    .card small { color: var(--muted); font-size: 16px; }
+    .card .best { font-size: 16px; color: var(--star); white-space: nowrap; }
+    .parents { margin-top: 32px; background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 4px 16px; font-size: 16px; }
+    .parents summary { cursor: pointer; padding: 12px 0; font-weight: 600; min-height: 44px; }
+    .parents p, .parents li { color: var(--muted); }
+    .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0 8px; }
+    .back { min-height: 48px; padding: 0 16px; border-radius: 24px; border: 2px solid var(--line); background: var(--card); font-size: 17px; }
+    .dots { display: flex; gap: 8px; }
+    .dots i { width: 16px; height: 16px; border-radius: 50%; background: var(--line); }
+    .dots i.done { background: var(--star); }
+    .dots i.now { background: var(--blue); }
+    .pic { margin: 10px auto 16px; width: min(64vw, 240px); aspect-ratio: 1; display: grid; place-items: center; background: var(--card); border-radius: 32px; border: 2px solid var(--line); font-size: min(34vw, 132px); line-height: 1; }
+    .q { text-align: center; font-size: clamp(26px, 7vw, 32px); font-weight: 700; margin: 0 0 18px; }
+    .gap { display: inline-block; min-width: 1.8em; border-bottom: 4px solid var(--blue); }
+    .gap.filled { color: var(--ok); border-color: var(--ok); }
+    .opts { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
+    .opt { min-height: 80px; border-radius: 20px; border: 3px solid var(--line); background: var(--card); font-size: clamp(26px, 7.5vw, 34px); font-weight: 700; padding: 8px; }
+    .opt:active:not(:disabled) { transform: scale(.97); }
+    .opt.ok { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); }
+    .opt.no { border-color: var(--no); background: var(--no-bg); color: var(--no); opacity: .7; }
     .opt:disabled { cursor: default; }
-    .opt.ok { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); font-weight: 600; }
-    .opt.err { border-color: var(--err); background: var(--err-bg); color: var(--err); text-decoration: line-through; }
-    .opt kbd { font: 12px ui-monospace, monospace; color: var(--muted); margin-right: 6px; }
-    .feedback { min-height: 5.5em; margin: 18px 0 8px; }
-    .feedback b.ok { color: var(--ok); }
-    .feedback b.err { color: var(--err); }
-    .feedback p { margin: 4px 0; color: var(--muted); font-size: 14.5px; }
-    .btn { font: inherit; font-weight: 600; padding: 10px 18px; border-radius: 8px; border: 0; background: var(--accent); color: var(--accent-fg); cursor: pointer; }
-    .btn.secondary { background: transparent; color: var(--accent); border: 1px solid var(--line); }
-    .score { font-size: 44px; font-weight: 700; margin: 8px 0; }
-    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
-    footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+    .say { min-height: 64px; text-align: center; font-size: 26px; font-weight: 700; margin: 18px 0 0; }
+    .say.ok { color: var(--ok); }
+    .say.no { color: var(--no); }
+    .stars { text-align: center; font-size: clamp(40px, 13vw, 60px); letter-spacing: 4px; margin: 24px 0 8px; }
+    .stars .off { filter: grayscale(1); opacity: .3; }
+    .msg { text-align: center; font-size: 26px; font-weight: 700; margin: 0 0 24px; }
+    .actions { display: grid; gap: 12px; }
+    .btn { min-height: 64px; border-radius: 20px; border: 0; background: var(--blue); color: var(--blue-ink); font-size: 22px; font-weight: 700; }
+    .btn.alt { background: var(--card); color: var(--ink); border: 2px solid var(--line); }
+    footer { margin-top: 20px; color: var(--muted); font-size: 14px; }
     [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: no-preference) {
+      .opt.no { animation: shake .35s; }
+      .opt.ok, .pic.cheer { animation: pop .4s; }
+      @keyframes shake { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+      @keyframes pop { 50% { transform: scale(1.08); } }
+    }
   </style>
 </head>
 <body>
-<main>
-  <a class="back" href="../">← Монгол үг шалгагч</a>
+<section id="home">
+  <div class="band">
+    <a href="../">← Монгол үг шалгагч</a>
+    <h1>Зөв бичье!</h1>
+    <p>Зургийг хараад зөв хариултаа сонгоорой.</p>
+    <div class="pics" aria-hidden="true">🐶🍎🐱🚲🌈</div>
+  </div>
+  <main>
+    <h2>3–5 настай</h2>
+    <div class="cards" id="young"></div>
+    <h2>6–8 настай</h2>
+    <div class="cards" id="older"></div>
+    <p id="load-error" hidden>Тоглоомыг ачаалж чадсангүй. Хуудсаа дахин ачаална уу.</p>
 
-  <section id="home">
-    <h1>Зөв бичих дасгал</h1>
-    <p class="lede">Хариулт бүрийг Монгол үг шалгагчийн дүрэм, 2018 оны журамласан толиор шалгасан ·
-      <span lang="en">Spelling practice, every answer checked by the Mongolian spellchecker</span></p>
-    <div class="cards" id="cards"></div>
-    <p id="load-error" class="lede" hidden>Дасгалыг ачаалж чадсангүй. Хуудсаа дахин ачаална уу.</p>
-  </section>
+    <details class="parents">
+      <summary>Эцэг эх, багш нарт</summary>
+      <p>Хүүхэд 5 асуулттай тойргоор тоглоно. Эхний оролдлогоор зөв хариулбал од авна, буруу бол дахин оролдоно.</p>
+      <p>Хариулт бүрийг Монгол үг шалгагчийн дүрэм, 2018 оны журамласан толиор шалгасан. Тоглоомын дүрэм:</p>
+      <ul>
+        <li id="rule-particle"></li>
+        <li id="rule-beve"></li>
+      </ul>
+      <p>Дуу авиа байхгүй. Бага насны хүүхэдтэй хамт уншаарай. Оноо зөвхөн энэ төхөөрөмж дээр хадгалагдана.</p>
+      <p lang="en">Spelling games for ages 3–8. Every answer is checked by the Mongolian spellchecker. No sound; stars are kept on this device only.</p>
+      <footer>Толь: dict-mn (MPL-2.0)-ийг 2018 оны журамласан толийн дагуу тохируулсан. <a href="licenses/THIRD_PARTY_NOTICES.md">Лицензүүд</a></footer>
+    </details>
+  </main>
+</section>
 
-  <section id="play" hidden>
-    <div class="bar"><span id="drill-name"></span><span id="counter"></span></div>
-    <div class="progress"><div id="progress"></div></div>
-    <p class="prompt" id="prompt"></p>
-    <div class="options" id="options"></div>
-    <div class="feedback" id="feedback" aria-live="polite"></div>
-    <button class="btn" id="next" hidden>Дараах</button>
-  </section>
+<main id="play" hidden>
+  <div class="top">
+    <button class="back" id="quit">← Буцах</button>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+  </div>
+  <div class="pic" id="pic" role="img"></div>
+  <p class="q" id="q"></p>
+  <div class="opts" id="opts"></div>
+  <p class="say" id="say" aria-live="polite"></p>
+</main>
 
-  <section id="done" hidden>
-    <h1>Дүн</h1>
-    <p class="score" id="score"></p>
-    <p class="lede" id="score-note"></p>
-    <div class="actions">
-      <button class="btn" id="again">Дахин тоглох</button>
-      <button class="btn secondary" id="menu">Бүх дасгал</button>
-    </div>
-  </section>
-
-  <footer>
-    Үг, хариулт: dict-mn (MPL-2.0)-ийг 2018 оны журамласан толийн дагуу тохируулсан толь, Монгол үг шалгагчийн дүрэм.
-    Оноо зөвхөн энэ төхөөрөмж дээр хадгалагдана. <a href="licenses/THIRD_PARTY_NOTICES.md">Лицензүүд</a>
-  </footer>
+<main id="done" hidden>
+  <div class="stars" id="stars"></div>
+  <p class="msg" id="msg"></p>
+  <div class="actions">
+    <button class="btn" id="again">Дахин тоглох</button>
+    <button class="btn alt" id="menu">Тоглоом сонгох</button>
+  </div>
 </main>
 <script type="module" src="games.js"></script>
 </body>

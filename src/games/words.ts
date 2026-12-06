@@ -1,16 +1,26 @@
 /**
- * Everyday words the spelling games ask about. Only the words are chosen by hand: every answer
+ * Words the kids' spelling games use, each with an emoji picture (games are for ages 3-8, so
+ * every question shows a picture). Only the words and pictures are chosen by hand: every answer
  * comes from the checker (tools/games/build-bank.ts), and test/games/bank.test.ts fails if the
  * dictionary rejects a word here. Words the rules leave undecided (бэ/вэ after л or ь, mixed
  * vowel harmony) are dropped from that game automatically.
+ *
+ * Pictures are standard emoji that Android, iOS and Windows all draw; one word per picture.
  */
-export const WORDS: readonly string[] = `
-ном гэр хүүхэд ээж аав ах эгч дүү найз багш сурагч сургууль хот гудамж машин морь үхэр хонь ямаа
-тэмээ нохой муур ширээ сандал цонх хаалга цай сүү мах талх ус ой уул гол нуур тэнгэр нар сар од
-бороо цас салхи өдөр шөнө өглөө орой жил цаг мөнгө дэлгүүр эмч эмнэлэг хувцас гутал малгай цүнх
-үзэг дэвтэр харандаа утас хоол будаа алим жимс ногоо байшин өрөө зураг дуу бүжиг тоглоом бөмбөг
-дугуй онгоц зам гүүр цэцэг мод өвс чулуу элс далай арал улс хүн охин хүү өвөө эмээ хөл гар нүд чих
-хамар ам шүд үс толгой зүрх сонин кино дэлгэц тэрэг хувин аяга таваг халбага сэрээ хутга ор хөнжил
-дэр толь самбар шал хана дээвэр тариа гурил өндөг бяслаг тос давс чихэр бялуу шүүс айраг тараг хаан
-баатар цэрэг тариачин малчин жолооч тогооч зохиолч хөгжим
-`.trim().split(/\s+/);
+export interface GameWord { word: string; emoji: string }
+
+const LIST = `
+нохой 🐶|муур 🐱|морь 🐴|үхэр 🐄|хонь 🐑|ямаа 🐐|тэмээ 🐫|гахай 🐷|тахиа 🐔|туулай 🐰|баавгай 🐻|
+арслан 🦁|бар 🐯|заан 🐘|мэлхий 🐸|загас 🐟|шувуу 🐦|могой 🐍|хулгана 🐭|чоно 🐺|үнэг 🦊|сармагчин 🐒|
+эрвээхэй 🦋|зөгий 🐝|хавч 🦀|хясаа 🐚|алим 🍎|гадил 🍌|жүрж 🍊|тарвас 🍉|гүзээлзгэнэ 🍓|лууван 🥕|
+талх 🍞|сүү 🥛|бялуу 🍰|чихэр 🍬|шоколад 🍫|өндөг 🥚|бяслаг 🧀|цай 🍵|нар ☀️|сар 🌙|од ⭐|бороо 🌧️|
+цас ❄️|үүл ☁️|солонго 🌈|цэцэг 🌸|сарнай 🌹|навч 🍃|мод 🌳|уул ⛰️|далай 🌊|гал 🔥|ус 💧|байшин 🏠|
+машин 🚗|онгоц ✈️|дугуй 🚲|бөмбөг ⚽|бөмбөлөг 🎈|бэлэг 🎁|ном 📖|харандаа ✏️|цүнх 🎒|малгай 🧢|
+гутал 👟|оймс 🧦|цаг ⏰|утас 📱|түлхүүр 🔑|хайч ✂️|аяга ☕|халбага 🥄|ор 🛏️|нүд 👁️|чих 👂|хамар 👃|
+шүд 🦷|зүрх ❤️|гар ✋|хөл 🦶|хүүхэд 🧒|ээж 👩|аав 👨|эмээ 👵|өвөө 👴|хүү 👦|охин 👧
+`;
+
+export const WORDS: readonly GameWord[] = LIST.split("|").map((s) => s.trim()).filter(Boolean).map((s) => {
+  const [word, emoji] = s.split(" ");
+  return { word: word!, emoji: emoji! };
+});
