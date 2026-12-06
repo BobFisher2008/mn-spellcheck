@@ -12,6 +12,7 @@
     "build": "node build/build.mjs",
     "build:extension": "node build/build.mjs extension",
     "build:office": "node build/build.mjs office",
+    "build:games": "node build/build.mjs games",
     "typecheck": "tsc --noEmit",
     "test": "node --test \"test/unit/*.test.ts\"",
     "test:engine": "node --test \"test/engine/*.test.ts\"",

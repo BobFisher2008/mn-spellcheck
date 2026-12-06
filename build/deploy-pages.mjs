@@ -4,8 +4,8 @@
 //   node build/deploy-pages.mjs [--repo owner/name] [--dry-run]
 //
 // What gets published (public!): the BUILT add-in only — dist/office without source
-// maps, a landing page, the two manifests and the Windows installer configured for
-// this site. Source code is not pushed. Text checked by users never reaches the site.
+// maps, a landing page, the two manifests, the Windows installer configured for
+// this site, and the spelling games at /games/. Source code is not pushed. Text checked by users never reaches the site.
 import { spawnSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -50,6 +50,10 @@ const copy = (from, to) => {
   }
 };
 copy(join(ROOT, "dist", "office"), site);
+// Spelling games at /games/ (each deploy replaces the whole site, so they must be built here too)
+sh(process.execPath, [join(ROOT, "build", "build.mjs"), "games"], { stdio: "inherit" });
+mkdirSync(join(site, "games"), { recursive: true });
+copy(join(ROOT, "dist", "games"), join(site, "games"));
 writeFileSync(join(site, ".nojekyll"), ""); // serve files as-is
 console.log(`site assembled in ${site}`);
 if (dryRun) process.exit(0);
@@ -87,7 +91,7 @@ for (;;) {
   if (Date.now() > deadline) throw new Error("timed out waiting for GitHub Pages");
   await new Promise((res) => setTimeout(res, 10_000));
 }
-for (const p of ["/", "/word/taskpane.html", "/dict/mn_MN.dic.gz", "/manifests/manifest-word.xml"]) {
+for (const p of ["/", "/word/taskpane.html", "/dict/mn_MN.dic.gz", "/manifests/manifest-word.xml", "/games/", "/games/bank.json"]) {
   let ok = false;
   for (let i = 0; i < 30 && !ok; i++) {
     ok = (await fetch(base + p, { method: "HEAD" }).catch(() => null))?.ok ?? false;
