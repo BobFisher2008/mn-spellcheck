@@ -87,6 +87,27 @@ npm run release:android   # signed release build -> GitHub release v<versionName
 The script (`build/publish-android.mjs`) refuses to publish without the keystore or with a version
 that is already released. It uses the `gh` CLI, which must be logged in.
 
+## Web app: save from a link (no APK)
+
+The same game page is also a web app (like an installable "Pandas drills"-style page): a manifest,
+icons (`src/games/pwa/`) and a service worker that keeps an offline copy of every file. Open
+https://bobfisher2008.github.io/zov-biche-app/app/ once with internet, then save it:
+
+- Android (Chrome): ⋮ menu → "Add to Home screen" / "Install app" (the game also shows a 📲 button
+  when Chrome offers to install it).
+- iPhone (Safari): Share → "Add to Home Screen".
+
+After that it opens from the home screen and plays with no internet. Progress stays in that browser
+on that phone (separate from the Android app's).
+
+```powershell
+npm run publish:web       # build the page, copy it to app/ of the public repository, push
+```
+
+`build/build.mjs games` writes `sw.js` with a hash of the built files as its version, so phones replace
+their copy the next time the game is opened online; nothing to bump by hand. In the Android app
+(file://) neither the manifest nor the service worker is used.
+
 ## Tests
 
 ```powershell

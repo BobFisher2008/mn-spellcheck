@@ -420,6 +420,28 @@ window.mnKidsBack = () => {
 // In the Android app (its WebView adds MnKidsApp to the user agent) the link back to the web site is hidden
 if (/MnKidsApp/.test(navigator.userAgent) || new URLSearchParams(location.search).has("app")) document.documentElement.classList.add("app");
 
+// Web app (the page opened from a link): an offline copy (sw.js), and a "save to phone" button
+// where the browser offers to install it (Chrome on Android). Not in the Android app (file://).
+type InstallPrompt = Event & { prompt(): Promise<unknown> };
+let installPrompt: InstallPrompt | null = null;
+const installButtons = () => document.querySelectorAll<HTMLButtonElement>(".install");
+const showInstall = (on: boolean) => installButtons().forEach((b) => { b.hidden = !on; });
+if (/^https?:$/.test(location.protocol) && !document.documentElement.classList.contains("app")) {
+  // The manifest is linked here, not in the HTML: from file:// the browser refuses to load it and logs errors
+  const link = el("link");
+  Object.assign(link, { rel: "manifest", href: "manifest.webmanifest" });
+  document.head.append(link);
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => { /* no offline copy: the page still works online */ });
+}
+addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installPrompt = e as InstallPrompt; showInstall(true); });
+addEventListener("appinstalled", () => { installPrompt = null; showInstall(false); });
+installButtons().forEach((b) => b.addEventListener("click", () => {
+  if (!installPrompt) return;
+  void installPrompt.prompt();
+  installPrompt = null;
+  showInstall(false);
+}));
+
 if (window.MN_KIDS_BANK) {
   bank = window.MN_KIDS_BANK;
   $("rule-particle").textContent = bank.rules.particle;

@@ -16,6 +16,11 @@
  *   spelling - pick the right spelling (vowel-harmony slips the dictionary rejects)
  *   particle - уу/үү, юу/юү;  beve - бэ/вэ;  capital - a sentence starts with a capital letter
  * Every choice question has 2 or 3 big options, so the youngest players are not overwhelmed.
+ *
+ * Words start with a capital letter wherever a word stands on its own (picture word, options, the
+ * word built from tiles: its first tile is the capital letter), as a sentence does. Inside a sentence
+ * (уу/үү, бэ/вэ questions) only the sentence's first word is capitalized. The dictionary checks run
+ * on the word as listed; Hunspell accepts the capitalized form of every word it accepts.
  */
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -63,6 +68,9 @@ const LENGTH_PAIR: Record<string, string> = { уу: "юу", юу: "уу", үү: 
 // Vowel slips learners make: same rounding other backness, or other rounding
 const SLIPS: Record<string, string[]> = { а: ["э", "о"], э: ["а", "ө"], о: ["ө", "а"], ө: ["о", "э"], у: ["ү"], ү: ["у"] };
 
+/** A wrong option must be rejected as written in the game too, with its capital letter: some are names (Атас). */
+const rejected = (v: string, engine: HunspellEngine) => !engine.spell(v) && !engine.spell(v[0]!.toUpperCase() + v.slice(1));
+
 /**
  * Spelling variants that differ from `w` by one vowel slip and that the dictionary rejects.
  * A long vowel changes as a whole (ээж → ааж, not аэж): that is the slip people actually make.
@@ -72,7 +80,7 @@ function misspellings(w: string, engine: HunspellEngine): string[] {
   for (const m of w.matchAll(/([аэоөуү])\1*/g)) {
     for (const s of SLIPS[m[1]!] ?? []) {
       const v = w.slice(0, m.index) + s.repeat(m[0].length) + w.slice(m.index! + m[0].length);
-      if (!engine.spell(v)) out.add(v);
+      if (rejected(v, engine)) out.add(v);
     }
   }
   return [...out];
@@ -85,7 +93,7 @@ function missingVowel(w: string, engine: HunspellEngine): { prompt: string; answ
     const v = w[i]!;
     if (!VOWELS.includes(v)) continue;
     const order = [...(SLIPS[v] ?? []), ...VOWELS].filter((x, j, a) => x !== v && a.indexOf(x) === j);
-    const wrongs = order.filter((x) => !engine.spell(w.slice(0, i) + x + w.slice(i + 1))).slice(0, 2);
+    const wrongs = order.filter((x) => rejected(w.slice(0, i) + x + w.slice(i + 1), engine)).slice(0, 2);
     if (wrongs.length === 2) return { prompt: w.slice(0, i) + "___" + w.slice(i + 1), answer: v, wrongs };
   }
   return null;
@@ -100,7 +108,7 @@ function lengthSlip(w: string, engine: HunspellEngine): string | null {
     ...runs.slice(0, 1).filter((m) => m[0].length === 1 && m[1] !== "и" && !/[йи]/.test(w[m.index! + 1] ?? ""))
       .map((m) => w.slice(0, m.index) + m[1]!.repeat(2) + w.slice(m.index! + 1)),
   ];
-  return variants.find((v) => !engine.spell(v)) ?? null;
+  return variants.find((v) => rejected(v, engine)) ?? null;
 }
 
 /** The sentence used by the capital-letter game (4 words, so checkRules looks at its first letter). */
@@ -109,6 +117,8 @@ export const capitalSentence = (word: string) => `Энэ бол сайхан ${w
 /** Picks `n` items spread evenly over `arr` (deterministic, so builds are reproducible). */
 const spread = <T>(arr: T[], n: number) => (arr.length <= n ? arr : Array.from({ length: n }, (_, i) => arr[Math.floor((i * arr.length) / n)]!));
 const first = (w: string) => w[0]!.toUpperCase();
+/** The word as it stands on its own: first letter capital. */
+export const cap = (w: string) => w[0]!.toUpperCase() + w.slice(1);
 
 export function buildBank(engine: HunspellEngine, words: readonly GameWord[] = WORDS): Bank {
   const games = Object.fromEntries(GAME_IDS.map((g) => [g, [] as Item[]])) as Bank["games"];
@@ -126,27 +136,30 @@ export function buildBank(engine: HunspellEngine, words: readonly GameWord[] = W
       const other = words[(i + k * 7) % words.length]!.word;
       if (first(other) !== first(word) && !others.some((o) => first(o) === first(other))) others.push(other);
     }
-    games.match.push({ emoji, word, prompt: "", options: [word, ...others], answer: word });
+    games.match.push({ emoji, word, prompt: "", options: [word, ...others].map(cap), answer: cap(word) });
 
     // letter: first letter, plus two other first letters from the list
     const otherLetters = letters.filter((l) => l !== first(word));
     games.letter.push({ emoji, word, prompt: "", options: [first(word), otherLetters[i % otherLetters.length]!, otherLetters[(i * 5 + 3) % otherLetters.length]!].filter((l, j, a) => a.indexOf(l) === j), answer: first(word) });
 
-    // build / build2: spell the word from its own letters (tiles); words with ь or ъ are left to build2
+    // build / build2: spell the word from its own letters (tiles), the first one a capital letter
     const letterCount = [...word].length;
-    if (letterCount <= 3) games.build.push({ emoji, word, prompt: "", options: [...word], answer: word });
-    else if (letterCount <= 5) games.build2.push({ emoji, word, prompt: "", options: [...word], answer: word });
+    if (letterCount <= 3) games.build.push({ emoji, word, prompt: "", options: [...cap(word)], answer: cap(word) });
+    else if (letterCount <= 5) games.build2.push({ emoji, word, prompt: "", options: [...cap(word)], answer: cap(word) });
 
     // missing: one vowel left out
     const gap = missingVowel(word, engine);
-    if (gap) games.missing.push({ emoji, word, prompt: gap.prompt, options: [gap.answer, ...gap.wrongs], answer: gap.answer });
+    // a missing first letter is a capital letter, like its options
+    const atStart = gap?.prompt.startsWith("___");
+    const big = (v: string) => (atStart ? v.toUpperCase() : v);
+    if (gap) games.missing.push({ emoji, word, prompt: atStart ? gap.prompt : cap(gap.prompt), options: [gap.answer, ...gap.wrongs].map(big), answer: big(gap.answer) });
     else skip("missing", word);
 
     // long: long or short vowel
     const slip = lengthSlip(word, engine);
     // a third option for the placement test: a vowel-harmony slip, also rejected by the dictionary
     const third = misspellings(word, engine).find((m) => m !== slip);
-    if (slip) games.long.push({ emoji, word, prompt: "", options: third ? [word, slip, third] : [word, slip], answer: word });
+    if (slip) games.long.push({ emoji, word, prompt: "", options: (third ? [word, slip, third] : [word, slip]).map(cap), answer: cap(word) });
     else skip("long", word);
 
     // capital: the sentence with and without its capital letter (checkRules corrects the second)
@@ -155,7 +168,7 @@ export function buildBank(engine: HunspellEngine, words: readonly GameWord[] = W
 
     // spelling: the word and up to two slips the dictionary rejects
     const wrongs = spread(misspellings(word, engine), 2);
-    if (wrongs.length) games.spelling.push({ emoji, word, prompt: "", options: [word, ...wrongs], answer: word });
+    if (wrongs.length) games.spelling.push({ emoji, word, prompt: "", options: [word, ...wrongs].map(cap), answer: cap(word) });
     else skip("spelling", word);
 
     const p = expectedQuestionParticle(word);

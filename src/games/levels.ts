@@ -13,14 +13,14 @@ export interface Level { game: GameId; icon: string; name: string; ask: string; 
 export const LEVELS: Level[] = [
   { game: "letter", options: 2, icon: "🔤", name: "Эхний үсэг", ask: "Ямар үсгээр эхэлдэг вэ?", hint: "Зургийг хараад эхний үсгийг нь ол.", sticker: "🐣" },
   { game: "match", options: 2, icon: "🖼️", name: "Зураг, үг", ask: "Энэ юу вэ?", hint: "Зурагт тохирох үгийг ол.", sticker: "🐥" },
-  { game: "build", icon: "🧩", name: "Үг угсар", ask: "Үгээ угсар!", hint: "Үсгүүдийг дарааллаар нь дарж, үгээ угсар.", sticker: "🐰" },
+  { game: "build", icon: "🧩", name: "Үг угсар", ask: "Үгээ угсар!", hint: "Үсгүүдийг дарааллаар нь дарж, үгээ угсар. Үг том үсгээр эхэлнэ.", sticker: "🐰" },
   { game: "missing", icon: "🔍", name: "Үсэг нөх", ask: "Аль үсэг дутуу байна?", hint: "Дутуу үсгийг олоод нөхөөрэй.", sticker: "🦊" },
-  { game: "build2", icon: "🧱", name: "Урт үг угсар", ask: "Үгээ угсар!", hint: "Урт үгийг үсэг үсгээр нь угсар.", sticker: "🐼" },
+  { game: "build2", icon: "🧱", name: "Урт үг угсар", ask: "Үгээ угсар!", hint: "Урт үгийг үсэг үсгээр нь угсар. Эхний үсэг нь том.", sticker: "🐼" },
   { game: "long", options: 2, icon: "🎵", name: "Урт эгшиг", ask: "Аль нь зөв бэ?", hint: "«аа», «оо», «ээ», «үү» гэх мэт урт эгшгийг сайн хар.", sticker: "🦁" },
   { game: "spelling", icon: "✏️", name: "Зөв бичлэг", ask: "Аль нь зөв бэ?", hint: "Үгийг сайн хараад зөв бичсэнийг нь ол.", sticker: "🐯" },
   { game: "particle", icon: "❓", name: "уу, үү", ask: "", hint: "«а, о, у»-тай үгэнд «уу», «э, ө, ү, и»-тэй үгэнд «үү». Үг «аа», «ээ», «ой», «ий» гэх мэтээр төгсвөл «юу», «юү».", sticker: "🐘" },
   { game: "beve", icon: "💬", name: "бэ, вэ", ask: "", hint: "Үг «в, м, н» үсгээр төгссөн бол «бэ», бусад үед «вэ».", sticker: "🦒" },
-  { game: "capital", icon: "🔠", name: "Том үсэг", ask: "Аль нь зөв бэ?", hint: "Өгүүлбэрийн эхний үгийг том үсгээр бичнэ.", sticker: "🦄" },
+  { game: "capital", icon: "🔠", name: "Том үсэг", ask: "Аль нь зөв бэ?", hint: "Үг, өгүүлбэрийг том үсгээр эхлүүлнэ.", sticker: "🦄" },
 ];
 export const PRAISE = ["Гайхалтай!", "Сайн байна!", "Ёстой мундаг!", "Зөв!", "Яг зөв!"];
 export const TRY_AGAIN = "Дахиад оролдоорой!";

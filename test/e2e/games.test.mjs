@@ -52,7 +52,8 @@ async function answer(wrongFirst = false) {
     const tiles = !document.getElementById("slots").hidden;
     const items = Object.values(window.MN_KIDS_BANK.games).flat().filter((i) => i.word === word);
     if (tiles) {
-      const letters = [...word];
+      // the word as built, first tile a capital letter (from the bank, not re-typed here)
+      const letters = [...items.find((i) => i.options.length === shown.length && i.answer.toLowerCase() === word).answer];
       const order = [];
       const used = new Set();
       for (const l of letters) { const k = shown.findIndex((s, j) => s === l && !used.has(j)); used.add(k); order.push(k); }

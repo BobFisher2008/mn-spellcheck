@@ -1,6 +1,7 @@
 // Build script: node build/build.mjs [extension|office|games|all]
 import * as esbuild from "esbuild";
-import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { cp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
 import { gzipSync } from "node:zlib";
 import { spawnSync } from "node:child_process";
@@ -115,6 +116,20 @@ async function buildGames() {
   // The bank lists dictionary words (MPL-2.0): ship the dictionary licence with it.
   await copyLicenses(join(out, "licenses"));
   await cp(join(DICT, "LICENSE"), join(out, "licenses", "LICENSE-dictionary.txt"));
+  // Web app ("add to home screen"): manifest, icons, and a service worker that keeps an offline
+  // copy of every file the page uses; its version is a hash of those files, so a new build
+  // replaces the copy on phones by itself.
+  for (const f of ["manifest.webmanifest", "icon-32.png", "icon-192.png", "icon-512.png", "apple-touch-icon.png"]) await cp(join(src, "pwa", f), join(out, f));
+  const files = (await readdir(out, { recursive: true, withFileTypes: true }))
+    .filter((d) => d.isFile() && !/\.(map|json)$/.test(d.name))
+    .map((d) => join(d.parentPath, d.name).slice(out.length + 1).replaceAll("\\", "/"))
+    .sort();
+  const hash = createHash("sha256");
+  for (const f of files) hash.update(f).update(await readFile(join(out, f)));
+  const sw = (await readFile(join(src, "pwa", "sw.js"), "utf8"))
+    .replace("__VERSION__", hash.digest("hex").slice(0, 12))
+    .replace("__FILES__", JSON.stringify(["./", ...files.map((f) => `./${f}`)]));
+  await writeFile(join(out, "sw.js"), sw);
   console.log("games ->", out);
 }
 

@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 import type { HunspellEngine } from "../../src/engine/hunspell.ts";
 import { checkRules, expectedBeVe, expectedQuestionParticle } from "../../src/core/rules.ts";
 import { WORDS } from "../../src/games/words.ts";
-import { buildBank, capitalSentence, loadEngine, GAME_IDS, TILE_GAMES, type Bank } from "../../tools/games/build-bank.ts";
+import { buildBank, cap, capitalSentence, loadEngine, GAME_IDS, TILE_GAMES, type Bank } from "../../tools/games/build-bank.ts";
 import { LEVELS } from "../../src/games/levels.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -47,20 +47,31 @@ test("each game has enough questions, every question has 2 or 3 options and exac
 
 test("picture game: the answer is the pictured word, the other option is another real word", () => {
   for (const i of bank.games.match) {
-    assert.equal(i.answer, i.word);
+    assert.equal(i.answer, cap(i.word));
     for (const o of i.options) assert.ok(engine.spell(o));
-    for (const o of i.options.slice(1)) assert.notEqual(o[0], i.word[0], "the other words start with a different letter");
+    for (const o of i.options.slice(1)) assert.notEqual(o[0], i.answer[0], "the other words start with a different letter");
   }
 });
 
 test("spell-out games: the tiles are exactly the word's letters, short words first", () => {
-  for (const i of bank.games.build) { assert.equal(i.answer, i.word); assert.deepEqual(i.options, [...i.word]); assert.ok(i.options.length <= 3); }
-  for (const i of bank.games.build2) { assert.equal(i.answer, i.word); assert.deepEqual(i.options, [...i.word]); assert.ok(i.options.length >= 4 && i.options.length <= 5); }
+  for (const i of bank.games.build) { assert.equal(i.answer, cap(i.word)); assert.deepEqual(i.options, [...i.answer]); assert.ok(i.options.length <= 3); }
+  for (const i of bank.games.build2) { assert.equal(i.answer, cap(i.word)); assert.deepEqual(i.options, [...i.answer]); assert.ok(i.options.length >= 4 && i.options.length <= 5); }
+});
+
+test("capital letter: a word on its own starts with a capital letter, also when built from tiles", () => {
+  const isCap = (w: string) => w[0] === w[0]!.toUpperCase() && w[0] !== w[0]!.toLowerCase() && w.slice(1) === w.slice(1).toLowerCase();
+  for (const g of ["match", "build", "build2", "long", "spelling"] as const)
+    for (const i of bank.games[g]) for (const o of g === "build" || g === "build2" ? [i.answer] : i.options) assert.ok(isCap(o), `${g}: ${o}`);
+  for (const g of TILE_GAMES) for (const i of bank.games[g]) assert.ok(isCap(i.options[0]!) && i.options.slice(1).every((t) => t === t.toLowerCase()), i.options.join(""));
+  for (const i of bank.games.missing) assert.ok(isCap(fill(i.prompt, i.answer)), i.prompt);
+  for (const i of bank.games.letter) for (const o of i.options) assert.equal(o, o.toUpperCase());
+  // Inside a sentence only its first word is capitalized
+  for (const g of ["particle", "beve"] as const) for (const i of bank.games[g]) assert.deepEqual(checkRules(fill(i.prompt, i.answer)).filter((f) => f.rule === "sentence-capital"), [], i.prompt);
 });
 
 test("missing-vowel game: only the answer makes a dictionary word, and it is the pictured word", () => {
   for (const i of bank.games.missing) {
-    assert.equal(fill(i.prompt, i.answer), i.word);
+    assert.equal(fill(i.prompt, i.answer), cap(i.word));
     assert.equal(i.options.length, 3);
     for (const o of i.options) if (o !== i.answer) assert.equal(engine.spell(fill(i.prompt, o)), false, fill(i.prompt, o));
   }
@@ -68,7 +79,7 @@ test("missing-vowel game: only the answer makes a dictionary word, and it is the
 
 test("long-vowel game: the answer is the word, the other option differs by one vowel length and is rejected", () => {
   for (const i of bank.games.long) {
-    assert.equal(i.answer, i.word);
+    assert.equal(i.answer, cap(i.word));
     const others = i.options.filter((o) => o !== i.answer);
     for (const o of others) assert.equal(engine.spell(o), false, o);
     assert.equal(Math.abs(others[0]!.length - i.word.length), 1, String(others[0]));
