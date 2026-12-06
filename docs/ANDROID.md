@@ -1,0 +1,79 @@
+# Android app: «Зөв бичье!» (kids' spelling game, ages 3–8)
+
+An offline Android app made from the kids' spelling game (`src/games`). One WebView shows the game
+page bundled in the APK. The app has **no INTERNET permission**, network loads are blocked, and only
+the app's own pages can be opened. Progress (level, stars) is kept on the device only.
+
+## What children play
+
+10 levels, from letters to spelling rules. Questions and answers come from the checker
+(`tools/games/build-bank.ts`: Hunspell with the 2018 dictionary, plus `src/core/rules.ts`):
+
+| Level | Game | Rule / skill |
+|---|---|---|
+| 1 Эхний үсэг | first letter of the pictured word (2 options) | letters |
+| 2 Зураг, үг | word for the picture (2 options) | reading a word |
+| 3 Үг угсар | spell a 2–3 letter word from tiles | spelling out |
+| 4 Үсэг нөх | missing vowel (wrong vowels are rejected by the dictionary) | vowels |
+| 5 Урт үг угсар | spell a 4–5 letter word from tiles | spelling out |
+| 6 Урт эгшиг | long or short vowel (муур / мур) | long vowels |
+| 7 Зөв бичлэг | right spelling among vowel-harmony slips | vowel harmony |
+| 8 уу, үү | question particle уу/үү/юу/юү | `question-particle` rule |
+| 9 бэ, вэ | бэ after в, м, н; otherwise вэ | `be-ve` rule |
+| 10 Том үсэг | a sentence starts with a capital letter | `sentence-capital` rule |
+
+- **Placement test** (no age asked; method, sources and simulation: [PLACEMENT.md](PLACEMENT.md)):
+  starts at level 3; each level is a pass/fail decision by a sequential probability ratio test that
+  allows for lucky guesses (2–6 questions); failed levels move the test down, passed ones up, and it
+  stops at two failed levels in a row. "Алгасах" (or the back button) skips it: start at level 1.
+- **Levels up and down:** a round has 5 questions; only first-try answers count. 5 right = 3 stars,
+  4 = 2, 3 = 1. 4 or 5 right opens the next level and gives a sticker; 2 or fewer in two rounds in a
+  row moves the child back one level (the harder one stays open).
+- Pictures are emoji; sounds are short tones made on the device (can be muted). There is no spoken
+  word: no Mongolian voice is reliably available offline on Android.
+- Only everyday words from `src/games/words.ts`; `npm run test:games` fails if any word in the
+  game or its texts is unknown to the dictionary or breaks a rule.
+
+## Build
+
+Needs Node 22.18+, a JDK 17+ and the Android SDK (Android Studio provides both; the script finds
+them, or set `JAVA_HOME` / `ANDROID_HOME`). Gradle is downloaded by the wrapper on first build.
+
+```powershell
+npm run build:android            # -> dist/android/zov-biche-debug.apk
+npm run build:android:release    # -> dist/android/zov-biche-release(-unsigned).apk
+```
+
+Install on a phone: `adb install -r dist/android/zov-biche-debug.apk`, or copy the APK to the phone
+and open it (allow "install unknown apps").
+
+**Signed release** (for Google Play or sharing): create a keystore once, then add
+`android/keystore.properties` (gitignored):
+
+```
+storeFile=../zov-biche.jks
+storePassword=...
+keyAlias=zov-biche
+keyPassword=...
+```
+
+```powershell
+keytool -genkeypair -v -keystore android/zov-biche.jks -alias zov-biche -keyalg RSA -keysize 2048 -validity 10000
+```
+
+## Tests
+
+```powershell
+npm run test:games        # every question agrees with the checker; page texts pass the checker
+npm run test:games:e2e    # the page in Chrome from file://: placement, level up, every level
+```
+
+## Layout
+
+```
+android/                       Gradle project (AGP 9.5, Gradle 9.9 wrapper), Java, no libraries
+  app/src/main/java/.../MainActivity.java   WebView, offline settings, back button -> window.mnKidsBack()
+build/build-android.mjs        builds the page into dist/android-assets/games, runs Gradle, copies the APK
+src/games/levels.ts            the 10 levels and the texts children see
+src/games/games.ts             the game: placement, rounds, stars, stickers, sounds
+```

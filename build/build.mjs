@@ -109,7 +109,8 @@ async function buildGames() {
   const src = join(ROOT, "src", "games");
   const bank = spawnSync(process.execPath, [join(ROOT, "tools", "games", "build-bank.ts"), join(out, "bank.json")], { stdio: "inherit" });
   if (bank.status !== 0) throw new Error("tools/games/build-bank.ts failed");
-  await esbuild.build({ ...common, entryPoints: { games: join(src, "games.ts") }, outdir: out });
+  // A classic script (not a module) for older Android WebViews and file:// in the Android app
+  await esbuild.build({ ...common, format: "iife", target: ["es2018", "chrome69"], entryPoints: { games: join(src, "games.ts") }, outdir: out });
   await cp(join(src, "index.html"), join(out, "index.html"));
   // The bank lists dictionary words (MPL-2.0): ship the dictionary licence with it.
   await copyLicenses(join(out, "licenses"));
