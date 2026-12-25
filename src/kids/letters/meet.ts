@@ -20,7 +20,7 @@ export async function meet(st: Stage, id: string): Promise<void> {
     const seen = new Set<string>();
     const next = button("go", ICONS.play, "Дараагийнх", () => { sfx.tap(); done(); });
     next.hidden = true;
-    const check = () => { if (heard && seen.size === l.words.length) { next.hidden = false; } };
+    const check = () => { if (heard && seen.size === l.words.length) { next.hidden = false; st.quiet(); } };
 
     const big = button("big-letter", (hasCapital(id) ? glyph(id, "upper") : "") + glyph(id, "lower"), `${l.upper} ${id}`, () => {
       sfx.pop();
@@ -44,6 +44,6 @@ export async function meet(st: Stage, id: string): Promise<void> {
     box.append(big, pics, next);
     void st.ask("meet", ...voice, ...(l.inside ? ["inside"] : []), "tap", "pictures");
     // A child who only watches is not stuck
-    setTimeout(() => { next.hidden = false; }, 15000);
+    setTimeout(() => { if (box.contains(next)) { next.hidden = false; st.quiet(); } }, 15000);
   });
 }

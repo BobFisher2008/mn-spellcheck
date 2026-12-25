@@ -1,4 +1,5 @@
 /** For parents and teachers: what the child knows, what to practise, and settings. Behind a small sum. */
+import { VOICE } from "../content/voice.ts";
 import { ICONS } from "../art/scene.ts";
 import { get, reset, today, update } from "../app/state.ts";
 import { letter, ORDER, VALLEYS } from "../content/alphabet.ts";
@@ -56,15 +57,15 @@ export function mountDashboard(root: HTMLElement, back: () => void): void {
 <dl class="facts"><div><dt>Сурсан үсэг</dt><dd>${learned.length} / 35</dd></div><div><dt>Танилцсан үсэг</dt><dd>${met.length}</dd></div><div><dt>Угсарсан үг</dt><dd>${k.words.length}</dd></div><div><dt>Дууссан хичээл</dt><dd>${k.lessons}</dd></div></dl>
 <section><h2>35 үсэг</h2><div class="abc">${VALLEYS.map((v) => v.map((id) => `<span class="${status(all, id)}${weak.includes(id) ? " weak" : ""}">${letter(id).upper}</span>`).join("")).join("")}</div>
 <p class="key"><span class="new">А</span> шинэ <span class="learning">А</span> сурч байгаа <span class="known">А</span> сурсан <span class="mastered">А</span> бататгасан <span class="learning weak">А</span> давтах хэрэгтэй</p>
-<p>«Сурсан» гэдэг нь дүрсээр нь таних, сонсож таних, том жижгийг нь тааруулах, бичих бүх дасгалд эхний оролдлогоороо хоёр удаа зөв хийснийг хэлнэ. «Бататгасан» үсгийг хүүхэд хэд хоногийн дараа ч мартаагүй байна.</p></section>
-<section><h2>Зөв хариулт, эхний оролдлогоор</h2>${bar("Дүрсээр таних", accuracy(all, met, "see"), `${tries("see")} удаа`)}${bar("Сонсож таних", accuracy(all, met, "hear"), `${tries("hear")} удаа`)}${bar("Том, жижиг үсэг", accuracy(all, met, "match"), `${tries("match")} удаа`)}</section>
+<p>«Сурсан» гэдэг нь дүрсээр нь таних, ${VOICE ? "сонсож таних, " : ""}том жижгийг нь тааруулах, бичих бүх дасгалд эхний оролдлогоороо хоёр удаа зөв хийснийг хэлнэ. «Бататгасан» үсгийг хүүхэд хэд хоногийн дараа ч мартаагүй байна.</p></section>
+<section><h2>Зөв хариулт, эхний оролдлогоор</h2>${bar("Дүрсээр таних", accuracy(all, met, "see"), `${tries("see")} удаа`)}${VOICE ? bar("Сонсож таних", accuracy(all, met, "hear"), `${tries("hear")} удаа`) : ""}${bar("Том, жижиг үсэг", accuracy(all, met, "match"), `${tries("match")} удаа`)}</section>
 <section><h2>Бичгийн дасгал</h2>${bar("Зураасаа дагаж бичсэн", accuracy(all, met, "trace"), `${tries("trace")} удаа`)}
 <p>Сайн бичдэг: ${names(wrote) || "–"}<br>Дахин бичүүлэх: ${names(write) || "–"}</p><p>Дэлгэц дээр бичих нь харандаагаар бичихийг орлохгүй. Шинэ үсгээ цаасан дээр бас бичүүлээрэй.</p></section>
 <section><h2>Дасгал бүрээр</h2>${bar("Давталт", act("review"))}${bar("Үе угсрах", act("syllable"))}${bar("Үг угсрах", act("word"))}${bar("Ботгод алим өгөх", act("feed"))}${bar("Зураг эвлүүлэх", act("strips"))}</section>
 <section><h2>Сүүлийн 7 хоног, минутаар</h2><div class="week">${minutes.map((m, i) => `<div><b>${m || ""}</b><i style="height:${Math.round((m / most) * 100)}%"></i><span>${weekday(i)}</span></div>`).join("")}</div><p>Өдөрт нэг хичээл, 5–10 минут хангалттай.</p></section>
 <section><h2>Зөв бичье</h2><p>Түвшин ${Math.min(sp.current ?? sp.unlocked, sp.unlocked) + 1}: ${LEVELS[Math.min(sp.current ?? sp.unlocked, sp.unlocked)]!.name}. Од: ${Object.values(sp.best).reduce((x, y) => x + y, 0)}</p></section>
 <section class="settings"><h2>Тохиргоо</h2><label><input type="checkbox" id="open-all"${k.settings.openAll ? " checked" : ""}> Бүх үсэг, тоглоомыг нээх</label></section>
-<section><h2>Мэдэх зүйл</h2><p>Хүүхдийн нэр, нас, зургийг асуухгүй. Бүх ахиц зөвхөн энэ төхөөрөмж дээр хадгалагдана, хаашаа ч илгээхгүй.</p><p>Дуу хоолойг компьютер уншсан тул зарим авиа алдаатай байж болно. Шинэ авиаг хүүхэдтэйгээ хамт хэлж өгөөрэй. <a href="review.html">Дуу шалгах</a></p><p><a href="licenses/THIRD_PARTY_NOTICES.md">Лиценз</a></p><p lang="en">Letters are learnt in seven groups of five. Progress stays on this device.</p></section>`);
+<section><h2>Мэдэх зүйл</h2><p>Хүүхдийн нэр, нас, зургийг асуухгүй. Бүх ахиц зөвхөн энэ төхөөрөмж дээр хадгалагдана, хаашаа ч илгээхгүй.</p><p>${VOICE ? `Дуу хоолойг компьютер уншсан тул зарим авиа алдаатай байж болно. Шинэ авиаг хүүхэдтэйгээ хамт хэлж өгөөрэй. <a href="review.html">Дуу шалгах</a>` : "Энэ хувилбарт дуу хоолой хараахан алга. Шинэ үсэг бүрийн авиаг хүүхдэдээ хэлж өгөөд, хамт давтаарай."}</p><p><a href="licenses/THIRD_PARTY_NOTICES.md">Лиценз</a></p><p lang="en">Letters are learnt in seven groups of five. Progress stays on this device.</p></section>`);
     main.querySelector<HTMLInputElement>("#open-all")!.addEventListener("change", (e) => { const openAll = (e.target as HTMLInputElement).checked; update((x) => ({ ...x, settings: { ...x.settings, openAll } })); });
     const wipe = button("btn alt", "Үсгийн ахицыг устгах", "Үсгийн ахицыг устгах", () => {
       if (!wipe.dataset.sure) { wipe.dataset.sure = "1"; wipe.textContent = "Итгэлтэй байна уу? Дахин дарна уу"; setTimeout(() => { delete wipe.dataset.sure; wipe.textContent = "Үсгийн ахицыг устгах"; }, 4000); return; }

@@ -101,6 +101,23 @@ svg { display: block; width: 100%; height: 100%; }
 .stage { position: fixed; inset: 0; display: flex; flex-direction: column; overflow: hidden; background: linear-gradient(#9fdcf5, #e3f7fd); }
 .stage .hill { position: absolute; left: -12vw; right: -12vw; bottom: -60px; height: calc(var(--pal) * .55 + 60px); border-radius: 50% 50% 0 0 / 60px 60px 0 0; background: var(--grass); }
 .stage .pal { position: absolute; z-index: 2; left: 2vw; bottom: 8px; width: var(--pal); aspect-ratio: 200/210; }
+.gap { width: 60px; }
+/* The mascot's speech bubble, when it cannot be heard */
+.says { position: absolute; z-index: 3; left: calc(var(--pal) + 3vw); right: 12px; bottom: calc(var(--pal) * .22); max-width: 460px; display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: #fff; border-radius: 22px; box-shadow: 0 5px 0 rgba(43, 36, 80, .16); font-size: clamp(18px, 5vw, 26px); line-height: 1.25; font-weight: 700; pointer-events: none; }
+.says[hidden] { display: none; }
+.says::before { content: ""; position: absolute; left: -11px; bottom: 22px; border: 8px solid transparent; border-right: 12px solid #fff; border-left: 0; }
+.says p { margin: 0; }
+.says p b { color: var(--rose); font-size: 1.35em; white-space: nowrap; }
+.says.long { font-size: clamp(16px, 4.2vw, 22px); }
+.art { flex: none; display: flex; gap: 4px; color: var(--rose); }
+.art .glyph { color: var(--rose); }
+.art:empty { display: none; }
+.art svg { width: auto; height: clamp(48px, calc(var(--pal) * .36), 84px); }
+@media (min-aspect-ratio: 11/10) {
+  .says { left: 1.5vw; right: auto; width: calc(var(--pal) + 1vw); bottom: calc(var(--pal) * 1.05 + 18px); flex-direction: column; padding: 8px 10px; text-align: center; font-size: clamp(15px, calc(var(--pal) * .1), 26px); }
+  .says.long { font-size: clamp(14px, calc(var(--pal) * .085), 22px); }
+  .says::before { left: 42%; bottom: -11px; border: 8px solid transparent; border-top: 12px solid #fff; border-bottom: 0; }
+}
 .stones { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .stones i { width: 24px; height: 20px; border-radius: 50% 50% 46% 54%; background: #fff; opacity: .75; }
 .stones i.done { background: var(--sun); opacity: 1; }
@@ -195,6 +212,8 @@ svg { display: block; width: 100%; height: 100%; }
 .basket { display: flex; gap: 10px; margin-bottom: calc(var(--s) * .04); }
 .basket i { width: calc(var(--s) * .13); height: calc(var(--s) * .15); padding: 4px; border-radius: 30%; border: 3px dashed #7fb9d4; }
 .basket i.full { background: #fff; border: 3px solid var(--good); }
+/* Three rows of bushes need the height: on an upright tablet they would grow into the mascot */
+@media (max-aspect-ratio: 11/10) { .play.hunt { --s: min(92vw, calc((100vh - 250px) * .78)); } }
 .field { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(var(--s) * .02) calc(var(--s) * .03); }
 @media (min-aspect-ratio: 11/10) { .field { grid-template-columns: repeat(5, 1fr); } }
 .bush { position: relative; width: calc(var(--s) * .3); height: calc(var(--s) * .32); }
@@ -224,6 +243,8 @@ svg { display: block; width: 100%; height: 100%; }
 .row { display: flex; gap: 22px; }
 .stage.evening { background: linear-gradient(#6a5fa8, #f7a977 75%, #ffd9a0); transition: background 1s; }
 .evening .pal, .evening .stones { visibility: hidden; }
+.evening .says { left: 0; right: 0; bottom: 24px; margin: auto; width: fit-content; max-width: min(92vw, 520px); text-align: center; }
+.evening .says::before { display: none; }
 .petals { position: absolute; inset: 0; z-index: 8; pointer-events: none; overflow: hidden; }
 .petals i { position: absolute; top: -30px; width: 16px; height: 22px; border-radius: 70% 10% 70% 10%; animation: drift 2.6s linear forwards; }
 @keyframes drift { to { transform: translate(40px, 110vh) rotate(420deg); } }

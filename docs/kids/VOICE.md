@@ -6,6 +6,16 @@ Browsers and phones have no Mongolian voice, so every line is a recording: `cont
 marked CC-BY-4.0 by its authors but built on F5-TTS, which may not be used commercially, and its voices were
 learnt from volunteers who did not agree to be imitated. Before a public or paid release, use a person's voice.
 
+## Two builds
+
+- `npm run build:games` (`dist/games`, what `publish:web` and the Android build use) is **silent until every line
+  has a person's recording**. The mascot's instructions appear in a speech bubble, listening exercises are left
+  out, and "which letter does this picture begin with?" takes their place: the child says the word themselves.
+  No recordings are in it. Once the last line is recorded, the same command makes the app with a voice.
+- `npm run build:games:voice` (`dist/games-voice`) fills in with the computer voice: preview and tests only.
+
+Letters learnt in the silent app keep their progress. When the voice arrives, listening is added to their reviews.
+
 ## Recording a person
 
 1. `node tools/kids/voice-script.ts` writes `dist/voice-script/script.html`: print it. 14 pages, 225 lines, about
@@ -14,8 +24,8 @@ learnt from volunteers who did not agree to be imitated. Before a public or paid
    leaving about two seconds of quiet after every line. After a mistake, that page is read again from the top.
 3. `node tools/kids/import-voice.ts <folder>` (needs ffmpeg) cuts the pages into clips in
    `src/kids/audio/recorded/`. It uses a page only if exactly the right number of lines is found, and lists the
-   pages to record again. Pages can come in over several days; the computer voice fills in for the rest.
-4. `npm run build:games`, then listen to everything in `review.html` (below). The tool counts lines; it cannot
+   pages to record again. Pages can come in over several days; the app stays silent until the last one.
+4. `npm run build:games:voice`, then listen to everything in `review.html` (below). The tool counts lines; it cannot
    hear a wrong word.
 5. When every page is in, delete `src/kids/audio/generated/`, its line in THIRD_PARTY_NOTICES.md, and the
    computer-voice sentence on the adults' page.

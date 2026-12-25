@@ -3,7 +3,7 @@
  * tools/kids/record.py). To replace a computer voice with a person's, save the recording as
  * src/kids/audio/recorded/<file>.mp3: the build uses it instead (docs/kids/VOICE.md).
  */
-import { ALPHABET, canHear } from "./alphabet.ts";
+import { ALPHABET, hasSound } from "./alphabet.ts";
 import { PICTURE_WORDS, SYLLABLES } from "./words.ts";
 import { WORDS as SPELLING_WORDS } from "../spelling/words.ts";
 
@@ -58,7 +58,7 @@ const LATIN: Record<string, string> = Object.fromEntries([..."абвгдеёжз
 export const ascii = (w: string): string => [...w].map((ch) => LATIN[ch] ?? "_").join("-");
 
 /** What the recorder is asked to say for a letter's sound: the sound itself, held if it can be. */
-export const SOUND_TEXT: Record<string, string> = Object.fromEntries(ALPHABET.filter((l) => canHear(l.id)).map((l) =>
+export const SOUND_TEXT: Record<string, string> = Object.fromEntries(ALPHABET.filter((l) => hasSound(l.id)).map((l) =>
   [l.id, l.kind !== "consonant" ? l.id : "лмнрсшщвзжфх".includes(l.id) ? l.id.repeat(3) : l.id]));
 
 /** Vowel letters are named by their sound, said long. */

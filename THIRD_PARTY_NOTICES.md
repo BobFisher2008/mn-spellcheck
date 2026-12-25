@@ -16,7 +16,8 @@ Notes
 
 - **The recordings are for preview and testing.** OronTTS is published as CC-BY-4.0, but it is a
   finetune of F5-TTS, whose weights are CC-BY-NC-4.0 (not for commercial use), and its two voices come
-  from Common Voice speakers. Replace the recordings with a person's before a public or commercial
+  from Common Voice speakers. They are only in
+  the preview build (`npm run build:games:voice`), never in `npm run build:games`. Replace the recordings with a person's before a public or commercial
   release (`docs/kids/VOICE.md`). The model itself is not in this repository or in the app.
 
 - MPL-2.0 (dict-mn) and MPL-1.1 (Hunspell) are file-level copyleft. Both are

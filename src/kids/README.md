@@ -43,7 +43,8 @@ fonts/ pwa/
 ## Commands
 
 ```
-npm run build:games       # dist/games
+npm run build:games       # dist/games, released: silent until a person has recorded every line
+npm run build:games:voice # dist/games-voice, computer voice: preview and tests only
 npm run test:games        # content, mastery rules, spelling questions
 npm run test:games:e2e    # in a real browser (BROWSER_PATH=… to choose it, SHOTS=folder for pictures)
 ```

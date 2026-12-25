@@ -4,6 +4,8 @@
  * what the letter is called («эм»), its sound is what it says in a word ([m]). The app never mixes
  * the two: `name` and `sound` are separate recordings (content/speech.ts).
  */
+import { VOICE } from "./voice.ts";
+
 export type Kind = "vowel" | "glide" | "consonant" | "sign";
 
 export interface Letter {
@@ -101,4 +103,6 @@ const SOUND_GROUPS: readonly string[] = ["шщ", "ийыьъ", "еёюя", "кх
 export const soundsAlike = (a: string, b: string): boolean => a !== b && SOUND_GROUPS.some((g) => g.includes(a) && g.includes(b));
 
 /** Signs have a job but no sound of their own, so they are left out of listening questions. */
-export const canHear = (id: string): boolean => letter(id).kind !== "sign";
+export const hasSound = (id: string): boolean => letter(id).kind !== "sign";
+/** Whether the child can be asked to know it by ear. */
+export const canHear = (id: string): boolean => VOICE && hasSound(id);

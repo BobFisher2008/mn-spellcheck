@@ -164,3 +164,16 @@ test("games open one by one", () => {
   assert.equal(openGames(5).length, 4);
   assert.equal(openGames(0, true).length, 4);
 });
+
+test("letters learnt before the app could speak are not started over: listening joins their reviews", () => {
+  let l: Letters = {};
+  for (const id of ORDER.slice(0, 6)) for (let i = 0; i < 2; i++) for (const s of skillsOf(id).filter((s) => s !== "hear")) l = record(l, id, s, true, 1);
+  const p = planLesson(l, 2, 6, rng(1));
+  assert.equal(p.letter, null, "hearing catches up before anything new");
+  assert.equal(p.steps[0]!.kind, "review");
+  assert.ok(p.steps.some((s) => s.kind === "listen"));
+  assert.ok(!p.steps.some((s) => s.kind === "meet"));
+  // One lesson left before listening is still finished first
+  l = record(record(record({}, "а", "trace", true, 1), "а", "see", true, 1), "а", "match", true, 1);
+  assert.equal(planLesson(l, 2, 1, rng(1)).letter, "а");
+});

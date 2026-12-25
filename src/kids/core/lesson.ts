@@ -4,7 +4,7 @@
  */
 import { canHear, hasCapital } from "../content/alphabet.ts";
 import { readableFrom, syllablesFor, wordsFor } from "../content/words.ts";
-import { dueLetters, metLetters, nextNew, shuffle, skillsOf, status, type Letters, type Rand } from "./mastery.ts";
+import { dueLetters, KNOWN_BOX, metLetters, nextNew, shuffle, skillsOf, status, type Letters, type Rand } from "./mastery.ts";
 
 export type Step =
   | { kind: "review"; letters: string[] }
@@ -26,10 +26,16 @@ export const MAX_SHAKY = 4;
 
 export function planLesson(all: Letters, today: number, done: number, rand: Rand = Math.random): Lesson {
   const met = metLetters(all);
-  const due = dueLetters(all, today).filter((id) => skillsOf(id).every((s) => all[id]!.skills[s]));
+  // Started but not finished. Letters learnt well before the app could speak lack only listening:
+  // that comes in reviews, not by starting them over
+  const half = (id: string) => {
+    const s = all[id]!.skills, missing = skillsOf(id).filter((x) => !s[x]);
+    return missing.length > 0 && !(missing.join() === "hear" && skillsOf(id).every((x) => x === "hear" || s[x]!.box >= KNOWN_BOX));
+  };
+  const due = dueLetters(all, today).filter((id) => !half(id));
   const shaky = met.filter((id) => status(all, id) === "learning" && all[id]!.met < today);
   // A lesson left half way is picked up again before anything new
-  const open = met.find((id) => skillsOf(id).some((s) => !all[id]!.skills[s]));
+  const open = met.find(half);
   const letter = open ?? (shaky.length >= MAX_SHAKY ? null : nextNew(all));
   const steps: Step[] = [];
 
@@ -41,7 +47,7 @@ export function planLesson(all: Letters, today: number, done: number, rand: Rand
   } else {
     const weak = (due.length ? due : met)[0]!;
     steps.push({ kind: "trace", letter: weak });
-    if (canHear(weak)) steps.push({ kind: "listen", letter: weak });
+    steps.push({ kind: canHear(weak) ? "listen" : "find", letter: weak });
   }
 
   const known = new Set(letter ? [...met, letter] : met);

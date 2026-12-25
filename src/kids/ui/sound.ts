@@ -3,10 +3,12 @@
  * phones only allow sound from an element that was started by a touch.
  */
 import { fileOf } from "../content/speech.ts";
+import { VOICE } from "../content/voice.ts";
 
 let muted = false;
 export const setMuted = (m: boolean) => { muted = m; if (m) hush(); };
-export const isMuted = () => muted;
+/** No speech to be heard: the instructions are shown instead. */
+export const isSilent = () => muted || !VOICE;
 
 let player: HTMLAudioElement | null = null;
 let turn = 0;
@@ -46,7 +48,7 @@ export async function say(...ids: string[]): Promise<void> {
   const mine = ++turn;
   player?.pause();
   finish();
-  if (muted) return;
+  if (isSilent()) return;
   onTalk(true);
   for (const id of ids) {
     if (mine !== turn) return;

@@ -1,5 +1,6 @@
 /** The spelling game's screens. Ids are unique in the page: only one spelling game is shown at a time. */
 import { mascot } from "../art/mascot.ts";
+import { VOICE } from "../content/voice.ts";
 import { ICONS } from "../art/scene.ts";
 
 export const template = () => `<section id="welcome" hidden>
@@ -50,7 +51,7 @@ export const template = () => `<section id="welcome" hidden>
         <li id="rule-beve"></li>
         <li id="rule-capital"></li>
       </ul>
-      <p>Интернэт хэрэггүй. Зураг дээр дарахад үгийг нь уншина. Оноо зөвхөн энэ төхөөрөмж дээр хадгалагдана.</p>
+      <p>Интернэт хэрэггүй.${VOICE ? " Зураг дээр дарахад үгийг нь уншина." : ""} Оноо зөвхөн энэ төхөөрөмж дээр хадгалагдана.</p>
       <div class="actions">
         <button class="btn alt small" id="replace">Түвшин дахин тогтоох</button>
         <button class="btn alt small" id="reset">Бүгдийг эхнээс нь</button>

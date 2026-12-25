@@ -1,6 +1,7 @@
 // Letter Learning in real Chrome, opened from file:// as the Android app opens it, played with touch.
 // The tests do not look the answers up: they listen to which recording was played, as a child does.
-//   npm run build:games && node --test test/e2e/letters.test.mjs
+// This is the build with a voice; the silent one is in silent.test.mjs.
+//   npm run build:games:voice && node --test test/e2e/letters.test.mjs
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, mkdirSync } from "node:fs";
@@ -10,7 +11,7 @@ import puppeteer from "puppeteer-core";
 import { allClips } from "../../src/kids/content/speech.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
-const PAGE = pathToFileURL(join(ROOT, "dist", "games", "index.html")).href + "?app=1";
+const PAGE = pathToFileURL(join(ROOT, "dist", "games-voice", "index.html")).href + "?app=1";
 const SHOTS = process.env.SHOTS;
 const executablePath = process.env.BROWSER_PATH ?? [
   "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",

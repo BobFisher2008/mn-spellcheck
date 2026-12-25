@@ -3,6 +3,7 @@ import { mascot } from "../art/mascot.ts";
 import { picture } from "../art/pictures.ts";
 import { DOORS, ger, ICONS, steppe } from "../art/scene.ts";
 import { ALPHABET, canHear, hasCapital, letter, VALLEYS } from "../content/alphabet.ts";
+import { VOICE } from "../content/voice.ts";
 import { wordsFor } from "../content/words.ts";
 import { GAMES, openGames, type GameId } from "../core/lesson.ts";
 import { metLetters, nextNew, status, strength, valleyOpen } from "../core/mastery.ts";
@@ -42,7 +43,7 @@ export function homeScreen(go: Doors): HTMLElement {
 const screen = (cls: string, title: string, voice: string, back: () => void) => {
   const page = h("section", `screen ${cls}`);
   const top = h("header", "bar");
-  top.append(button("round", ICONS.home, "Нүүр", () => { sfx.tap(); back(); }), h("h1", "", title), button("round", ICONS.ear, "Дахин сонсох", () => void say(voice)));
+  top.append(button("round", ICONS.home, "Нүүр", () => { sfx.tap(); back(); }), h("h1", "", title), VOICE ? button("round", ICONS.ear, "Дахин сонсох", () => void say(voice)) : h("i", "gap"));
   page.append(top);
   return page;
 };
