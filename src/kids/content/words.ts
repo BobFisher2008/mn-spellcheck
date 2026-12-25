@@ -23,13 +23,13 @@ export const wordsFor = (known: ReadonlySet<string>): string[] => BUILD_WORDS.fi
 export const readableFrom = (w: string): number => step(w);
 
 const VOWELS = "аоуэиөү";
-/** Open syllables (consonant + vowel) from known letters: the step between letters and words. */
-export function syllablesFor(known: ReadonlySet<string>, focus?: string): string[] {
-  const cons = ALPHABET.filter((l) => l.kind === "consonant" && !"кпфщ".includes(l.id) && known.has(l.id)).map((l) => l.id);
-  const vowels = [...VOWELS].filter((v) => known.has(v));
-  const all = cons.flatMap((c) => vowels.map((v) => c + v));
-  return focus ? all.filter((s) => s.includes(focus)) : all;
-}
+/**
+ * The step between letters and words, used on the days when the letters met so far (after н, х and б)
+ * do not yet spell a new picture word. A short list on purpose: each needs a really good recording.
+ */
+export const SYLLABLES: readonly string[] = "на но ха хо ху хэ ба бо бу бэ".split(" ");
+export const syllablesFor = (known: ReadonlySet<string>, focus?: string): string[] =>
+  SYLLABLES.filter((s) => [...s].every((c) => known.has(c)) && (!focus || s.includes(focus)));
 
 /** Letters doubled in a word make one long vowel: «лаа» is л + аа. */
 export const isLongVowelAt = (w: string, i: number): boolean => VOWELS.includes(w[i]!) && (w[i] === w[i + 1] || w[i] === w[i - 1]);

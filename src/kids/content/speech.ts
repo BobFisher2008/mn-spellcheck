@@ -4,7 +4,7 @@
  * src/kids/audio/recorded/<file>.mp3: the build uses it instead (docs/kids/VOICE.md).
  */
 import { ALPHABET, canHear } from "./alphabet.ts";
-import { PICTURE_WORDS, syllablesFor } from "./words.ts";
+import { PICTURE_WORDS, SYLLABLES } from "./words.ts";
 import { WORDS as SPELLING_WORDS } from "../spelling/words.ts";
 
 export const LINES = {
@@ -61,16 +61,18 @@ export const ascii = (w: string): string => [...w].map((ch) => LATIN[ch] ?? "_")
 export const SOUND_TEXT: Record<string, string> = Object.fromEntries(ALPHABET.filter((l) => canHear(l.id)).map((l) =>
   [l.id, l.kind !== "consonant" ? l.id : "лмнрсшщвзжфх".includes(l.id) ? l.id.repeat(3) : l.id]));
 
-export interface Clip { id: string; file: string; text: string; kind: "line" | "name" | "sound" | "syllable" | "word" }
+/** Vowel letters are named by their sound, said long. */
+const LONG: Record<string, string> = { "а": "аа", "о": "оо", "у": "уу", "э": "ээ", "и": "ий", "ө": "өө", "ү": "үү", "я": "яа", "е": "ее", "ё": "ёо", "ю": "юу" };
+
+export interface Clip { id: string; file: string; text: string; /** How to say it, where the text alone is unclear. */ say?: string; kind: "line" | "name" | "sound" | "syllable" | "word" }
 
 export function allClips(): Clip[] {
-  const every = new Set(ALPHABET.map((l) => l.id));
   const words = [...new Set([...PICTURE_WORDS, ...SPELLING_WORDS.map((w) => w.word)])];
   return [
     ...Object.entries(LINES).map(([id, text]): Clip => ({ id, file: `line-${id}`, text, kind: "line" })),
-    ...ALPHABET.map((l): Clip => ({ id: `name:${l.id}`, file: `name-${ascii(l.id)}`, text: l.name, kind: "name" })),
+    ...ALPHABET.map((l): Clip => ({ id: `name:${l.id}`, file: `name-${ascii(l.id)}`, text: l.name, ...(LONG[l.name] && { say: LONG[l.name]! }), kind: "name" })),
     ...Object.entries(SOUND_TEXT).map(([id, text]): Clip => ({ id: `sound:${id}`, file: `sound-${ascii(id)}`, text, kind: "sound" })),
-    ...syllablesFor(every).map((s): Clip => ({ id: `syl:${s}`, file: `syl-${ascii(s)}`, text: s, kind: "syllable" })),
+    ...SYLLABLES.map((s): Clip => ({ id: `syl:${s}`, file: `syl-${ascii(s)}`, text: s, kind: "syllable" })),
     ...words.map((w): Clip => ({ id: `word:${w}`, file: `word-${ascii(w)}`, text: w, kind: "word" })),
   ];
 }

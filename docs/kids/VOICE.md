@@ -8,7 +8,7 @@ learnt from volunteers who did not agree to be imitated. Before a public or paid
 
 ## Recording a person
 
-1. `node tools/kids/clips.ts` prints the script: file name and text of each line (about 330, an hour or two).
+1. `node tools/kids/clips.ts` prints the script: file name and text of each line (about 225, an hour or so).
 2. Quiet room, a warm and unhurried voice, about half a second of silence at most around each line. Letter
    sounds short and pure: «м», not «эм» or «мэ».
 3. Save as MP3, mono, with the file name from the list, in `src/kids/audio/recorded/`. That is all: a

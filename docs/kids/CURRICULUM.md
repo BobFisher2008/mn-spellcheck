@@ -26,7 +26,7 @@ and a class follows its textbook: the page for adults can open all letters at on
 3. **Find**: by shape, and capital with small.
 4. **Listen**: the sound, then the letter; the sound, then a picture beginning with it. The signs ъ, ь have no
    sound and are never asked. Letters that sound nearly alike are never offered against each other.
-5. **Build**: two letters into a syllable; then words with faint letters to match; then without; then with
+5. **Build**: words from letters (or two letters into a syllable, on days with no new word to spell): first words with faint letters to match; then without; then with
    spare letters. A word appears only when all its letters have been met.
 6. **Play**: feed Ботго, pairs, hunt, picture strips.
 

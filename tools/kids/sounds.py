@@ -11,6 +11,7 @@ import runpy, sys
 sys.argv = [sys.argv[0], sys.argv[1], sys.argv[2], "0"]
 R = runpy.run_path(__file__.replace("sounds.py", "record.py"))
 np, say, split, hear, keep, CLIPS = (R[k] for k in ("np", "say", "split", "hear", "keep", "CLIPS"))
+LEAD = R["LEAD"]
 SOUND = {c["text"][0]: c for c in CLIPS if c["kind"] == "sound"}
 HELD, STOPS = "лмнрсшщвзжфх", "бгдйкптцч"
 
@@ -56,25 +57,30 @@ def head(w, sr):
     x[-f:] *= np.linspace(1, 0, f)
     return x
 
+best = {}
 for letters, frame, cut in ((HELD, "а{}", lambda w, sr: hold(tail(w, sr), sr)), (STOPS, "{}э", head)):
-    for i in range(0, len(letters), 5):
-        g = letters[i:i + 5]
-        for seed in range(4):
-            w, sr = say(", ".join(frame.format(c).capitalize() for c in g) + ".", .55, 40 + seed)
-            p = split(w, sr, [frame.format(c) for c in g])
-            if p: break
-        if not p: print("no clear pauses", g); continue
-        for c, (x, _, _) in zip(g, p):
-            y = cut(x, sr)
-            print(c, "from", hear(x, sr), "→", round(len(y) / sr, 2), "s", hear(y, sr), flush=True)
-            keep(SOUND[c], y, sr, .5, hear(y, sr))  # .5: not measured, always for a person to check
-# Vowels sound like their names, which are recorded as names
+    for seed in range(3):
+        left = [c for c in letters if c not in best or best[c][0] > 0]
+        for i in range(0, len(left), 5):
+            g = left[i:i + 5]
+            lead, words = LEAD.split(), [frame.format(c) for c in g]
+            w, sr = say(LEAD + " " + ". ".join(x.capitalize() for x in words) + ".", .6, 40 + seed)
+            for c, x in zip(g, split(w, sr, lead + words)[len(lead):]):
+                if x and (c not in best or x[2] < best[c][0]): best[c] = (x[2], x[1], x[0])
+            print(seed, [(c, best[c][1], round(best[c][0], 2)) for c in g if c in best], flush=True)
+    for c in letters:
+        if c not in best: print("not found:", c); continue
+        y = cut(best[c][2], sr)
+        print(c, "cut to", round(len(y) / sr, 2), "s", flush=True)
+        R["Q"].pop(SOUND[c]["file"], None)
+        keep(SOUND[c], y, sr, .5, "from «" + best[c][1] + "»")  # .5: always for a person to check
+# Vowels sound like their names, which are recorded as names; й and ы are kinds of и
 import json, os, shutil
 Q = R["Q"]
 for c in CLIPS:
     if c["kind"] == "sound" and len(c["text"]) == 1 and c["text"] not in HELD + STOPS:
-        n = next(x for x in CLIPS if x["kind"] == "name" and x["id"] == "name:" + c["id"].split(":")[1])
-        if n["text"] == c["text"]:
+        n = next(x for x in CLIPS if x["id"] == "name:" + {"й": "и", "ы": "и"}.get(c["text"], c["text"]))
+        if n["file"] in Q:
             shutil.copy(os.path.join(R["OUT"], n["file"] + ".mp3"), os.path.join(R["OUT"], c["file"] + ".mp3"))
             Q[c["file"]] = dict(Q[n["file"]])
 json.dump(dict(sorted(Q.items())), open(R["QF"], "w", encoding="utf-8"), ensure_ascii=False, indent=0)
