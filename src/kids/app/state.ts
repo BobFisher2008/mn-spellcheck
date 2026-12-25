@@ -23,11 +23,13 @@ export function answered(activity: Activity, id: string | null, skill: Skill | n
 }
 
 // Time counts only while a child is in an activity and the page is in front
-let since = 0;
-export const startClock = () => { since = document.hidden ? 0 : Date.now(); };
-export const stopClock = () => {
+let since = 0, playing = false;
+const bank = () => {
   if (!since) return;
   const s = Math.min(Math.round((Date.now() - since) / 1000), 1800);
   since = 0;
   if (s > 0) update((k) => addTime(k, today(), s));
 };
+export const startClock = () => { playing = true; since = document.hidden ? 0 : Date.now(); };
+export const stopClock = () => { playing = false; bank(); };
+document.addEventListener("visibilitychange", () => { if (document.hidden) bank(); else if (playing) since = Date.now(); });

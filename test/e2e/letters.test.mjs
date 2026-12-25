@@ -365,6 +365,25 @@ test("leaving in the middle: the lesson stops, sound stops, and the same letter 
   await p.close();
 });
 
+test("putting the tablet down: minutes stop counting and the voice stops", { timeout: 30000 }, async () => {
+  const p = await open({ store: { [LETTERS]: known("аон") } });
+  const front = (on) => p.page.evaluate((on) => { Object.defineProperty(document, "hidden", { configurable: true, value: !on }); document.dispatchEvent(new Event("visibilitychange")); }, on);
+  const seconds = async () => (await p.saved()).days.reduce((t, d) => t + d.seconds, 0);
+  await p.tap(".start");
+  await p.settle(1200);
+  await front(false);
+  const before = await seconds();
+  assert.ok(before >= 1 && before <= 5, `${before} s counted while playing`);
+  await p.settle(3000);
+  await front(true);
+  await p.settle(1200);
+  await p.tap(".stage .round", 0); // home
+  await p.wait(".door");
+  const after = await seconds();
+  assert.ok(after > before && after < before + 3, `${before} s, then ${after} s: the 3 s away are not counted`);
+  await p.close();
+});
+
 test("real sound: recordings load and play to the end from file://", { timeout: 60000 }, async () => {
   const p = await open({ fast: false });
   await p.tap(".pal.hello");

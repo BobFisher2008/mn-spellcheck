@@ -68,5 +68,6 @@ setUpInstall();
 setMuted(get().settings.muted);
 window.mnKidsBack = () => back();
 home();
+document.addEventListener("visibilitychange", () => { if (document.hidden) hush(); });
 // Browsers allow sound only after a touch: the first touch anywhere is greeted
 addEventListener("pointerdown", (e) => { if (!(e.target as Element).closest("button")) void say("hello", "start"); }, { once: true });
