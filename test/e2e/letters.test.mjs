@@ -85,6 +85,25 @@ async function write(p, { shake = 0, lift = false } = {}) {
   await p.wait(".pad.done");
 }
 
+/** One wild go at the stroke that is next: from its start, but running 25 units (a quarter of the letter) beside it. */
+async function scrawl(p) {
+  const line = await p.page.evaluate(() => {
+    const path = [...document.querySelectorAll(".pad .ink path")].find((x) => x.style.strokeDashoffset !== "0");
+    if (!path) return null;
+    const m = path.getScreenCTM(), n = path.getTotalLength(), out = [], c = document.querySelector(".start circle").getBoundingClientRect();
+    for (let i = 0; i < n; i += 3) {
+      const q = path.getPointAtLength(i), r = path.getPointAtLength(Math.min(n, i + 1)), l = Math.hypot(r.x - q.x, r.y - q.y) || 1, side = 25 / l;
+      out.push([(q.x - (r.y - q.y) * side) * m.a + m.e, (q.y + (r.x - q.x) * side) * m.d + m.f]);
+    }
+    return [[c.x + c.width / 2, c.y + c.height / 2], ...out];
+  });
+  if (!line) return;
+  const t = p.page.touchscreen;
+  await t.touchStart(...line[0]);
+  for (const q of line.slice(1)) await t.touchMove(...q);
+  await t.touchEnd();
+}
+
 /** Answers a choice question from what was said (or, for pictures, by trying). `missFirst` taps a wrong one before. */
 async function choose(p, missFirst = false) {
   await p.wait(".choices:not(.over) .choice");
@@ -352,6 +371,25 @@ test("real sound: recordings load and play to the end from file://", { timeout: 
   await p.wait(".pal.talking");
   await p.page.waitForFunction(() => !document.querySelector(".pal.talking"), { timeout: 15000 });
   assert.deepEqual((await p.said()).slice(0, 2), ["hello", "start"]);
+  // An impatient child taps and taps: the last one is still heard to its end, without a silent wait
+  for (let i = 0; i < 4; i++) { await p.tap(".pal.hello"); await p.settle(120); }
+  await p.wait(".pal.talking");
+  await p.page.waitForFunction(() => !document.querySelector(".pal.talking"), { timeout: 7000 });
+  await p.close();
+});
+
+test("tracing: a hand that keeps running beside the line still gets there", { timeout: 60000 }, async () => {
+  const p = await open({ store: { [LETTERS]: known("он", 4) } });
+  await p.tap(".door", 0);
+  await p.tap(".stone", 1);
+  await p.wait(".act.trace");
+  await p.tap(".act.trace");
+  await p.page.waitForFunction(() => document.querySelector(".trace .show"), { timeout: 15000 });
+  let tries = 0;
+  const done = () => p.page.$(".pad.done, .letter .act");
+  while (!(await done()) && tries++ < 30) await scrawl(p);
+  assert.ok(await done(), `finished after ${tries} tries`);
+  assert.ok(tries > 1, "it was not simply let through");
   await p.close();
 });
 

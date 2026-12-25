@@ -15,6 +15,8 @@ import type { Stage } from "../ui/stage.ts";
 
 /** How far from the line the finger may be, in letter units (the letter is 100 high), by stage. */
 const REACH = [20, 16, 17];
+/** The more often the hand slips off, the wider the path grows, so no child is stuck on a letter. */
+const reachAfter = (stage: number, slips: number) => REACH[stage]! * (1 + Math.min(0.7, slips / 500));
 
 export async function trace(st: Stage, id: string, cases?: Case[]): Promise<void> {
   const box = get().letters[id]?.skills.trace?.box ?? 0;
@@ -32,7 +34,7 @@ async function write(st: Stage, id: string, kase: Case, stage: number, teach: bo
   const ds = strokesOf(id, kase);
   const paths = (cls: string) => ds.map((d) => `<path class="${cls}" d="${d}" pathLength="1"/>`).join("");
   const board = h("div", "board", `<svg viewBox="${VIEW}" class="pad"><path class="rule" d="M-8 10H108M-8 110H108"/><path class="rule mid" d="M-8 45H108"/>
-    <g class="ghost">${paths("")}</g><g class="ink">${paths("")}</g><path class="way"/><circle class="hand" r="6"/><g class="start"><circle r="9"/><text dy="4.500" text-anchor="middle"></text></g></svg>`);
+    <g class="ghost">${paths("")}</g><g class="ink">${paths("")}</g><path class="way"/><circle class="hand" r="6"/><g class="start"><circle r="9"/><text dy="4.5" text-anchor="middle"></text></g></svg>`);
   const svg = board.querySelector("svg")!;
   const ink = [...svg.querySelectorAll<SVGPathElement>(".ink path")];
   const start = svg.querySelector<SVGGElement>(".start")!, hand = svg.querySelector<SVGCircleElement>(".hand")!, way = svg.querySelector<SVGPathElement>(".way")!;
@@ -72,8 +74,8 @@ async function write(st: Stage, id: string, kase: Case, stage: number, teach: bo
   else if (stage === 0) await show();
 
   return new Promise<boolean>((done) => {
-    let s = 0, at = 0, on = false, near = 0, off = 0, last: { x: number; y: number } | null = null;
-    const reach = REACH[stage]!;
+    let s = 0, at = 0, on = false, near = 0, off = 0, slips = 0, last: { x: number; y: number } | null = null;
+    const reach = () => reachAfter(stage, slips);
     const place = () => {
       const p = pts[s]![at]!;
       start.setAttribute("transform", `translate(${p.x} ${p.y})`);
@@ -82,7 +84,7 @@ async function write(st: Stage, id: string, kase: Case, stage: number, teach: bo
       const q = pts[s]![Math.min(at + 7, pts[s]!.length - 1)]!;
       const a = Math.atan2(q.y - p.y, q.x - p.x), tip = { x: p.x + Math.cos(a) * 25, y: p.y + Math.sin(a) * 25 };
       const wing = (t: number) => `${tip.x + Math.cos(a + t) * 7} ${tip.y + Math.sin(a + t) * 7}`;
-      way.setAttribute("d", pts[s]!.length > 4 && at < pts[s]!.length - 5 ? `M${p.x + Math.cos(a) * 13} ${p.y + Math.sin(a) * 13}L${tip.x} ${tip.y}M${wing(2.500)}L${tip.x} ${tip.y}L${wing(-2.500)}` : "");
+      way.setAttribute("d", pts[s]!.length > 4 && at < pts[s]!.length - 5 ? `M${p.x + Math.cos(a) * 13} ${p.y + Math.sin(a) * 13}L${tip.x} ${tip.y}M${wing(2.5)}L${tip.x} ${tip.y}L${wing(-2.5)}` : "");
     };
     const where = (e: PointerEvent) => {
       const m = svg.getScreenCTM()!.inverse();
@@ -101,12 +103,12 @@ async function write(st: Stage, id: string, kase: Case, stage: number, teach: bo
     /** Moves the line on if the hand is close to the next part of the stroke. */
     const follow = (p: { x: number; y: number }) => {
       const line = pts[s]!;
-      let best = -1, d = reach;
+      let best = -1, d = reach();
       for (let i = at; i <= Math.min(at + 7, line.length - 1); i++) {
         const x = Math.hypot(line[i]!.x - p.x, line[i]!.y - p.y);
         if (x < d) { d = x; best = i; }
       }
-      if (best < 0) { off++; return; }
+      if (best < 0) { off++; slips++; return; }
       near++;
       at = Math.max(at, best);
       fill(s, Math.max(0.01, at / (line.length - 1)));
@@ -116,7 +118,7 @@ async function write(st: Stage, id: string, kase: Case, stage: number, teach: bo
       if (showing) return;
       e.preventDefault();
       const p = where(e), q = pts[s]![at]!;
-      if (Math.hypot(p.x - q.x, p.y - q.y) > reach * 1.500) { replay(start, "nudge"); return; }
+      if (Math.hypot(p.x - q.x, p.y - q.y) > reach() * 1.5) { slips += 10; replay(start, "nudge"); return; }
       on = true;
       last = p;
       try { svg.setPointerCapture(e.pointerId); } catch { /* a finger already lifted */ }

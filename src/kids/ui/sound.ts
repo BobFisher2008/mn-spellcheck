@@ -14,17 +14,30 @@ let turn = 0;
 let onTalk: (talking: boolean) => void = () => {};
 export const setTalker = (f: (talking: boolean) => void) => { onTalk = f; };
 
-export function hush() { turn++; player?.pause(); onTalk(false); }
+export function hush() { turn++; player?.pause(); finish(); onTalk(false); }
+
+/** Ends the recording being played, if any. Only one can be: they share the element. */
+let finish: () => void = () => {};
 
 function playOne(src: string): Promise<void> {
   return new Promise((done) => {
     const a = (player ??= new Audio());
+    let guard = 0;
+    // The element still sends events of the recording before this one: each may only end itself
+    const mine = () => {
+      if (finish !== mine) return;
+      finish = () => {};
+      clearTimeout(guard);
+      a.onended = a.onerror = null;
+      done();
+    };
+    finish();
+    finish = mine;
     // Never leave a child waiting for a recording that is missing or blocked
-    const guard = setTimeout(finish, 6000);
-    function finish() { clearTimeout(guard); a.onended = a.onerror = a.onpause = null; done(); }
-    a.onended = a.onerror = finish;
+    guard = window.setTimeout(mine, 8000);
+    a.onended = a.onerror = mine;
     a.src = src;
-    a.play().then(() => { a.onpause = finish; }, finish);
+    a.play().catch(mine);
   });
 }
 
@@ -32,6 +45,7 @@ function playOne(src: string): Promise<void> {
 export async function say(...ids: string[]): Promise<void> {
   const mine = ++turn;
   player?.pause();
+  finish();
   if (muted) return;
   onTalk(true);
   for (const id of ids) {

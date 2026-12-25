@@ -27,7 +27,6 @@ export class Stage {
   constructor(root: HTMLElement, onLeave: () => void) {
     const top = h("header", "bar");
     top.append(button("round", ICONS.home, "Нүүр", onLeave), this.stones, button("round", ICONS.ear, "Дахин сонсох", () => { sfx.tap(); this.repeat(); }));
-    
     this.el.addEventListener("pointerdown", () => clearTimeout(this.idle), true);
     this.el.append(top, this.body, h("div", "hill"), this.pal);
     root.replaceChildren(this.el);
