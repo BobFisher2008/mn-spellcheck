@@ -111,7 +111,8 @@ async function buildGames() {
   const bank = spawnSync(process.execPath, [join(ROOT, "tools", "kids", "build-bank.ts"), join(out, "bank.json")], { stdio: "inherit" });
   if (bank.status !== 0) throw new Error("tools/kids/build-bank.ts failed");
   // For review.html: computer-voice clips the recogniser did not fully understand, unless a person has recorded them
-  const heard = JSON.parse(await readFile(join(src, "audio", "generated", "quality.json"), "utf8"));
+  const quality = join(src, "audio", "generated", "quality.json"); // gone once a person has recorded everything
+  const heard = existsSync(quality) ? JSON.parse(await readFile(quality, "utf8")) : {};
   const doubts = Object.fromEntries(Object.entries(heard).filter(([f, q]) => q.miss > 0.25 && !existsSync(join(src, "audio", "recorded", `${f}.mp3`))).map(([f, q]) => [f, q.heard]));
   // A classic script (not a module) for older Android WebViews and file:// in the Android app
   await esbuild.build({ ...common, format: "iife", target: ["es2018", "chrome69"], entryPoints: { kids: join(src, "app", "main.ts"), spelling: join(src, "spelling", "standalone.ts"), review: join(src, "app", "review.ts") }, define: { VOICE_DOUBTS: JSON.stringify(doubts) }, outdir: out });
@@ -121,7 +122,7 @@ async function buildGames() {
   await cp(join(src, "app", "review.html"), join(out, "review.html"));
   await cp(join(src, "fonts"), join(out, "fonts"), { recursive: true, filter: (f) => !f.endsWith(".txt") });
   // Recordings: the computer voice, then a person's over it wherever there is one (docs/kids/VOICE.md)
-  for (const d of ["generated", "recorded"]) await cp(join(src, "audio", d), join(out, "audio"), { recursive: true, filter: (f) => !f.endsWith(".json") && !f.endsWith(".md") });
+  for (const d of ["generated", "recorded"].filter((d) => existsSync(join(src, "audio", d)))) await cp(join(src, "audio", d), join(out, "audio"), { recursive: true, filter: (f) => !f.endsWith(".json") && !f.endsWith(".md") });
   // The bank lists dictionary words (MPL-2.0): ship the dictionary licence with it.
   await copyLicenses(join(out, "licenses"));
   await cp(join(DICT, "LICENSE"), join(out, "licenses", "LICENSE-dictionary.txt"));

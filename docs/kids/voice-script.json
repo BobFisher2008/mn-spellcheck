@@ -1,0 +1,1054 @@
+[
+ {
+  "page": 1,
+  "kind": "sound",
+  "lines": [
+   {
+    "file": "sound-a",
+    "text": "а",
+    "hint": "алим"
+   },
+   {
+    "file": "sound-b",
+    "text": "б",
+    "hint": "бөмбөг"
+   },
+   {
+    "file": "sound-v",
+    "text": "в",
+    "hint": "вагон"
+   },
+   {
+    "file": "sound-g",
+    "text": "г",
+    "hint": "гэр"
+   },
+   {
+    "file": "sound-d",
+    "text": "д",
+    "hint": "дээл"
+   },
+   {
+    "file": "sound-ye",
+    "text": "е",
+    "hint": "ес"
+   },
+   {
+    "file": "sound-yo",
+    "text": "ё",
+    "hint": "ёотон"
+   },
+   {
+    "file": "sound-j",
+    "text": "ж",
+    "hint": "жүрж"
+   },
+   {
+    "file": "sound-z",
+    "text": "з",
+    "hint": "загас"
+   },
+   {
+    "file": "sound-i",
+    "text": "и",
+    "hint": "индүү"
+   },
+   {
+    "file": "sound-ii",
+    "text": "й",
+    "hint": "нохой"
+   },
+   {
+    "file": "sound-k",
+    "text": "к",
+    "hint": "кактус"
+   },
+   {
+    "file": "sound-l",
+    "text": "л",
+    "hint": "лаа"
+   },
+   {
+    "file": "sound-m",
+    "text": "м",
+    "hint": "мод"
+   },
+   {
+    "file": "sound-n",
+    "text": "н",
+    "hint": "нар"
+   },
+   {
+    "file": "sound-o",
+    "text": "о",
+    "hint": "од"
+   },
+   {
+    "file": "sound-oe",
+    "text": "ө",
+    "hint": "өндөг"
+   }
+  ]
+ },
+ {
+  "page": 2,
+  "kind": "sound",
+  "lines": [
+   {
+    "file": "sound-p",
+    "text": "п",
+    "hint": "пингвин"
+   },
+   {
+    "file": "sound-r",
+    "text": "р",
+    "hint": "робот"
+   },
+   {
+    "file": "sound-s",
+    "text": "с",
+    "hint": "сар"
+   },
+   {
+    "file": "sound-t",
+    "text": "т",
+    "hint": "тэмээ"
+   },
+   {
+    "file": "sound-u",
+    "text": "у",
+    "hint": "ус"
+   },
+   {
+    "file": "sound-ue",
+    "text": "ү",
+    "hint": "үүл"
+   },
+   {
+    "file": "sound-f",
+    "text": "ф",
+    "hint": "фламинго"
+   },
+   {
+    "file": "sound-kh",
+    "text": "х",
+    "hint": "хонь"
+   },
+   {
+    "file": "sound-ts",
+    "text": "ц",
+    "hint": "цас"
+   },
+   {
+    "file": "sound-ch",
+    "text": "ч",
+    "hint": "чихэр"
+   },
+   {
+    "file": "sound-sh",
+    "text": "ш",
+    "hint": "шувуу"
+   },
+   {
+    "file": "sound-shch",
+    "text": "щ",
+    "hint": "щит"
+   },
+   {
+    "file": "sound-y",
+    "text": "ы",
+    "hint": "аавын"
+   },
+   {
+    "file": "sound-e",
+    "text": "э",
+    "hint": "эрвээхэй"
+   },
+   {
+    "file": "sound-yu",
+    "text": "ю",
+    "hint": "юүдэн"
+   },
+   {
+    "file": "sound-ya",
+    "text": "я",
+    "hint": "ямаа"
+   }
+  ]
+ },
+ {
+  "page": 3,
+  "kind": "name",
+  "lines": [
+   {
+    "file": "name-a",
+    "text": "а",
+    "hint": "А"
+   },
+   {
+    "file": "name-b",
+    "text": "бэ",
+    "hint": "Б"
+   },
+   {
+    "file": "name-v",
+    "text": "вэ",
+    "hint": "В"
+   },
+   {
+    "file": "name-g",
+    "text": "гэ",
+    "hint": "Г"
+   },
+   {
+    "file": "name-d",
+    "text": "дэ",
+    "hint": "Д"
+   },
+   {
+    "file": "name-ye",
+    "text": "е",
+    "hint": "Е"
+   },
+   {
+    "file": "name-yo",
+    "text": "ё",
+    "hint": "Ё"
+   },
+   {
+    "file": "name-j",
+    "text": "жэ",
+    "hint": "Ж"
+   },
+   {
+    "file": "name-z",
+    "text": "зэ",
+    "hint": "З"
+   },
+   {
+    "file": "name-i",
+    "text": "и",
+    "hint": "И"
+   },
+   {
+    "file": "name-ii",
+    "text": "хагас и",
+    "hint": "Й"
+   },
+   {
+    "file": "name-k",
+    "text": "ка",
+    "hint": "К"
+   },
+   {
+    "file": "name-l",
+    "text": "эл",
+    "hint": "Л"
+   },
+   {
+    "file": "name-m",
+    "text": "эм",
+    "hint": "М"
+   },
+   {
+    "file": "name-n",
+    "text": "эн",
+    "hint": "Н"
+   },
+   {
+    "file": "name-o",
+    "text": "о",
+    "hint": "О"
+   },
+   {
+    "file": "name-oe",
+    "text": "ө",
+    "hint": "Ө"
+   },
+   {
+    "file": "name-p",
+    "text": "пэ",
+    "hint": "П"
+   }
+  ]
+ },
+ {
+  "page": 4,
+  "kind": "name",
+  "lines": [
+   {
+    "file": "name-r",
+    "text": "эр",
+    "hint": "Р"
+   },
+   {
+    "file": "name-s",
+    "text": "эс",
+    "hint": "С"
+   },
+   {
+    "file": "name-t",
+    "text": "тэ",
+    "hint": "Т"
+   },
+   {
+    "file": "name-u",
+    "text": "у",
+    "hint": "У"
+   },
+   {
+    "file": "name-ue",
+    "text": "ү",
+    "hint": "Ү"
+   },
+   {
+    "file": "name-f",
+    "text": "эф",
+    "hint": "Ф"
+   },
+   {
+    "file": "name-kh",
+    "text": "хэ",
+    "hint": "Х"
+   },
+   {
+    "file": "name-ts",
+    "text": "цэ",
+    "hint": "Ц"
+   },
+   {
+    "file": "name-ch",
+    "text": "чэ",
+    "hint": "Ч"
+   },
+   {
+    "file": "name-sh",
+    "text": "эш",
+    "hint": "Ш"
+   },
+   {
+    "file": "name-shch",
+    "text": "ща",
+    "hint": "Щ"
+   },
+   {
+    "file": "name-hh",
+    "text": "хатуугийн тэмдэг",
+    "hint": "Ъ"
+   },
+   {
+    "file": "name-y",
+    "text": "эр үгийн ы",
+    "hint": "Ы"
+   },
+   {
+    "file": "name-mm",
+    "text": "зөөлний тэмдэг",
+    "hint": "Ь"
+   },
+   {
+    "file": "name-e",
+    "text": "э",
+    "hint": "Э"
+   },
+   {
+    "file": "name-yu",
+    "text": "ю",
+    "hint": "Ю"
+   },
+   {
+    "file": "name-ya",
+    "text": "я",
+    "hint": "Я"
+   }
+  ]
+ },
+ {
+  "page": 5,
+  "kind": "syllable",
+  "lines": [
+   {
+    "file": "syl-a-n",
+    "text": "ан"
+   },
+   {
+    "file": "syl-n-a",
+    "text": "на"
+   },
+   {
+    "file": "syl-kh-a",
+    "text": "ха"
+   },
+   {
+    "file": "syl-kh-o",
+    "text": "хо"
+   },
+   {
+    "file": "syl-kh-u",
+    "text": "ху"
+   },
+   {
+    "file": "syl-kh-e",
+    "text": "хэ"
+   },
+   {
+    "file": "syl-b-a",
+    "text": "ба"
+   },
+   {
+    "file": "syl-b-o",
+    "text": "бо"
+   },
+   {
+    "file": "syl-b-u",
+    "text": "бу"
+   }
+  ]
+ },
+ {
+  "page": 6,
+  "kind": "word",
+  "lines": [
+   {
+    "file": "word-a-l-i-m",
+    "text": "алим"
+   },
+   {
+    "file": "word-a-ya-g-a",
+    "text": "аяга"
+   },
+   {
+    "file": "word-b-oe-m-b-oe-g",
+    "text": "бөмбөг"
+   },
+   {
+    "file": "word-b-a-a-v-g-a-ii",
+    "text": "баавгай"
+   },
+   {
+    "file": "word-v-a-g-o-n",
+    "text": "вагон"
+   },
+   {
+    "file": "word-v-a-a-r",
+    "text": "ваар"
+   },
+   {
+    "file": "word-g-e-r",
+    "text": "гэр"
+   },
+   {
+    "file": "word-g-u-t-a-l",
+    "text": "гутал"
+   },
+   {
+    "file": "word-d-e-e-l",
+    "text": "дээл"
+   },
+   {
+    "file": "word-d-u-g-u-ii",
+    "text": "дугуй"
+   },
+   {
+    "file": "word-ye-s",
+    "text": "ес"
+   },
+   {
+    "file": "word-ye-e-v-e-n",
+    "text": "еэвэн"
+   },
+   {
+    "file": "word-yo-o-t-o-n",
+    "text": "ёотон"
+   },
+   {
+    "file": "word-j-ue-r-j",
+    "text": "жүрж"
+   },
+   {
+    "file": "word-z-a-g-a-s",
+    "text": "загас"
+   },
+   {
+    "file": "word-z-a-a-n",
+    "text": "заан"
+   },
+   {
+    "file": "word-i-n-d-ue-ue",
+    "text": "индүү"
+   },
+   {
+    "file": "word-n-o-kh-o-ii",
+    "text": "нохой"
+   }
+  ]
+ },
+ {
+  "page": 7,
+  "kind": "word",
+  "lines": [
+   {
+    "file": "word-k-a-k-t-u-s",
+    "text": "кактус"
+   },
+   {
+    "file": "word-l-a-a",
+    "text": "лаа"
+   },
+   {
+    "file": "word-l-u-u-v-a-n",
+    "text": "лууван"
+   },
+   {
+    "file": "word-m-o-d",
+    "text": "мод"
+   },
+   {
+    "file": "word-m-u-u-r",
+    "text": "муур"
+   },
+   {
+    "file": "word-n-a-r",
+    "text": "нар"
+   },
+   {
+    "file": "word-n-o-m",
+    "text": "ном"
+   },
+   {
+    "file": "word-o-d",
+    "text": "од"
+   },
+   {
+    "file": "word-o-ii-m-s",
+    "text": "оймс"
+   },
+   {
+    "file": "word-oe-n-d-oe-g",
+    "text": "өндөг"
+   },
+   {
+    "file": "word-p-i-n-g-v-i-n",
+    "text": "пингвин"
+   },
+   {
+    "file": "word-r-o-b-o-t",
+    "text": "робот"
+   },
+   {
+    "file": "word-s-a-r",
+    "text": "сар"
+   },
+   {
+    "file": "word-s-ue-ue",
+    "text": "сүү"
+   },
+   {
+    "file": "word-t-e-m-e-e",
+    "text": "тэмээ"
+   },
+   {
+    "file": "word-t-a-l-kh",
+    "text": "талх"
+   },
+   {
+    "file": "word-u-s",
+    "text": "ус"
+   },
+   {
+    "file": "word-u-u-l",
+    "text": "уул"
+   }
+  ]
+ },
+ {
+  "page": 8,
+  "kind": "word",
+  "lines": [
+   {
+    "file": "word-ue-ue-l",
+    "text": "үүл"
+   },
+   {
+    "file": "word-ue-z-e-g",
+    "text": "үзэг"
+   },
+   {
+    "file": "word-f-l-a-m-i-n-g-o",
+    "text": "фламинго"
+   },
+   {
+    "file": "word-kh-o-n-mm",
+    "text": "хонь"
+   },
+   {
+    "file": "word-kh-a-ii-ch",
+    "text": "хайч"
+   },
+   {
+    "file": "word-ts-a-s",
+    "text": "цас"
+   },
+   {
+    "file": "word-ts-e-ts-e-g",
+    "text": "цэцэг"
+   },
+   {
+    "file": "word-ch-i-kh-e-r",
+    "text": "чихэр"
+   },
+   {
+    "file": "word-ch-i-kh",
+    "text": "чих"
+   },
+   {
+    "file": "word-sh-u-v-u-u",
+    "text": "шувуу"
+   },
+   {
+    "file": "word-sh-ue-d",
+    "text": "шүд"
+   },
+   {
+    "file": "word-shch-i-t",
+    "text": "щит"
+   },
+   {
+    "file": "word-ya-v-hh-ya",
+    "text": "явъя"
+   },
+   {
+    "file": "word-a-a-v-y-n",
+    "text": "аавын"
+   },
+   {
+    "file": "word-m-o-r-mm",
+    "text": "морь"
+   },
+   {
+    "file": "word-e-r-v-e-e-kh-e-ii",
+    "text": "эрвээхэй"
+   },
+   {
+    "file": "word-yu-ue-d-e-n",
+    "text": "юүдэн"
+   },
+   {
+    "file": "word-ya-m-a-a",
+    "text": "ямаа"
+   }
+  ]
+ },
+ {
+  "page": 9,
+  "kind": "word",
+  "lines": [
+   {
+    "file": "word-ue-kh-e-r",
+    "text": "үхэр"
+   },
+   {
+    "file": "word-g-a-kh-a-ii",
+    "text": "гахай"
+   },
+   {
+    "file": "word-t-a-kh-i-a",
+    "text": "тахиа"
+   },
+   {
+    "file": "word-t-u-u-l-a-ii",
+    "text": "туулай"
+   },
+   {
+    "file": "word-a-r-s-l-a-n",
+    "text": "арслан"
+   },
+   {
+    "file": "word-b-a-r",
+    "text": "бар"
+   },
+   {
+    "file": "word-m-e-l-kh-i-ii",
+    "text": "мэлхий"
+   },
+   {
+    "file": "word-m-o-g-o-ii",
+    "text": "могой"
+   },
+   {
+    "file": "word-kh-u-l-g-a-n-a",
+    "text": "хулгана"
+   },
+   {
+    "file": "word-ch-o-n-o",
+    "text": "чоно"
+   },
+   {
+    "file": "word-ue-n-e-g",
+    "text": "үнэг"
+   },
+   {
+    "file": "word-s-a-r-m-a-g-ch-i-n",
+    "text": "сармагчин"
+   },
+   {
+    "file": "word-z-oe-g-i-ii",
+    "text": "зөгий"
+   },
+   {
+    "file": "word-kh-a-v-ch",
+    "text": "хавч"
+   },
+   {
+    "file": "word-kh-ya-s-a-a",
+    "text": "хясаа"
+   },
+   {
+    "file": "word-g-a-d-i-l",
+    "text": "гадил"
+   },
+   {
+    "file": "word-t-a-r-v-a-s",
+    "text": "тарвас"
+   },
+   {
+    "file": "word-g-ue-z-e-e-l-z-g-e-n-e",
+    "text": "гүзээлзгэнэ"
+   }
+  ]
+ },
+ {
+  "page": 10,
+  "kind": "word",
+  "lines": [
+   {
+    "file": "word-b-ya-l-u-u",
+    "text": "бялуу"
+   },
+   {
+    "file": "word-sh-o-k-o-l-a-d",
+    "text": "шоколад"
+   },
+   {
+    "file": "word-b-ya-s-l-a-g",
+    "text": "бяслаг"
+   },
+   {
+    "file": "word-ts-a-ii",
+    "text": "цай"
+   },
+   {
+    "file": "word-b-o-r-o-o",
+    "text": "бороо"
+   },
+   {
+    "file": "word-s-o-l-o-n-g-o",
+    "text": "солонго"
+   },
+   {
+    "file": "word-s-a-r-n-a-ii",
+    "text": "сарнай"
+   },
+   {
+    "file": "word-n-a-v-ch",
+    "text": "навч"
+   },
+   {
+    "file": "word-d-a-l-a-ii",
+    "text": "далай"
+   },
+   {
+    "file": "word-g-a-l",
+    "text": "гал"
+   },
+   {
+    "file": "word-b-a-ii-sh-i-n",
+    "text": "байшин"
+   },
+   {
+    "file": "word-m-a-sh-i-n",
+    "text": "машин"
+   },
+   {
+    "file": "word-o-n-g-o-ts",
+    "text": "онгоц"
+   },
+   {
+    "file": "word-b-oe-m-b-oe-l-oe-g",
+    "text": "бөмбөлөг"
+   },
+   {
+    "file": "word-b-e-l-e-g",
+    "text": "бэлэг"
+   },
+   {
+    "file": "word-kh-a-r-a-n-d-a-a",
+    "text": "харандаа"
+   },
+   {
+    "file": "word-ts-ue-n-kh",
+    "text": "цүнх"
+   },
+   {
+    "file": "word-m-a-l-g-a-ii",
+    "text": "малгай"
+   }
+  ]
+ },
+ {
+  "page": 11,
+  "kind": "word",
+  "lines": [
+   {
+    "file": "word-ts-a-g",
+    "text": "цаг"
+   },
+   {
+    "file": "word-u-t-a-s",
+    "text": "утас"
+   },
+   {
+    "file": "word-t-ue-l-kh-ue-ue-r",
+    "text": "түлхүүр"
+   },
+   {
+    "file": "word-kh-a-l-b-a-g-a",
+    "text": "халбага"
+   },
+   {
+    "file": "word-o-r",
+    "text": "ор"
+   },
+   {
+    "file": "word-n-ue-d",
+    "text": "нүд"
+   },
+   {
+    "file": "word-kh-a-m-a-r",
+    "text": "хамар"
+   },
+   {
+    "file": "word-z-ue-r-kh",
+    "text": "зүрх"
+   },
+   {
+    "file": "word-g-a-r",
+    "text": "гар"
+   },
+   {
+    "file": "word-kh-oe-l",
+    "text": "хөл"
+   },
+   {
+    "file": "word-kh-ue-ue-kh-e-d",
+    "text": "хүүхэд"
+   },
+   {
+    "file": "word-e-e-j",
+    "text": "ээж"
+   },
+   {
+    "file": "word-a-a-v",
+    "text": "аав"
+   },
+   {
+    "file": "word-e-m-e-e",
+    "text": "эмээ"
+   },
+   {
+    "file": "word-oe-v-oe-oe",
+    "text": "өвөө"
+   },
+   {
+    "file": "word-kh-ue-ue",
+    "text": "хүү"
+   },
+   {
+    "file": "word-o-kh-i-n",
+    "text": "охин"
+   }
+  ]
+ },
+ {
+  "page": 12,
+  "kind": "line",
+  "lines": [
+   {
+    "file": "line-hello",
+    "text": "Сайн уу! Би Ботго. Хамт тоглоё!"
+   },
+   {
+    "file": "line-start",
+    "text": "Том товчийг дараарай."
+   },
+   {
+    "file": "line-meet",
+    "text": "Шинэ үсэгтэй танилцъя!"
+   },
+   {
+    "file": "line-tap",
+    "text": "Үсгээ дараарай."
+   },
+   {
+    "file": "line-pictures",
+    "text": "Зураг дээр дараад сонсоорой."
+   },
+   {
+    "file": "line-watch",
+    "text": "Сайн хараарай. Ингэж бичнэ."
+   },
+   {
+    "file": "line-trace",
+    "text": "Одоо чи бичээрэй."
+   },
+   {
+    "file": "line-alone",
+    "text": "Одоо өөрөө бичээрэй."
+   },
+   {
+    "file": "line-find",
+    "text": "Энэ үсгийг олоорой."
+   },
+   {
+    "file": "line-match",
+    "text": "Жижиг үсгийг нь олоорой."
+   },
+   {
+    "file": "line-sound",
+    "text": "Энэ авиаг сонсоод үсгийг нь олоорой."
+   },
+   {
+    "file": "line-first",
+    "text": "Аль зураг энэ авиагаар эхэлдэг вэ?"
+   },
+   {
+    "file": "line-inside",
+    "text": "Энэ үсэг үгийн дотор байдаг."
+   },
+   {
+    "file": "line-syllable",
+    "text": "Хоёр үсгийг нийлүүлээрэй."
+   }
+  ]
+ },
+ {
+  "page": 13,
+  "kind": "line",
+  "lines": [
+   {
+    "file": "line-word",
+    "text": "Үгээ угсраарай."
+   },
+   {
+    "file": "line-spell",
+    "text": "Сонсоод үгээ өөрөө угсраарай."
+   },
+   {
+    "file": "line-review",
+    "text": "Өмнөх үсгүүдээ санацгаая!"
+   },
+   {
+    "file": "line-feed",
+    "text": "Би өлсөж байна. Энэ үсэгтэй алимыг надад өгөөрэй."
+   },
+   {
+    "file": "line-pairs",
+    "text": "Том, жижиг хоёр үсгийг хослуулаарай."
+   },
+   {
+    "file": "line-hunt",
+    "text": "Энэ үсэг нуугдсан байна. Бүгдийг нь олоорой."
+   },
+   {
+    "file": "line-strips",
+    "text": "Зургийг зөв дарааллаар нь эвлүүлээрэй."
+   },
+   {
+    "file": "line-good1",
+    "text": "Гайхалтай!"
+   },
+   {
+    "file": "line-good2",
+    "text": "Сайн байна!"
+   },
+   {
+    "file": "line-good3",
+    "text": "Яг зөв!"
+   },
+   {
+    "file": "line-good4",
+    "text": "Ёстой мундаг!"
+   },
+   {
+    "file": "line-again",
+    "text": "Дахиад оролдоорой!"
+   },
+   {
+    "file": "line-look",
+    "text": "Би тусалъя. Энд байна."
+   },
+   {
+    "file": "line-sticker",
+    "text": "Шинэ наалт авлаа!"
+   }
+  ]
+ },
+ {
+  "page": 14,
+  "kind": "line",
+  "lines": [
+   {
+    "file": "line-award",
+    "text": "Баяр хүргэе!"
+   },
+   {
+    "file": "line-game",
+    "text": "Шинэ тоглоом нээгдлээ!"
+   },
+   {
+    "file": "line-bye",
+    "text": "Өнөөдөр сайн сурлаа. Маргааш дахиад тоглоё!"
+   },
+   {
+    "file": "line-rest",
+    "text": "Нүдээ амраагаарай. Гадаа тоглоорой."
+   },
+   {
+    "file": "line-closed",
+    "text": "Энэ удахгүй нээгдэнэ."
+   },
+   {
+    "file": "line-letters",
+    "text": "Үсгүүд."
+   },
+   {
+    "file": "line-games",
+    "text": "Тоглоомууд."
+   },
+   {
+    "file": "line-stickers",
+    "text": "Миний наалтууд."
+   },
+   {
+    "file": "line-spelling",
+    "text": "Зөв бичье!"
+   },
+   {
+    "file": "line-ask-letter",
+    "text": "Ямар үсгээр эхэлдэг вэ?"
+   },
+   {
+    "file": "line-ask-what",
+    "text": "Энэ юу вэ?"
+   },
+   {
+    "file": "line-ask-missing",
+    "text": "Аль үсэг дутуу байна?"
+   },
+   {
+    "file": "line-ask-right",
+    "text": "Аль нь зөв бэ?"
+   }
+  ]
+ }
+]

@@ -8,13 +8,23 @@ learnt from volunteers who did not agree to be imitated. Before a public or paid
 
 ## Recording a person
 
-1. `node tools/kids/clips.ts` prints the script: file name and text of each line (about 225, an hour or so).
-2. Quiet room, a warm and unhurried voice, about half a second of silence at most around each line. Letter
-   sounds short and pure: «м», not «эм» or «мэ».
-3. Save as MP3, mono, with the file name from the list, in `src/kids/audio/recorded/`. That is all: a
-   recording there replaces the computer's in the next build. Start with the `sound-…` files.
+1. `node tools/kids/voice-script.ts` writes `dist/voice-script/script.html`: print it. 14 pages, 225 lines, about
+   an hour, with instructions in Mongolian and a permission form to sign. The doubtful letter sounds come first.
+2. The speaker records each page as one file on a phone and names it with the page number (`1.m4a`, `2.m4a` …),
+   leaving about two seconds of quiet after every line. After a mistake, that page is read again from the top.
+3. `node tools/kids/import-voice.ts <folder>` (needs ffmpeg) cuts the pages into clips in
+   `src/kids/audio/recorded/`. It uses a page only if exactly the right number of lines is found, and lists the
+   pages to record again. Pages can come in over several days; the computer voice fills in for the rest.
+4. `npm run build:games`, then listen to everything in `review.html` (below). The tool counts lines; it cannot
+   hear a wrong word.
+5. When every page is in, delete `src/kids/audio/generated/`, its line in THIRD_PARTY_NOTICES.md, and the
+   computer-voice sentence on the adults' page.
 
-Written permission from the speaker belongs with the recordings.
+`docs/kids/voice-script.json` is the script the tool cuts by. If the app's words change later, a test asks for a
+new script; import recordings made from the old one first. One clip can also be replaced by hand: save it as MP3 in
+`recorded/` under its name from the JSON.
+
+Keep the signed permission outside the repository: it holds a person's name.
 
 ## Checking
 
