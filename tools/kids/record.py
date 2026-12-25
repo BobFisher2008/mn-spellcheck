@@ -64,13 +64,28 @@ def runs(w, sr):
         if not x and s is not None: out.append([s, i]); s = None
     return h, [r for r in out if r[1] - r[0] >= 3]
 
-def split(w, sr, n):
-    """Cuts a list of words at its n-1 longest pauses; None when there are not enough."""
+def split(w, sr, words):
+    """Finds each word of a spoken list: tries every way to share the stretches of sound out among the
+    words, in order, and takes the one the recogniser understands best. Pauses alone are not enough: a
+    word can hold a pause, and two words can run together. Returns (sound, heard, miss) per word."""
     h, r = runs(w, sr)
-    while len(r) > n:
-        i = int(np.argmin([r[i + 1][0] - r[i][1] for i in range(len(r) - 1)]))
-        r[i] = [r[i][0], r.pop(i + 1)[1]]
-    return [w[max(0, a * h - int(sr * .04)):b * h + int(sr * .08)] for a, b in r] if len(r) == n else None
+    joined = []
+    for x in r:  # stretches less than 60 ms apart belong together
+        if joined and x[0] - joined[-1][1] < 6: joined[-1][1] = x[1]
+        else: joined.append(list(x))
+    r, n = joined, len(words)
+    if len(r) < n or len(r) > n * 3: return None
+    cut = lambda i, j: w[max(0, r[i][0] * h - int(sr * .04)):r[j][1] * h + int(sr * .08)]
+    heard = {(i, j): hear(cut(i, j), sr) for i in range(len(r)) for j in range(i, min(i + 3, len(r)))}
+    best = {(0, 0): (0, [])}
+    for k, word in enumerate(words):
+        for i in range(len(r)):
+            if (k, i) not in best: continue
+            for j in range(i, min(i + 3, len(r))):
+                m = min(1.5, miss(word, heard[i, j])); t = best[k, i][0] + m
+                if (k + 1, j + 1) not in best or t < best[k + 1, j + 1][0]:
+                    best[k + 1, j + 1] = (t, best[k, i][1] + [(cut(i, j), heard[i, j], m)])
+    return best.get((n, len(r)), (0, None))[1]
 
 def keep(c, w, sr, score, heard):
     old = Q.get(c["file"])
@@ -94,14 +109,14 @@ for n in range(PASSES):
         w = w[max(0, r[0][0] * h - int(sr * .04)):r[-1][1] * h + int(sr * .1)]
         got = hear(w, sr); keep(c, w, sr, miss(c["text"], got), got)
         print(round(time.time() - t0), c["file"], Q[c["file"]]["miss"], flush=True)
+    size = (6, 4, 3)[min(n, 2)]
     for kind in ("word", "name", "syllable"):
-        rest = todo((kind,), 0 if n else 1)
+        rest = todo((kind,), .2 if n else 1)
         random.Random(n).shuffle(rest)
-        for i in range(0, len(rest), 6):
-            g = rest[i:i + 6]
-            w, sr = say(", ".join(c["text"].capitalize() for c in g) + ".", .6, n * 100 + i)
-            parts = split(w, sr, len(g))
+        for i in range(0, len(rest), size):
+            g = rest[i:i + size]
+            w, sr = say(", ".join(c["text"].capitalize() for c in g) + ".", (.6, .5, .55)[n % 3], n * 100 + i)
+            parts = split(w, sr, [c["text"] for c in g])
             if not parts: print(round(time.time() - t0), "no clear pauses:", [c["text"] for c in g], flush=True); continue
-            for c, x in zip(g, parts):
-                got = hear(x, sr); keep(c, x, sr, miss(c["text"], got), got)
-            print(round(time.time() - t0), kind, [(c["text"], Q[c["file"]]["heard"]) for c in g], flush=True)
+            for c, (x, got, m) in zip(g, parts): keep(c, x, sr, m, got)
+            print(round(time.time() - t0), n, kind, [(c["text"], Q[c["file"]]["heard"], Q[c["file"]]["miss"]) for c in g if c["file"] in Q], flush=True)

@@ -22,18 +22,20 @@ export class Stage {
   private pal = button("pal", mascot(), "Ботго", () => { this.mood("cheer"); this.repeat(); });
   private prompt: string[] = [];
   private open = true;
+  private idle = 0;
 
   constructor(root: HTMLElement, onLeave: () => void) {
     const top = h("header", "bar");
     top.append(button("round", ICONS.home, "Нүүр", onLeave), this.stones, button("round", ICONS.ear, "Дахин сонсох", () => { sfx.tap(); this.repeat(); }));
     
+    this.el.addEventListener("pointerdown", () => clearTimeout(this.idle), true);
     this.el.append(top, this.body, h("div", "hill"), this.pal);
     root.replaceChildren(this.el);
     setTalker((on) => this.pal.classList.toggle("talking", on));
     startClock();
   }
 
-  close() { this.open = false; hush(); stopClock(); }
+  close() { this.open = false; clearTimeout(this.idle); hush(); stopClock(); }
 
   progress(done: number, all: number) {
     this.stones.replaceChildren(...Array.from({ length: all }, (_, i) => h("i", i < done ? "done" : i === done ? "now" : "")));
@@ -47,7 +49,13 @@ export class Stage {
   }
 
   /** Sets the spoken instruction (the ear button repeats it) and says it. */
-  ask(...ids: string[]): Promise<void> { this.prompt = ids; return this.say(...ids); }
+  async ask(...ids: string[]): Promise<void> {
+    this.prompt = ids;
+    clearTimeout(this.idle);
+    await this.say(...ids);
+    // A child who has drifted off is asked once more, once: a voice that keeps calling is a nag
+    if (this.prompt === ids) this.idle = window.setTimeout(() => { if (this.open && this.prompt === ids) { this.mood("think"); this.repeat(); } }, 15000);
+  }
   repeat() { void say(...this.prompt); }
   say(...ids: string[]): Promise<void> { return this.wait(say(...ids)); }
 

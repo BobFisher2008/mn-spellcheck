@@ -61,10 +61,10 @@ for letters, frame, cut in ((HELD, "а{}", lambda w, sr: hold(tail(w, sr), sr)),
         g = letters[i:i + 5]
         for seed in range(4):
             w, sr = say(", ".join(frame.format(c).capitalize() for c in g) + ".", .55, 40 + seed)
-            p = split(w, sr, len(g))
+            p = split(w, sr, [frame.format(c) for c in g])
             if p: break
         if not p: print("no clear pauses", g); continue
-        for c, x in zip(g, p):
+        for c, (x, _, _) in zip(g, p):
             y = cut(x, sr)
             print(c, "from", hear(x, sr), "→", round(len(y) / sr, 2), "s", hear(y, sr), flush=True)
             keep(SOUND[c], y, sr, .5, hear(y, sr))  # .5: not measured, always for a person to check

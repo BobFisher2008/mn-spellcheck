@@ -8,7 +8,7 @@
 // Opened there, the game can be saved to the home screen ("Add to Home screen" / "Install app")
 // and then plays with no internet. Phones pick up a new version the next time the game is opened
 // online. Uses the gh CLI and git; the code repository itself stays private.
-import { cp, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { cp, mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { spawnSync } from "node:child_process";
 import { dirname, join, resolve } from "node:path";
@@ -34,10 +34,6 @@ try {
   const app = join(work, "app");
   await rm(app, { recursive: true, force: true });
   await cp(join(ROOT, "dist", "games"), app, { recursive: true, filter: (src) => !src.endsWith(".map") && !src.endsWith("bank.json") });
-  // The link back to the spellchecker site does not belong on the download site
-  const page = join(app, "index.html");
-  await writeFile(page, (await readFile(page, "utf8")).replace(/\s*<a class="weblink" href="\.\.\/">[^<]*<\/a>/g, ""));
-
   const git = (...a) => run("git", ["-C", work, ...a], { stdio: ["ignore", "pipe", "inherit"] }).stdout;
   git("add", "-A", "app");
   if (!git("status", "--porcelain").trim()) { console.log("web app: no changes"); process.exit(0); }
