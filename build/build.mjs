@@ -110,8 +110,11 @@ async function buildGames() {
   const src = join(ROOT, "src", "kids");
   const bank = spawnSync(process.execPath, [join(ROOT, "tools", "kids", "build-bank.ts"), join(out, "bank.json")], { stdio: "inherit" });
   if (bank.status !== 0) throw new Error("tools/kids/build-bank.ts failed");
+  // For review.html: computer-voice clips the recogniser did not fully understand, unless a person has recorded them
+  const heard = JSON.parse(await readFile(join(src, "audio", "generated", "quality.json"), "utf8"));
+  const doubts = Object.fromEntries(Object.entries(heard).filter(([f, q]) => q.miss > 0.25 && !existsSync(join(src, "audio", "recorded", `${f}.mp3`))).map(([f, q]) => [f, q.heard]));
   // A classic script (not a module) for older Android WebViews and file:// in the Android app
-  await esbuild.build({ ...common, format: "iife", target: ["es2018", "chrome69"], entryPoints: { kids: join(src, "app", "main.ts"), spelling: join(src, "spelling", "standalone.ts"), review: join(src, "app", "review.ts") }, outdir: out });
+  await esbuild.build({ ...common, format: "iife", target: ["es2018", "chrome69"], entryPoints: { kids: join(src, "app", "main.ts"), spelling: join(src, "spelling", "standalone.ts"), review: join(src, "app", "review.ts") }, define: { VOICE_DOUBTS: JSON.stringify(doubts) }, outdir: out });
   await esbuild.build({ entryPoints: { kids: join(src, "app", "styles.css") }, bundle: true, minify: true, target: ["chrome69"], external: ["fonts/*"], outdir: out, logLevel: "warning" });
   await cp(join(src, "app", "index.html"), join(out, "index.html"));
   await cp(join(src, "spelling", "spelling.html"), join(out, "spelling.html"));

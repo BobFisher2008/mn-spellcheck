@@ -27,7 +27,7 @@ const VOWELS = "аоуэиөү";
  * The step between letters and words, used on the days when the letters met so far (after н, х and б)
  * do not yet spell a new picture word. A short list on purpose: each needs a really good recording.
  */
-export const SYLLABLES: readonly string[] = "на но ха хо ху хэ ба бо бу бэ".split(" ");
+export const SYLLABLES: readonly string[] = "ан на ха хо ху хэ ба бо бу".split(" ");
 export const syllablesFor = (known: ReadonlySet<string>, focus?: string): string[] =>
   SYLLABLES.filter((s) => [...s].every((c) => known.has(c)) && (!focus || s.includes(focus)));
 

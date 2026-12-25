@@ -1,0 +1,1127 @@
+{
+"line-again": {
+"text": "Дахиад оролдоорой!",
+"heard": "нахяа доролдоорой",
+"miss": 0.12
+},
+"line-alone": {
+"text": "Одоо өөрөө бичээрэй.",
+"heard": "одоо өөрөө бичээрэй",
+"miss": 0.0
+},
+"line-ask-letter": {
+"text": "Ямар үсгээр эхэлдэг вэ?",
+"heard": "ямар үүсгээрэ эхэлдэг вэ",
+"miss": 0.11
+},
+"line-ask-missing": {
+"text": "Аль үсэг дутуу байна?",
+"heard": "ал үүсэг дутуу байна",
+"miss": 0.06
+},
+"line-ask-right": {
+"text": "Аль нь зөв бэ?",
+"heard": "ал нь зөв бэ",
+"miss": 0.1
+},
+"line-ask-what": {
+"text": "Энэ юу вэ?",
+"heard": "энэ юу вэ",
+"miss": 0.0
+},
+"line-award": {
+"text": "Баяр хүргэе!",
+"heard": "баяр хүргэй",
+"miss": 0.1
+},
+"line-bye": {
+"text": "Өнөөдөр сайн сурлаа. Маргааш дахиад тоглоё!",
+"heard": "өнөөдөр сайн сурлаа маргааш дахаад тоглув",
+"miss": 0.08
+},
+"line-closed": {
+"text": "Энэ удахгүй нээгдэнэ.",
+"heard": "энэ удахгүй нээгдэнэ",
+"miss": 0.0
+},
+"line-feed": {
+"text": "Би өлсөж байна. Энэ үсэгтэй алимыг надад өгөөрэй.",
+"heard": "би өлсөж байна энэ үсэгтэй алимыг надад өгүөрүй",
+"miss": 0.05
+},
+"line-find": {
+"text": "Энэ үсгийг олоорой.",
+"heard": "энэ усгийг олооруй",
+"miss": 0.12
+},
+"line-first": {
+"text": "Аль зураг энэ авиагаар эхэлдэг вэ?",
+"heard": "ал зураг энэ авиагаар эхэлдэг вэ",
+"miss": 0.04
+},
+"line-game": {
+"text": "Шинэ тоглоом нээгдлээ!",
+"heard": "шинэ тоглоом нээгдлээ",
+"miss": 0.0
+},
+"line-games": {
+"text": "Тоглоомууд.",
+"heard": "тоглоомууд",
+"miss": 0.0
+},
+"line-good1": {
+"text": "Гайхалтай!",
+"heard": "гайхалтай",
+"miss": 0.0
+},
+"line-good2": {
+"text": "Сайн байна!",
+"heard": "сайн байна",
+"miss": 0.0
+},
+"line-good3": {
+"text": "Яг зөв!",
+"heard": "зөв",
+"miss": 0.4
+},
+"line-good4": {
+"text": "Ёстой мундаг!",
+"heard": "ч стой мундаг",
+"miss": 0.09
+},
+"line-hello": {
+"text": "Сайн уу! Би Ботго. Хамт тоглоё!",
+"heard": "сайн уу би ботгон хамт тоглов",
+"miss": 0.09
+},
+"line-hunt": {
+"text": "Энэ үсэг нуугдсан байна. Бүгдийг нь олоорой.",
+"heard": "энэ үсэг нугдсан байна бүгдийг нь олоорой",
+"miss": 0.03
+},
+"line-inside": {
+"text": "Энэ үсэг үгийн дотор байдаг.",
+"heard": "энэ үсэг үгийн дотор байдаг",
+"miss": 0.0
+},
+"line-letters": {
+"text": "Үсгүүд.",
+"heard": "үсгүүд",
+"miss": 0.0
+},
+"line-look": {
+"text": "Би тусалъя. Энд байна.",
+"heard": "би туслая энд байна",
+"miss": 0.12
+},
+"line-match": {
+"text": "Жижиг үсгийг нь олоорой.",
+"heard": "шийжиг үсэхийг нь олоорой",
+"miss": 0.2
+},
+"line-meet": {
+"text": "Шинэ үсэгтэй танилцъя!",
+"heard": "шинэ үүсэхтээ танилцъя",
+"miss": 0.16
+},
+"line-pairs": {
+"text": "Том, жижиг хоёр үсгийг хослуулаарай.",
+"heard": "том жижиг хоёр үсэхийг хослуулаарай",
+"miss": 0.07
+},
+"line-pictures": {
+"text": "Зураг дээр дараад сонсоорой.",
+"heard": "зураг дээр дараад сонсоорүй",
+"miss": 0.04
+},
+"line-rest": {
+"text": "Нүдээ амраагаарай. Гадаа тоглоорой.",
+"heard": "үдээ амраагарай гадаад тоглоорой",
+"miss": 0.1
+},
+"line-review": {
+"text": "Өмнөх үсгүүдээ санацгаая!",
+"heard": "өмнөх үсгүүдээ санацгаая",
+"miss": 0.0
+},
+"line-sound": {
+"text": "Энэ авиаг сонсоод үсгийг нь олоорой.",
+"heard": "энэ навяг сонсоод үсэхийг нь олоорой",
+"miss": 0.17
+},
+"line-spell": {
+"text": "Сонсоод үгээ өөрөө угсраарай.",
+"heard": "сонсоод үгээ өөрөө угсраарай",
+"miss": 0.0
+},
+"line-spelling": {
+"text": "Зөв бичье!",
+"heard": "өв бичий",
+"miss": 0.38
+},
+"line-start": {
+"text": "Том товчийг дараарай.",
+"heard": "том товчиг дараарай",
+"miss": 0.06
+},
+"line-sticker": {
+"text": "Шинэ наалт авлаа!",
+"heard": "шинэ наалд авлаа",
+"miss": 0.07
+},
+"line-stickers": {
+"text": "Миний наалтууд.",
+"heard": "миний наалтууд",
+"miss": 0.0
+},
+"line-strips": {
+"text": "Зургийг зөв дарааллаар нь эвлүүлээрэй.",
+"heard": "бургийг зөв дарааллаар нь хэвлүүлээрэй",
+"miss": 0.06
+},
+"line-syllable": {
+"text": "Хоёр үсгийг нийлүүлээрэй.",
+"heard": "хоёр үсгийг нийлүүлээрэй",
+"miss": 0.0
+},
+"line-tap": {
+"text": "Үсгээ дараарай.",
+"heard": "эсгээ дараарай",
+"miss": 0.08
+},
+"line-trace": {
+"text": "Одоо чи бичээрэй.",
+"heard": "одоо чи бичээрэй",
+"miss": 0.0
+},
+"line-watch": {
+"text": "Сайн хараарай. Ингэж бичнэ.",
+"heard": "сайн хараарай ингэж бичнэ",
+"miss": 0.0
+},
+"line-word": {
+"text": "Үгээ угсраарай.",
+"heard": "үгээ угсраарай",
+"miss": 0.0
+},
+"name-a": {
+"text": "а",
+"heard": "аа",
+"miss": 0.0
+},
+"name-b": {
+"text": "бэ",
+"heard": "бэ",
+"miss": 0.0
+},
+"name-ch": {
+"text": "чэ",
+"heard": "чи",
+"miss": 0.5
+},
+"name-d": {
+"text": "дэ",
+"heard": "ээ",
+"miss": 0.5
+},
+"name-e": {
+"text": "э",
+"heard": "э",
+"miss": 0.0
+},
+"name-f": {
+"text": "эф",
+"heard": "эг",
+"miss": 0.5
+},
+"name-g": {
+"text": "гэ",
+"heard": "гэ",
+"miss": 0.0
+},
+"name-hh": {
+"text": "хатуугийн тэмдэг",
+"heard": "хатуугийн тэмдэг",
+"miss": 0.0
+},
+"name-i": {
+"text": "и",
+"heard": "и",
+"miss": 0.0
+},
+"name-ii": {
+"text": "хагас и",
+"heard": "хагасю",
+"miss": 0.17
+},
+"name-j": {
+"text": "жэ",
+"heard": "ээ",
+"miss": 0.5
+},
+"name-k": {
+"text": "ка",
+"heard": "ка",
+"miss": 0.0
+},
+"name-kh": {
+"text": "хэ",
+"heard": "хээ",
+"miss": 0.0
+},
+"name-l": {
+"text": "эл",
+"heard": "эл",
+"miss": 0.0
+},
+"name-m": {
+"text": "эм",
+"heard": "эм",
+"miss": 0.0
+},
+"name-mm": {
+"text": "зөөлний тэмдэг",
+"heard": "зөөлний тэмдэг",
+"miss": 0.0
+},
+"name-n": {
+"text": "эн",
+"heard": "эн",
+"miss": 0.0
+},
+"name-o": {
+"text": "о",
+"heard": "о",
+"miss": 0.0
+},
+"name-oe": {
+"text": "ө",
+"heard": "н",
+"miss": 1.0
+},
+"name-p": {
+"text": "пэ",
+"heard": "дэ",
+"miss": 0.5
+},
+"name-r": {
+"text": "эр",
+"heard": "эр",
+"miss": 0.0
+},
+"name-s": {
+"text": "эс",
+"heard": "эс",
+"miss": 0.0
+},
+"name-sh": {
+"text": "эш",
+"heard": "иш",
+"miss": 0.5
+},
+"name-shch": {
+"text": "ща",
+"heard": "ма",
+"miss": 0.5
+},
+"name-t": {
+"text": "тэ",
+"heard": "тэ",
+"miss": 0.0
+},
+"name-ts": {
+"text": "цэ",
+"heard": "э",
+"miss": 0.5
+},
+"name-u": {
+"text": "у",
+"heard": "уу",
+"miss": 0.0
+},
+"name-ue": {
+"text": "ү",
+"heard": "үү",
+"miss": 0.0
+},
+"name-v": {
+"text": "вэ",
+"heard": "э",
+"miss": 0.5
+},
+"name-y": {
+"text": "эр үгийн ы",
+"heard": "эрүгийн",
+"miss": 0.12
+},
+"name-ya": {
+"text": "я",
+"heard": "from «ямаа»",
+"miss": 0.5
+},
+"name-ye": {
+"text": "е",
+"heard": "би",
+"miss": 1.5
+},
+"name-yo": {
+"text": "ё",
+"heard": "from «ёотон»",
+"miss": 0.5
+},
+"name-yu": {
+"text": "ю",
+"heard": "from «юүдэн»",
+"miss": 0.5
+},
+"name-z": {
+"text": "зэ",
+"heard": "дээ",
+"miss": 0.5
+},
+"sound-a": {
+"text": "а",
+"heard": "аа",
+"miss": 0.0
+},
+"sound-b": {
+"text": "б",
+"heard": "from «ба»",
+"miss": 0.5
+},
+"sound-ch": {
+"text": "ч",
+"heard": "from «ча»",
+"miss": 0.5
+},
+"sound-d": {
+"text": "д",
+"heard": "from «у»",
+"miss": 0.5
+},
+"sound-e": {
+"text": "э",
+"heard": "э",
+"miss": 0.0
+},
+"sound-f": {
+"text": "ффф",
+"heard": "from «уж»",
+"miss": 0.5
+},
+"sound-g": {
+"text": "г",
+"heard": "from «га»",
+"miss": 0.5
+},
+"sound-i": {
+"text": "и",
+"heard": "и",
+"miss": 0.0
+},
+"sound-ii": {
+"text": "и",
+"heard": "и",
+"miss": 0.0
+},
+"sound-j": {
+"text": "жжж",
+"heard": "from «уж»",
+"miss": 0.5
+},
+"sound-k": {
+"text": "к",
+"heard": "from «ку»",
+"miss": 0.5
+},
+"sound-kh": {
+"text": "ххх",
+"heard": "from «ах»",
+"miss": 0.5
+},
+"sound-l": {
+"text": "ллл",
+"heard": "from «ал»",
+"miss": 0.5
+},
+"sound-m": {
+"text": "ммм",
+"heard": "from «ам»",
+"miss": 0.5
+},
+"sound-n": {
+"text": "ннн",
+"heard": "from «ан»",
+"miss": 0.5
+},
+"sound-o": {
+"text": "о",
+"heard": "о",
+"miss": 0.0
+},
+"sound-oe": {
+"text": "ө",
+"heard": "н",
+"miss": 1.0
+},
+"sound-p": {
+"text": "п",
+"heard": "from «э»",
+"miss": 0.5
+},
+"sound-r": {
+"text": "ррр",
+"heard": "from «ар»",
+"miss": 0.5
+},
+"sound-s": {
+"text": "ссс",
+"heard": "from «ас»",
+"miss": 0.5
+},
+"sound-sh": {
+"text": "шшш",
+"heard": "from «аш»",
+"miss": 0.5
+},
+"sound-shch": {
+"text": "шшш",
+"heard": "from «аш»",
+"miss": 0.5
+},
+"sound-t": {
+"text": "т",
+"heard": "from «та»",
+"miss": 0.5
+},
+"sound-ts": {
+"text": "ц",
+"heard": "from «онгоц»",
+"miss": 0.5
+},
+"sound-u": {
+"text": "у",
+"heard": "уу",
+"miss": 0.0
+},
+"sound-ue": {
+"text": "ү",
+"heard": "үү",
+"miss": 0.0
+},
+"sound-v": {
+"text": "ввв",
+"heard": "from «ав»",
+"miss": 0.5
+},
+"sound-y": {
+"text": "и",
+"heard": "и",
+"miss": 0.0
+},
+"sound-ya": {
+"text": "я",
+"heard": "from «ямаа»",
+"miss": 0.5
+},
+"sound-ye": {
+"text": "е",
+"heard": "би",
+"miss": 1.5
+},
+"sound-yo": {
+"text": "ё",
+"heard": "from «ёотон»",
+"miss": 0.5
+},
+"sound-yu": {
+"text": "ю",
+"heard": "from «юүдэн»",
+"miss": 0.5
+},
+"sound-z": {
+"text": "ззз",
+"heard": "from «аз»",
+"miss": 0.5
+},
+"syl-a-n": {
+"text": "ан",
+"heard": "ан",
+"miss": 0.0
+},
+"syl-b-a": {
+"text": "ба",
+"heard": "ба",
+"miss": 0.0
+},
+"syl-b-o": {
+"text": "бо",
+"heard": "бо",
+"miss": 0.0
+},
+"syl-b-u": {
+"text": "бу",
+"heard": "буу",
+"miss": 0.0
+},
+"syl-kh-a": {
+"text": "ха",
+"heard": "хаа",
+"miss": 0.0
+},
+"syl-kh-e": {
+"text": "хэ",
+"heard": "хээ",
+"miss": 0.0
+},
+"syl-kh-o": {
+"text": "хо",
+"heard": "хо",
+"miss": 0.0
+},
+"syl-kh-u": {
+"text": "ху",
+"heard": "хуу",
+"miss": 0.0
+},
+"syl-n-a": {
+"text": "на",
+"heard": "за",
+"miss": 0.5
+},
+"word-a-a-v": {
+"text": "аав",
+"heard": "ав",
+"miss": 0.0
+},
+"word-a-a-v-y-n": {
+"text": "аавын",
+"heard": "аавын",
+"miss": 0.0
+},
+"word-a-l-i-m": {
+"text": "алим",
+"heard": "алим",
+"miss": 0.0
+},
+"word-a-r-s-l-a-n": {
+"text": "арслан",
+"heard": "арслан",
+"miss": 0.0
+},
+"word-a-ya-g-a": {
+"text": "аяга",
+"heard": "аяго",
+"miss": 0.25
+},
+"word-b-a-a-v-g-a-ii": {
+"text": "баавгай",
+"heard": "баав гай",
+"miss": 0.0
+},
+"word-b-a-ii-sh-i-n": {
+"text": "байшин",
+"heard": "байшин",
+"miss": 0.0
+},
+"word-b-a-r": {
+"text": "бар",
+"heard": "бар",
+"miss": 0.0
+},
+"word-b-e-l-e-g": {
+"text": "бэлэг",
+"heard": "бэлэг",
+"miss": 0.0
+},
+"word-b-o-r-o-o": {
+"text": "бороо",
+"heard": "бороо",
+"miss": 0.0
+},
+"word-b-oe-m-b-oe-g": {
+"text": "бөмбөг",
+"heard": "бөнбөг",
+"miss": 0.17
+},
+"word-b-oe-m-b-oe-l-oe-g": {
+"text": "бөмбөлөг",
+"heard": "бөмбөлөг",
+"miss": 0.0
+},
+"word-b-ya-l-u-u": {
+"text": "бялуу",
+"heard": "бялуу",
+"miss": 0.0
+},
+"word-b-ya-s-l-a-g": {
+"text": "бяслаг",
+"heard": "би яслаг",
+"miss": 0.17
+},
+"word-ch-i-kh": {
+"text": "чих",
+"heard": "чих",
+"miss": 0.0
+},
+"word-ch-i-kh-e-r": {
+"text": "чихэр",
+"heard": "чихэр",
+"miss": 0.0
+},
+"word-ch-o-n-o": {
+"text": "чоно",
+"heard": "чоно",
+"miss": 0.0
+},
+"word-d-a-l-a-ii": {
+"text": "далай",
+"heard": "алай",
+"miss": 0.2
+},
+"word-d-e-e-l": {
+"text": "дээл",
+"heard": "ээл",
+"miss": 0.25
+},
+"word-d-u-g-u-ii": {
+"text": "дугуй",
+"heard": "угуй",
+"miss": 0.2
+},
+"word-e-e-j": {
+"text": "ээж",
+"heard": "ээж",
+"miss": 0.0
+},
+"word-e-m-e-e": {
+"text": "эмээ",
+"heard": "эмээ",
+"miss": 0.0
+},
+"word-e-r-v-e-e-kh-e-ii": {
+"text": "эрвээхэй",
+"heard": "эрвэхэй",
+"miss": 0.12
+},
+"word-f-l-a-m-i-n-g-o": {
+"text": "фламинго",
+"heard": "фламөнг",
+"miss": 0.25
+},
+"word-g-a-d-i-l": {
+"text": "гадил",
+"heard": "гадил",
+"miss": 0.0
+},
+"word-g-a-kh-a-ii": {
+"text": "гахай",
+"heard": "гахай",
+"miss": 0.0
+},
+"word-g-a-l": {
+"text": "гал",
+"heard": "гал",
+"miss": 0.0
+},
+"word-g-a-r": {
+"text": "гар",
+"heard": "гар",
+"miss": 0.0
+},
+"word-g-e-r": {
+"text": "гэр",
+"heard": "гэр",
+"miss": 0.0
+},
+"word-g-u-t-a-l": {
+"text": "гутал",
+"heard": "гутал",
+"miss": 0.0
+},
+"word-g-ue-z-e-e-l-z-g-e-n-e": {
+"text": "гүзээлзгэнэ",
+"heard": "гүзээлзэгэнэ",
+"miss": 0.09
+},
+"word-i-n-d-ue-ue": {
+"text": "индүү",
+"heard": "эн дүү",
+"miss": 0.2
+},
+"word-j-ue-r-j": {
+"text": "жүрж",
+"heard": "үрж",
+"miss": 0.25
+},
+"word-k-a-k-t-u-s": {
+"text": "кактус",
+"heard": "хагтус",
+"miss": 0.33
+},
+"word-kh-a-ii-ch": {
+"text": "хайч",
+"heard": "хайч",
+"miss": 0.0
+},
+"word-kh-a-l-b-a-g-a": {
+"text": "халбага",
+"heard": "халбага",
+"miss": 0.0
+},
+"word-kh-a-m-a-r": {
+"text": "хамар",
+"heard": "хамар",
+"miss": 0.0
+},
+"word-kh-a-r-a-n-d-a-a": {
+"text": "харандаа",
+"heard": "харанадаа",
+"miss": 0.12
+},
+"word-kh-a-v-ch": {
+"text": "хавч",
+"heard": "хавч",
+"miss": 0.0
+},
+"word-kh-o-n-mm": {
+"text": "хонь",
+"heard": "хоно",
+"miss": 0.25
+},
+"word-kh-oe-l": {
+"text": "хөл",
+"heard": "хөл",
+"miss": 0.0
+},
+"word-kh-u-l-g-a-n-a": {
+"text": "хулгана",
+"heard": "булгана",
+"miss": 0.14
+},
+"word-kh-ue-ue": {
+"text": "хүү",
+"heard": "хүү",
+"miss": 0.0
+},
+"word-kh-ue-ue-kh-e-d": {
+"text": "хүүхэд",
+"heard": "хүүхэд",
+"miss": 0.0
+},
+"word-kh-ya-s-a-a": {
+"text": "хясаа",
+"heard": "хаясаа",
+"miss": 0.2
+},
+"word-l-a-a": {
+"text": "лаа",
+"heard": "за",
+"miss": 0.5
+},
+"word-l-u-u-v-a-n": {
+"text": "лууван",
+"heard": "рууван",
+"miss": 0.17
+},
+"word-m-a-l-g-a-ii": {
+"text": "малгай",
+"heard": "малгай",
+"miss": 0.0
+},
+"word-m-a-sh-i-n": {
+"text": "машин",
+"heard": "машин",
+"miss": 0.0
+},
+"word-m-e-l-kh-i-ii": {
+"text": "мэлхий",
+"heard": "мэлхий",
+"miss": 0.0
+},
+"word-m-o-d": {
+"text": "мод",
+"heard": "мод",
+"miss": 0.0
+},
+"word-m-o-g-o-ii": {
+"text": "могой",
+"heard": "могой",
+"miss": 0.0
+},
+"word-m-o-r-mm": {
+"text": "морь",
+"heard": "морь",
+"miss": 0.0
+},
+"word-m-u-u-r": {
+"text": "муур",
+"heard": "муур",
+"miss": 0.0
+},
+"word-n-a-r": {
+"text": "нар",
+"heard": "ор",
+"miss": 0.67
+},
+"word-n-a-v-ch": {
+"text": "навч",
+"heard": "аавч",
+"miss": 0.25
+},
+"word-n-o-kh-o-ii": {
+"text": "нохой",
+"heard": "тохой",
+"miss": 0.2
+},
+"word-n-o-m": {
+"text": "ном",
+"heard": "ном",
+"miss": 0.0
+},
+"word-n-ue-d": {
+"text": "нүд",
+"heard": "үүд",
+"miss": 0.33
+},
+"word-o-d": {
+"text": "од",
+"heard": "од",
+"miss": 0.0
+},
+"word-o-ii-m-s": {
+"text": "оймс",
+"heard": "уймс",
+"miss": 0.25
+},
+"word-o-kh-i-n": {
+"text": "охин",
+"heard": "охин",
+"miss": 0.0
+},
+"word-o-n-g-o-ts": {
+"text": "онгоц",
+"heard": "онгоц",
+"miss": 0.0
+},
+"word-o-r": {
+"text": "ор",
+"heard": "ур",
+"miss": 0.5
+},
+"word-oe-n-d-oe-g": {
+"text": "өндөг",
+"heard": "өндөг",
+"miss": 0.0
+},
+"word-oe-v-oe-oe": {
+"text": "өвөө",
+"heard": "өв",
+"miss": 0.5
+},
+"word-p-i-n-g-v-i-n": {
+"text": "пингвин",
+"heard": "жингүйн",
+"miss": 0.43
+},
+"word-r-o-b-o-t": {
+"text": "робот",
+"heard": "робод",
+"miss": 0.2
+},
+"word-s-a-r": {
+"text": "сар",
+"heard": "сар",
+"miss": 0.0
+},
+"word-s-a-r-m-a-g-ch-i-n": {
+"text": "сармагчин",
+"heard": "цармагчин",
+"miss": 0.11
+},
+"word-s-a-r-n-a-ii": {
+"text": "сарнай",
+"heard": "царнай",
+"miss": 0.17
+},
+"word-s-o-l-o-n-g-o": {
+"text": "солонго",
+"heard": "солингоо",
+"miss": 0.29
+},
+"word-s-ue-ue": {
+"text": "сүү",
+"heard": "хүү",
+"miss": 0.5
+},
+"word-sh-o-k-o-l-a-d": {
+"text": "шоколад",
+"heard": "шоколад",
+"miss": 0.0
+},
+"word-sh-u-v-u-u": {
+"text": "шувуу",
+"heard": "шуууу",
+"miss": 0.2
+},
+"word-sh-ue-d": {
+"text": "шүд",
+"heard": "шүүд",
+"miss": 0.0
+},
+"word-shch-i-t": {
+"text": "щит",
+"heard": "ит",
+"miss": 0.33
+},
+"word-t-a-kh-i-a": {
+"text": "тахиа",
+"heard": "дахиа",
+"miss": 0.2
+},
+"word-t-a-l-kh": {
+"text": "талх",
+"heard": "талх",
+"miss": 0.0
+},
+"word-t-a-r-v-a-s": {
+"text": "тарвас",
+"heard": "тарбас",
+"miss": 0.17
+},
+"word-t-e-m-e-e": {
+"text": "тэмээ",
+"heard": "тэмээ",
+"miss": 0.0
+},
+"word-t-u-u-l-a-ii": {
+"text": "туулай",
+"heard": "туулай",
+"miss": 0.0
+},
+"word-t-ue-l-kh-ue-ue-r": {
+"text": "түлхүүр",
+"heard": "түл хүүр",
+"miss": 0.0
+},
+"word-ts-a-g": {
+"text": "цаг",
+"heard": "лаг",
+"miss": 0.33
+},
+"word-ts-a-ii": {
+"text": "цай",
+"heard": "сай",
+"miss": 0.33
+},
+"word-ts-a-s": {
+"text": "цас",
+"heard": "тас",
+"miss": 0.33
+},
+"word-ts-e-ts-e-g": {
+"text": "цэцэг",
+"heard": "тэцэг",
+"miss": 0.2
+},
+"word-ts-ue-n-kh": {
+"text": "цүнх",
+"heard": "хүнх",
+"miss": 0.25
+},
+"word-u-s": {
+"text": "ус",
+"heard": "ус",
+"miss": 0.0
+},
+"word-u-t-a-s": {
+"text": "утас",
+"heard": "утас",
+"miss": 0.0
+},
+"word-u-u-l": {
+"text": "уул",
+"heard": "уул",
+"miss": 0.0
+},
+"word-ue-kh-e-r": {
+"text": "үхэр",
+"heard": "үхэр",
+"miss": 0.0
+},
+"word-ue-n-e-g": {
+"text": "үнэг",
+"heard": "үнэг",
+"miss": 0.0
+},
+"word-ue-ue-l": {
+"text": "үүл",
+"heard": "үл",
+"miss": 0.0
+},
+"word-ue-z-e-g": {
+"text": "үзэг",
+"heard": "үзэг",
+"miss": 0.0
+},
+"word-v-a-a-r": {
+"text": "ваар",
+"heard": "даар",
+"miss": 0.25
+},
+"word-v-a-g-o-n": {
+"text": "вагон",
+"heard": "байга н",
+"miss": 0.6
+},
+"word-ya-m-a-a": {
+"text": "ямаа",
+"heard": "ямаа",
+"miss": 0.0
+},
+"word-ya-v-hh-ya": {
+"text": "явъя",
+"heard": "явъяа",
+"miss": 0.25
+},
+"word-ye-e-v-e-n": {
+"text": "еэвэн",
+"heard": "живнэ",
+"miss": 0.8
+},
+"word-ye-s": {
+"text": "ес",
+"heard": "ес",
+"miss": 0.0
+},
+"word-yo-o-t-o-n": {
+"text": "ёотон",
+"heard": "шотон",
+"miss": 0.2
+},
+"word-yu-ue-d-e-n": {
+"text": "юүдэн",
+"heard": "үүдэн",
+"miss": 0.2
+},
+"word-z-a-a-n": {
+"text": "заан",
+"heard": "зан",
+"miss": 0.25
+},
+"word-z-a-g-a-s": {
+"text": "загас",
+"heard": "загас",
+"miss": 0.0
+},
+"word-z-oe-g-i-ii": {
+"text": "зөгий",
+"heard": "нугий",
+"miss": 0.4
+},
+"word-z-ue-r-kh": {
+"text": "зүрх",
+"heard": "зүрх",
+"miss": 0.0
+}
+}

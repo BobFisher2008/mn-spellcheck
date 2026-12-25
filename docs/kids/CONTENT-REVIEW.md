@@ -16,4 +16,13 @@ the 2018 dictionary; everything below was not checked by a person.
 | 9 | Key words and drawings | `content/alphabet.ts`, `art/pictures.ts` | Is each drawing called this by a six-year-old? Doubtful: щит, вагон, ваар, ёотон, юүдэн, еэвэн, явъя, аавын (a grandfather-like man for «father's») |
 | 10 | Wording of instructions | `content/speech.ts` `LINES` | Correct spelling, but is it how a teacher speaks to a child? |
 
+**Known to be doubtful in the computer voice** (the recogniser heard something else, best of several takes):
+
+- Names: вэ, дэ, е, ё, жэ, зэ, ө, пэ, эф, цэ, чэ, эш, ща, ю, я
+- Sounds: д, е, ё, ө, п, ф, ц, ю, я. The sounds that can be held (м, н, л, р, с, ш, в, з, ж, х) were cut from
+  syllables that were understood exactly; щ uses the recording of ш, й and ы that of и
+- Words: вагон, еэвэн, лаа, нар, ор, өвөө, сүү
+
+`review.html` lists doubtful recordings first. Record these first; a class should not learn е, ё, ө from this voice.
+
 To correct: change the line in the file, run `npm run test:games`; for voice see [VOICE.md](VOICE.md).

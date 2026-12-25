@@ -8,12 +8,13 @@ vowel, because without one they cannot be heard. These are the least certain rec
 replace them first (docs/kids/VOICE.md).
 """
 import runpy, sys
-sys.argv = [sys.argv[0], sys.argv[1], sys.argv[2], "0"]
+ARGS = sys.argv
+sys.argv = [ARGS[0], ARGS[1], ARGS[2], "0"]
 R = runpy.run_path(__file__.replace("sounds.py", "record.py"))
 np, say, split, hear, keep, CLIPS = (R[k] for k in ("np", "say", "split", "hear", "keep", "CLIPS"))
 LEAD = R["LEAD"]
 SOUND = {c["text"][0]: c for c in CLIPS if c["kind"] == "sound"}
-HELD, STOPS = "лмнрсшщвзжфх", "бгдйкптцч"
+HELD, STOPS = "лмнрсшвзжфх", "бгдкптцч"
 
 def rms(w, sr, ms=10):
     h = int(sr * ms / 1000)
@@ -58,8 +59,10 @@ def head(w, sr):
     return x
 
 best = {}
-for letters, frame, cut in ((HELD, "а{}", lambda w, sr: hold(tail(w, sr), sr)), (STOPS, "{}э", head)):
-    for seed in range(3):
+PLAN = ((HELD, ("а{}", "у{}", "э{}"), lambda w, sr: hold(tail(w, sr), sr)), (STOPS, ("{}э", "{}а", "{}у", "{}аа", "{}ээ"), head))
+if "words" in ARGS[3:]: PLAN = ()  # only redo the ones cut from words
+for letters, frames, cut in PLAN:
+    for seed, frame in enumerate(frames):
         left = [c for c in letters if c not in best or best[c][0] > 0]
         for i in range(0, len(left), 5):
             g = left[i:i + 5]
@@ -74,13 +77,37 @@ for letters, frame, cut in ((HELD, "а{}", lambda w, sr: hold(tail(w, sr), sr)),
         print(c, "cut to", round(len(y) / sr, 2), "s", flush=True)
         R["Q"].pop(SOUND[c]["file"], None)
         keep(SOUND[c], y, sr, .5, "from «" + best[c][1] + "»")  # .5: always for a person to check
-# Vowels sound like their names, which are recorded as names; й and ы are kinds of и
+# Vowels sound like their names, which are recorded as names; й and ы are kinds of и; щ is said as ш
 import json, os, shutil
 Q = R["Q"]
 for c in CLIPS:
-    if c["kind"] == "sound" and len(c["text"]) == 1 and c["text"] not in HELD + STOPS:
+    if c["kind"] == "sound" and c["text"][0] == "щ":
+        shutil.copy(os.path.join(R["OUT"], SOUND["ш"]["file"] + ".mp3"), os.path.join(R["OUT"], c["file"] + ".mp3"))
+        Q[c["file"]] = dict(Q[SOUND["ш"]["file"]])
+    elif c["kind"] == "sound" and c["text"][0] not in HELD + STOPS:
         n = next(x for x in CLIPS if x["id"] == "name:" + {"й": "и", "ы": "и"}.get(c["text"], c["text"]))
         if n["file"] in Q:
             shutil.copy(os.path.join(R["OUT"], n["file"] + ".mp3"), os.path.join(R["OUT"], c["file"] + ".mp3"))
             Q[c["file"]] = dict(Q[n["file"]])
+# Some letters come out best inside a word that was understood letter for letter. (letter: word, from which
+# letter, up to which letter, also use as the letter's name)
+FROM_WORDS = {"ө": ("өндөг", 0, 1, True), "я": ("ямаа", 0, 1, True), "е": ("ес", 0, 1, True), "ё": ("ёотон", 0, 2, True),
+              "ю": ("юүдэн", 0, 2, True), "д": ("өндөг", 2, 4, False), "ц": ("онгоц", 4, 5, False)}
+import re, soundfile as sf, torch, torchaudio
+def letters_of(w, sr):
+    x = torchaudio.functional.resample(torch.tensor(w), sr, 16000).numpy()
+    x = np.concatenate([np.zeros(4000, np.float32), x / np.abs(x).max() * .8, np.zeros(4000, np.float32)])
+    with torch.inference_mode(): ids = R["ear"](R["proc"](x, sampling_rate=16000, return_tensors="pt").input_values).logits.argmax(-1)
+    return [(o["char"].lower(), o["start_offset"] * .02 - .25) for o in R["proc"].batch_decode(ids, output_char_offsets=True).char_offsets[0] if o["char"].strip()]
+for c, (word, a, b, name) in FROM_WORDS.items():
+    clip = next(x for x in CLIPS if x["id"] == "word:" + word)
+    w, sr = sf.read(os.path.join(R["WORK"], clip["file"] + ".wav"), dtype="float32")
+    got = letters_of(w, sr); print(c, word, [(x, round(t, 2)) for x, t in got], end=" ", flush=True)
+    if len(got) != len(word): print("letters do not line up, skipped"); continue
+    t0 = 0 if a == 0 else max(0, got[a][1] - .05)
+    t1 = got[b][1] - .02 if b < len(got) else len(w) / sr
+    x = hold(w[int(t0 * sr):int(t1 * sr)], sr, .35) if a == 0 else w[int(t0 * sr):int(t1 * sr)].copy(); f = min(len(x) // 3, int(sr * .05)); x[-f:] *= np.linspace(1, 0, f)
+    print("cut to", round(len(x) / sr, 2), "s, heard alone as", hear(x, sr), flush=True)
+    for clip in [SOUND[c]] + ([next(x for x in CLIPS if x["id"] == "name:" + c)] if name else []):
+        Q.pop(clip["file"], None); keep(clip, x, sr, .5, "from «" + word + "»")
 json.dump(dict(sorted(Q.items())), open(R["QF"], "w", encoding="utf-8"), ensure_ascii=False, indent=0)

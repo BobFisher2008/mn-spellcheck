@@ -108,6 +108,13 @@ def split(w, sr, words):
         out.append((w[max(a, a + loud[0] - 4) * h:min(b, a + loud[-1] + 6) * h], got, miss(word, got)))
     return out
 
+# The model talks at a grown-up's pace; children need longer. Pitch stays the same.
+PACE = {"line": .82, "word": .8, "name": .8, "syllable": .8, "sound": 1}
+
+def encode(c):
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", os.path.join(WORK, c["file"] + ".wav"), "-af", f"rubberband=tempo={PACE[c['kind']]}:transients=crisp:window=short",
+                    "-ac", "1", "-b:a", "48k", "-map_metadata", "-1", os.path.join(OUT, c["file"] + ".mp3")], check=True)
+
 def keep(c, w, sr, score, heard):
     old = Q.get(c["file"])
     if old and old["miss"] <= score: return
@@ -115,9 +122,8 @@ def keep(c, w, sr, score, heard):
     w = w / (np.sqrt(np.mean(w ** 2)) + 1e-6) * .11
     w = np.clip(w, -.97, .97)
     w[:f] *= np.linspace(0, 1, f); w[-f:] *= np.linspace(1, 0, f)
-    wav = os.path.join(WORK, c["file"] + ".wav")
-    sf.write(wav, w, sr)
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", wav, "-ac", "1", "-b:a", "48k", "-map_metadata", "-1", os.path.join(OUT, c["file"] + ".mp3")], check=True)
+    sf.write(os.path.join(WORK, c["file"] + ".wav"), w, sr)
+    encode(c)
     Q[c["file"]] = {"text": c["text"], "heard": heard.strip(), "miss": round(score, 2)}
     json.dump(dict(sorted(Q.items())), open(QF, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
 
