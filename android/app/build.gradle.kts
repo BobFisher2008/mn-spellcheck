@@ -20,8 +20,8 @@ android {
         applicationId = "mn.spellcheck.kids"
         minSdk = 24
         targetSdk = 36
-        versionCode = 2
-        versionName = "1.1.0"
+        versionCode = 3
+        versionName = "2.0.0"
     }
 
     signingConfigs {
@@ -36,6 +36,9 @@ android {
     }
 
     buildTypes {
+        debug {
+            applicationIdSuffix = ".test" // installs beside the released app; its name is in src/debug/res
+        }
         release {
             isMinifyEnabled = false
             if (keystoreProps.isNotEmpty()) signingConfig = signingConfigs.getByName("release")

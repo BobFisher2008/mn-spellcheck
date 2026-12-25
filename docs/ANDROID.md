@@ -1,12 +1,12 @@
-# Android app: «Зөв бичье!» (kids' spelling game, ages 3–8)
+# Android app: «Зөв бичье!» (letters and spelling for first graders)
 
-An offline Android app made from the kids' spelling game (`src/games`). One WebView shows the game
-page bundled in the APK. The app has **no INTERNET permission**, network loads are blocked, and only
+An offline Android app made from the kids' app (`src/kids`): Letter Learning, small games and the
+spelling game. One WebView shows the page bundled in the APK. The app has **no INTERNET permission**, network loads are blocked, and only
 the app's own pages can be opened. Progress (level, stars) is kept on the device only.
 
-## What children play
+## The spelling game
 
-10 levels, from letters to spelling rules. Questions and answers come from the checker
+Letter Learning is described in [kids/CURRICULUM.md](kids/CURRICULUM.md). The spelling game has 10 levels, from letters to spelling rules. Questions and answers come from the checker
 (`tools/kids/build-bank.ts`: Hunspell with the 2018 dictionary, plus `src/core/rules.ts`):
 
 | Level | Game | Rule / skill |
@@ -30,7 +30,7 @@ the app's own pages can be opened. Progress (level, stars) is kept on the device
   4 = 2, 3 = 1. 4 or 5 right opens the next level and gives a sticker; 2 or fewer in two rounds in a
   row moves the child back one level (the harder one stays open).
 - Pictures are emoji; sounds are short tones made on the device (can be muted). There is no spoken
-  word: no Mongolian voice is reliably available offline on Android.
+  word until a person has recorded the voice ([kids/VOICE.md](kids/VOICE.md)).
 - Only everyday words from `src/kids/spelling/words.ts`; `npm run test:games` fails if any word in the
   game or its texts is unknown to the dictionary or breaks a rule.
 
@@ -45,7 +45,8 @@ npm run build:android:release    # -> dist/android/zov-biche-release(-unsigned).
 npm run release:android          # publish the signed APK to the public download page (below)
 ```
 
-Install on a phone: `adb install -r dist/android/zov-biche-debug.apk`, or copy the APK to the phone
+The debug build is a separate test app («Зөв бичье! тест»): it installs beside the released one and has its
+own progress. Install on a phone: `adb install -r dist/android/zov-biche-debug.apk`, or copy the APK to the phone
 and open it (allow "install unknown apps").
 
 **Signed release** (for Google Play or sharing): create a keystore once, then add
@@ -107,6 +108,15 @@ npm run publish:web       # build the page, copy it to app/ of the public reposi
 `build/build.mjs games` writes `sw.js` with a hash of the built files as its version, so phones replace
 their copy the next time the game is opened online; nothing to bump by hand. In the Android app
 (file://) neither the manifest nor the service worker is used.
+
+## Versions
+
+| Version | Code | What is new |
+|---|---|---|
+| 2.0.0 | 3 | Letter Learning (35 letters), four small games, stickers, page for parents and teachers. Silent for now |
+| 1.1.0 | 2 | Spelling game, 10 levels |
+
+Progress in the spelling game is kept when 1.1.0 is updated to 2.0.0 (same app id, same storage).
 
 ## Tests
 

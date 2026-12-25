@@ -40,6 +40,6 @@ run(process.execPath, [join(ROOT, "build", "build-android.mjs"), "release"]);
 const apk = join(ROOT, "dist", "android", "zov-biche.apk");
 copyFileSync(join(ROOT, "dist", "android", "zov-biche-release.apk"), apk);
 
-const notes = `«Зөв бичье!» ${version} (код ${code}). Android 7.0 ба түүнээс шинэ утсанд. Интернэт хэрэггүй.\n\nСуулгах: zov-biche.apk файлыг утсандаа татаж аваад нээнэ.`;
+const notes = `«Зөв бичье!» ${version} (код ${code}). Android 7.0 ба түүнээс шинэ утсанд. Интернэт хэрэггүй.\n\nШинэ зүйл: монгол 35 үсэг таних, бичих хичээл, жижиг тоглоомууд, наалт, эцэг эх, багш нарын хуудас. Зөв бичгийн тоглоомын оноо хэвээр үлдэнэ.\n\nСуулгах: zov-biche.apk файлыг утсандаа татаж аваад нээнэ.`;
 run("gh", ["release", "create", tag, apk, "--repo", repo, "--title", `Зөв бичье! ${version}`, "--notes", notes, "--latest"]);
 console.log(`published: https://github.com/${repo}/releases/latest/download/zov-biche.apk`);
