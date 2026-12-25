@@ -1,4 +1,4 @@
-/** review.html: every recording in one list, for a native speaker to listen to and mark. Not linked from the app. */
+/** review.html: every recording in one list, for a native speaker to listen to and mark. Linked from the adults' page. */
 import { allClips, type Clip } from "../content/speech.ts";
 
 /** Recordings the speech recogniser did not fully understand: file to what it heard. Filled in by build.mjs. */
