@@ -1,4 +1,4 @@
-// Kids' spelling game in real Chrome, opened from file:// as the Android app opens it:
+// The spelling game on its own page (spelling.html) in real Chrome, opened from file:// as the Android app opens it:
 // placement test (no age: levels from answers), a level round that opens the next level, two weak
 // rounds that move the child back one level, wrong answers, the back button hook.
 //   npm run build:games && node --test test/e2e/games.test.mjs
@@ -10,7 +10,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import puppeteer from "puppeteer-core";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
-const PAGE = join(ROOT, "dist", "games", "index.html");
+const PAGE = join(ROOT, "dist", "games", "spelling.html");
 const SHOTS = process.env.SHOTS; // folder for screenshots, optional
 const executablePath = process.env.BROWSER_PATH ?? [
   "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
@@ -22,7 +22,7 @@ let browser, page;
 const errors = [];
 before(async () => {
   assert.ok(existsSync(PAGE), "run npm run build:games first");
-  browser = await puppeteer.launch({ executablePath, headless: process.env.HEADLESS !== "0", args: ["--no-first-run", "--autoplay-policy=no-user-gesture-required"] });
+  browser = await puppeteer.launch({ executablePath, headless: process.env.HEADLESS !== "0", args: ["--no-first-run", "--autoplay-policy=no-user-gesture-required", ...(process.getuid?.() === 0 ? ["--no-sandbox"] : [])] });
   page = await browser.newPage();
   await page.setViewport({ width: 412, height: 915, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
   page.on("pageerror", (e) => errors.push(String(e)));
@@ -76,7 +76,7 @@ const levelOnScreen = () => page.$eval("#play", (e) => Number(e.dataset.level));
 
 test("first visit: no age asked; the placement test starts at level 3 and follows the answers", async () => {
   assert.equal(await visible("welcome"), true);
-  assert.equal(await page.$eval(".weblink", (e) => getComputedStyle(e).display), "none", "web link hidden in the app");
+  assert.equal(await page.$eval("#welcome .home", (e) => e.hidden), true, "no home button on its own page");
   await shot("1-welcome");
   await page.click("#begin");
   assert.equal(await page.$eval("#mode", (e) => e.textContent), "Түвшин тогтоох");

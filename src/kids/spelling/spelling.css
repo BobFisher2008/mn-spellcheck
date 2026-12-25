@@ -1,0 +1,105 @@
+/* The spelling game's own styles, all inside .spelling so they cannot touch the rest of the app. */
+.spelling {
+  --bg: #eaf6ff; --band: #ffd23f; --band-ink: #2b2350; --muted: #5a5478; --card: #fffdf7; --line: #d3e4f1;
+  --blue: #1f73c9; --blue-ink: #fff; --ok: #1d7a43; --ok-bg: #dff5e3; --no: #a8562b; --no-bg: #ffe9d6; --star: #f5b400; --lock: #c4d3e3;
+  min-height: 100vh; background: var(--bg); color: var(--ink); font-size: 18px; line-height: 1.45;
+  .install { display: none; }
+  .home svg { width: 26px; height: 26px; display: block; }
+  .pic { font-family: inherit; }
+  a { color: var(--blue); }
+  .band { background: var(--band); color: var(--band-ink); padding: 18px max(5vw, 16px) 22px; border-radius: 0 0 28px 28px; }
+  .band h1 { font-size: clamp(34px, 10vw, 50px); line-height: 1.05; margin: 8px 0 4px; }
+  .band p { margin: 0; font-size: 18px; }
+  .bandrow { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .pill { white-space: nowrap; flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 22px; background: rgba(255,255,255,.6); color: var(--band-ink); font-weight: 700; border: 0; font-size: 18px; }
+  .pics { font-size: 30px; letter-spacing: 6px; margin-top: 8px; }
+  main { max-width: 620px; margin: 0 auto; padding: 8px 16px 48px; }
+  h2 { font-size: 22px; margin: 22px 4px 10px; }
+  .center { text-align: center; }
+  .sticker-box { background: var(--card); border: 2px dashed var(--line); border-radius: 18px; padding: 10px 14px; font-size: 16px; color: var(--muted); margin-top: 16px; }
+  .sticker-box div { font-size: 30px; letter-spacing: 4px; color: var(--ink); }
+  /* level trail */
+  .path { display: grid; gap: 10px; margin-top: 8px; }
+  .node { display: grid; grid-template-columns: 60px 1fr auto; align-items: center; gap: 12px; width: 88%; min-height: 76px; text-align: left; background: var(--card); border: 3px solid var(--line); border-radius: 22px; padding: 8px 14px; }
+  .node:nth-child(4n+2), .node:nth-child(4n+3) { margin-left: 12%; }
+  .node .num { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; font-size: 30px; background: var(--bg); }
+  .node small { display: block; color: var(--muted); font-size: 14px; }
+  .node b { display: block; font-size: 21px; }
+  .node .best { color: var(--star); font-size: 17px; white-space: nowrap; }
+  .node.locked { opacity: .55; cursor: default; }
+  .node.locked .num { background: var(--lock); }
+  .node.now { border-color: var(--blue); box-shadow: 0 4px 0 var(--blue); }
+  .node:active:not(:disabled) { transform: scale(.98); }
+  .node:focus-visible, .opt:focus-visible, .btn:focus-visible, .pill:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  /* welcome */
+  .mascot { margin: 18px auto 0; width: 150px; }
+  .bubble { background: var(--card); border: 2px solid var(--line); border-radius: 22px; padding: 14px 18px; font-size: 22px; font-weight: 700; text-align: center; margin: 12px 0; }
+  .note { color: var(--muted); font-size: 16px; text-align: center; }
+  /* intro */
+  .big-icon { font-size: 96px; text-align: center; margin: 24px 0 4px; line-height: 1.1; }
+  .level-tag { text-align: center; color: var(--muted); font-size: 18px; margin: 0; }
+  .level-name { text-align: center; font-size: 34px; margin: 0 0 12px; }
+  .hintcard { background: var(--card); border: 2px solid var(--line); border-left: 8px solid var(--band); border-radius: 18px; padding: 14px 18px; font-size: 20px; margin: 0 0 22px; }
+  /* play */
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0 6px; }
+  .back { min-height: 48px; padding: 0 16px; border-radius: 24px; border: 2px solid var(--line); background: var(--card); font-size: 17px; }
+  .mode { color: var(--muted); font-size: 15px; font-weight: 700; }
+  .dots { display: flex; gap: 8px; justify-content: center; margin: 4px 0 0; }
+  .dots i { width: 16px; height: 16px; border-radius: 50%; background: var(--line); }
+  .dots i.done { background: var(--star); }
+  .dots i.now { background: var(--blue); }
+  .pic { padding: 0; cursor: pointer; margin: 10px auto 14px; width: min(58vw, 220px); height: min(58vw, 220px); display: grid; place-items: center; background: var(--card); border-radius: 32px; border: 2px solid var(--line); font-size: min(32vw, 124px); line-height: 1; }
+  .q { text-align: center; font-size: clamp(24px, 7vw, 30px); font-weight: 700; margin: 0 0 16px; }
+  .q.word { font-size: clamp(36px, 11vw, 48px); letter-spacing: 2px; }
+  .gap { display: inline-block; min-width: 1.4em; border-bottom: 4px solid var(--blue); }
+  .gap.filled { color: var(--ok); border-color: var(--ok); }
+  .slots { display: flex; gap: 8px; justify-content: center; margin: 0 0 16px; flex-wrap: wrap; }
+  .slot { width: 54px; height: 62px; border-radius: 14px; border: 3px dashed var(--line); display: grid; place-items: center; font-size: 34px; font-weight: 700; background: var(--card); }
+  .slot.filled { border-style: solid; border-color: var(--ok); color: var(--ok); }
+  .opts { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
+  .opts.long { grid-template-columns: 1fr; }
+  .opts.tiles { grid-template-columns: repeat(auto-fit, minmax(64px, 1fr)); }
+  .opt { min-height: 80px; border-radius: 20px; border: 3px solid var(--line); background: var(--card); font-size: clamp(26px, 7.5vw, 34px); font-weight: 700; padding: 8px; }
+  .opts.long .opt { font-size: clamp(20px, 5.6vw, 26px); min-height: 72px; }
+  .opt.tile { min-height: 72px; font-size: 34px; border-color: var(--blue); }
+  .opt.tile.used { visibility: hidden; }
+  .opt:active:not(:disabled) { transform: scale(.97); }
+  .opt.ok { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); }
+  .opt.no { border-color: var(--no); background: var(--no-bg); color: var(--no); opacity: .7; }
+  .opt:disabled { cursor: default; }
+  .say { min-height: 44px; text-align: center; font-size: 26px; font-weight: 700; margin: 16px 0 0; }
+  .say.ok { color: var(--ok); }
+  .say.no { color: var(--no); }
+  .hint { background: var(--card); border-left: 6px solid var(--band); border-radius: 12px; padding: 10px 14px; font-size: 17px; color: var(--muted); margin: 8px 0 0; }
+  /* done */
+  .stars { text-align: center; font-size: clamp(52px, 16vw, 72px); letter-spacing: 6px; margin: 28px 0 0; }
+  .stars .off { filter: grayscale(1); opacity: .3; }
+  .score { text-align: center; color: var(--muted); font-size: 18px; margin: 0; }
+  .msg { text-align: center; font-size: 26px; font-weight: 700; margin: 8px 0 20px; }
+  .unlock { background: var(--card); border: 3px solid var(--star); border-radius: 22px; padding: 14px 16px; text-align: center; margin: 0 0 20px; }
+  .unlock .st { font-size: 64px; line-height: 1.1; }
+  .unlock b { display: block; font-size: 22px; }
+  .actions { display: grid; gap: 12px; }
+  .btn { min-height: 64px; border-radius: 20px; border: 0; background: var(--blue); color: var(--blue-ink); font-size: 22px; font-weight: 700; width: 100%; }
+  .btn.alt { background: var(--card); color: var(--ink); border: 2px solid var(--line); }
+  .btn.small { min-height: 48px; font-size: 17px; }
+  /* parents */
+  .parents { margin-top: 32px; background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 4px 16px 12px; font-size: 16px; }
+  .parents summary { cursor: pointer; padding: 12px 0; font-weight: 600; min-height: 44px; }
+  .parents p, .parents li { color: var(--muted); }
+  .parents .actions { margin-top: 12px; }
+  footer { margin-top: 20px; color: var(--muted); font-size: 14px; }
+  .confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 10; }
+  .confetti span { position: absolute; top: -60px; animation: fall 2.4s ease-in forwards; }
+  @media (prefers-reduced-motion: no-preference) {
+  .opt.no, .opt.shake { animation: shake .35s; }
+  .opt.ok, .pic.cheer, .slot.filled { animation: pop .4s; }
+  .node.now .num, .mascot { animation: bob 1.6s ease-in-out infinite; }
+  }
+
+}
+.can-install .spelling .install { display: inline-flex; justify-content: center; align-items: center; }
+@keyframes fall { to { transform: translateY(110vh) rotate(300deg); } }
+@keyframes shake { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+@keyframes pop { 50% { transform: scale(1.1); } }
+@keyframes bob { 50% { transform: translateY(-6px); } }

@@ -7,7 +7,7 @@ the app's own pages can be opened. Progress (level, stars) is kept on the device
 ## What children play
 
 10 levels, from letters to spelling rules. Questions and answers come from the checker
-(`tools/games/build-bank.ts`: Hunspell with the 2018 dictionary, plus `src/core/rules.ts`):
+(`tools/kids/build-bank.ts`: Hunspell with the 2018 dictionary, plus `src/core/rules.ts`):
 
 | Level | Game | Rule / skill |
 |---|---|---|
@@ -31,7 +31,7 @@ the app's own pages can be opened. Progress (level, stars) is kept on the device
   row moves the child back one level (the harder one stays open).
 - Pictures are emoji; sounds are short tones made on the device (can be muted). There is no spoken
   word: no Mongolian voice is reliably available offline on Android.
-- Only everyday words from `src/games/words.ts`; `npm run test:games` fails if any word in the
+- Only everyday words from `src/kids/spelling/words.ts`; `npm run test:games` fails if any word in the
   game or its texts is unknown to the dictionary or breaks a rule.
 
 ## Build
@@ -90,7 +90,7 @@ that is already released. It uses the `gh` CLI, which must be logged in.
 ## Web app: save from a link (no APK)
 
 The same game page is also a web app (like an installable "Pandas drills"-style page): a manifest,
-icons (`src/games/pwa/`) and a service worker that keeps an offline copy of every file. Open
+icons (`src/kids/pwa/`) and a service worker that keeps an offline copy of every file. Open
 https://bobfisher2008.github.io/zov-biche-app/app/ once with internet, then save it:
 
 - Android (Chrome): ⋮ menu → "Add to Home screen" / "Install app" (the game also shows a 📲 button
@@ -112,7 +112,7 @@ their copy the next time the game is opened online; nothing to bump by hand. In 
 
 ```powershell
 npm run test:games        # every question agrees with the checker; page texts pass the checker
-npm run test:games:e2e    # the page in Chrome from file://: placement, level up, every level
+npm run test:games:e2e    # in Chrome from file://: letters, games, voice, placement, every spelling level
 ```
 
 ## Layout
@@ -121,6 +121,7 @@ npm run test:games:e2e    # the page in Chrome from file://: placement, level up
 android/                       Gradle project (AGP 9.5, Gradle 9.9 wrapper), Java, no libraries
   app/src/main/java/.../MainActivity.java   WebView, offline settings, back button -> window.mnKidsBack()
 build/build-android.mjs        builds the page into dist/android-assets/games, runs Gradle, copies the APK
-src/games/levels.ts            the 10 levels and the texts children see
-src/games/games.ts             the game: placement, rounds, stars, stickers, sounds
+src/kids/                      the kids' app (see its README)
+  spelling/levels.ts           the 10 levels and the texts children see
+  spelling/spelling.ts         the game: placement, rounds, stars, stickers, sounds
 ```

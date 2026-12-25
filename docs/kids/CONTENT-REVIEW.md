@@ -1,0 +1,19 @@
+# For a native first-grade teacher to check
+
+The app was built without a native speaker listening or a teacher reviewing. Spelling was checked against
+the 2018 dictionary; everything below was not checked by a person.
+
+| # | What | Where | Why it needs a person |
+|---|---|---|---|
+| 1 | **33 letter sounds** | `review.html`, first list | Cut by a program from spoken syllables. The least certain part of the app, б г д п т к ц ч above all |
+| 2 | All other recordings | `review.html` | Computer voice. A speech recogniser scored them (`audio/generated/quality.json`), which does not judge accent or tone |
+| 3 | **Stroke order and direction** | Trace, or `content/strokes.ts` | Usual school practice for print letters; no official Mongolian source was found |
+| 4 | Print or cursive | the whole Trace activity | Schools teach handwriting in cursive (бичмэл). The app teaches print (дармал) shapes |
+| 5 | Order of the letters | `content/alphabet.ts` `VALLEYS` | Our own order, not a textbook's |
+| 6 | Letter names | `content/alphabet.ts` | Used: эл, эм, эн, эр, эс, эф, эш, ща, ка, хэ, хагас и, эр үгийн ы, хатуугийн/зөөлний тэмдэг. Schools differ (ша/эш, фэ/эф, ха/хэ) |
+| 7 | в, ж, з, е, ё, ю, я as sounds | `content/speech.ts` | в is [w], з [ts], ж [tʃ] without breath in Khalkha; one short sound cannot show every use |
+| 8 | Long vowels in words | Build | лаа, үүл are built letter by letter |
+| 9 | Key words and drawings | `content/alphabet.ts`, `art/pictures.ts` | Is each drawing called this by a six-year-old? Doubtful: щит, вагон, ваар, ёотон, юүдэн, еэвэн, явъя, аавын (a grandfather-like man for «father's») |
+| 10 | Wording of instructions | `content/speech.ts` `LINES` | Correct spelling, but is it how a teacher speaks to a child? |
+
+To correct: change the line in the file, run `npm run test:games`; for voice see [VOICE.md](VOICE.md).

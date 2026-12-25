@@ -16,7 +16,7 @@ const executablePath = process.env.BROWSER_PATH ?? [
   join(process.env.LOCALAPPDATA ?? "", "Google", "Chrome", "Application", "chrome.exe"),
   "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
 ].find((p) => existsSync(p));
-const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".png": "image/png", ".webmanifest": "application/manifest+json", ".json": "application/json", ".txt": "text/plain; charset=utf-8", ".md": "text/plain; charset=utf-8" };
+const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".png": "image/png", ".webmanifest": "application/manifest+json", ".json": "application/json", ".mp3": "audio/mpeg", ".css": "text/css", ".woff2": "font/woff2", ".txt": "text/plain; charset=utf-8", ".md": "text/plain; charset=utf-8" };
 
 let server, browser, page, base;
 before(async () => {
@@ -33,7 +33,7 @@ before(async () => {
   });
   await new Promise((r) => server.listen(0, "127.0.0.1", r));
   base = `http://localhost:${server.address().port}/app/`;
-  browser = await puppeteer.launch({ executablePath, headless: process.env.HEADLESS !== "0", args: ["--no-first-run"] });
+  browser = await puppeteer.launch({ executablePath, headless: process.env.HEADLESS !== "0", args: ["--no-first-run", ...(process.getuid?.() === 0 ? ["--no-sandbox"] : [])] });
   page = await browser.newPage();
 });
 after(async () => { await browser?.close(); server?.close(); });
@@ -58,6 +58,9 @@ test("with no network the saved copy opens and the game plays", async () => {
   try {
     await page.reload({ waitUntil: "load" });
     assert.equal(await page.evaluate(() => !!window.MN_KIDS_BANK), true, "question bank from the offline copy");
+    assert.equal(await page.$$eval(".door", (d) => d.length), 4, "home screen");
+    assert.equal(await page.evaluate(async () => { const a = new Audio("audio/line-hello.mp3"); await new Promise((ok, no) => { a.onloadedmetadata = ok; a.onerror = no; }); return a.duration > 0.5; }), true, "voice from the offline copy");
+    await (await page.$$(".door"))[3].click();
     assert.equal(await page.$eval("#welcome", (e) => !e.hidden), true);
     await page.click("#begin");
     await page.waitForFunction(() => !document.getElementById("play").hidden && document.querySelector("#opts .opt"));

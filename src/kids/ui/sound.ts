@@ -1,0 +1,70 @@
+/**
+ * All sound: spoken recordings and short tones. One audio element is reused for speech, because
+ * phones only allow sound from an element that was started by a touch.
+ */
+import { fileOf } from "../content/speech.ts";
+
+let muted = false;
+export const setMuted = (m: boolean) => { muted = m; if (m) hush(); };
+export const isMuted = () => muted;
+
+let player: HTMLAudioElement | null = null;
+let turn = 0;
+/** Told when speech starts and stops, so the mascot's mouth moves with it. */
+let onTalk: (talking: boolean) => void = () => {};
+export const setTalker = (f: (talking: boolean) => void) => { onTalk = f; };
+
+export function hush() { turn++; player?.pause(); onTalk(false); }
+
+function playOne(src: string): Promise<void> {
+  return new Promise((done) => {
+    const a = (player ??= new Audio());
+    // Never leave a child waiting for a recording that is missing or blocked
+    const guard = setTimeout(finish, 6000);
+    function finish() { clearTimeout(guard); a.onended = a.onerror = a.onpause = null; done(); }
+    a.onended = a.onerror = finish;
+    a.src = src;
+    a.play().then(() => { a.onpause = finish; }, finish);
+  });
+}
+
+/** Says the recordings one after another. A new call stops the one before. Resolves when finished or stopped. */
+export async function say(...ids: string[]): Promise<void> {
+  const mine = ++turn;
+  player?.pause();
+  if (muted) return;
+  onTalk(true);
+  for (const id of ids) {
+    if (mine !== turn) return;
+    await playOne(`audio/${fileOf(id)}.mp3`);
+  }
+  if (mine === turn) onTalk(false);
+}
+
+let ctx: AudioContext | null = null;
+export function tones(freqs: number[], length = 0.12, type: OscillatorType = "sine", volume = 0.14) {
+  if (muted) return;
+  try {
+    ctx ??= new AudioContext();
+    if (ctx.state === "suspended") void ctx.resume();
+    freqs.forEach((f, i) => {
+      const t = ctx!.currentTime + i * length * 0.8;
+      const osc = ctx!.createOscillator(), gain = ctx!.createGain();
+      osc.type = type;
+      osc.frequency.value = f;
+      gain.gain.setValueAtTime(volume, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + length);
+      osc.connect(gain).connect(ctx!.destination);
+      osc.start(t);
+      osc.stop(t + length + 0.02);
+    });
+  } catch { /* no audio on this device */ }
+}
+export const sfx = {
+  tap: () => tones([660], 0.07),
+  ok: () => tones([660, 880, 1175], 0.11),
+  /** Not a buzzer: a soft low "hm" that means "try another". */
+  no: () => tones([330, 294], 0.14, "sine", 0.09),
+  pop: () => tones([520, 780], 0.07),
+  win: () => tones([523, 659, 784, 1047, 1319], 0.15),
+};

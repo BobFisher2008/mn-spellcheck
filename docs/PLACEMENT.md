@@ -2,8 +2,8 @@
 
 How «Зөв бичье!» decides which of its 10 levels a child plays. No age is asked: a 4-year-old who
 reads and an 8-year-old who does not should both get the right level. Code:
-[`src/games/placement.ts`](../src/games/placement.ts). Checked by
-[`test/games/placement.test.ts`](../test/games/placement.test.ts) (`npm run test:games`).
+[`src/kids/spelling/placement.ts`](../src/kids/spelling/placement.ts). Checked by
+[`test/kids/spelling/placement.test.ts`](../test/kids/spelling/placement.test.ts) (`npm run test:games`).
 
 ## The problem
 
