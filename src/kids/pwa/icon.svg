@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="108" height="108">
+  <!-- Same as the Android launcher icon: a white card with a big blue star on the yellow band. Full bleed, safe zone 66 units, so it can be masked. -->
+  <rect width="108" height="108" fill="#FFD23F"/>
+  <path fill="#FFFFFF" d="M34,28h40a8,8 0,0 1,8 8v36a8,8 0,0 1,-8 8h-40a8,8 0,0 1,-8 -8v-36a8,8 0,0 1,8 -8z"/>
+  <path fill="#2F80ED" d="M54,33l6.2,12.6 13.9,2 -10.05,9.8 2.37,13.85L54,64.7l-12.42,6.55 2.37,-13.85L33.9,47.6l13.9,-2z"/>
+</svg>

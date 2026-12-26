@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A white card with a big blue star: the reward children collect. 108dp canvas, 66dp safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M34,28h40a8,8 0,0 1,8 8v36a8,8 0,0 1,-8 8h-40a8,8 0,0 1,-8 -8v-36a8,8 0,0 1,8 -8z" />
+    <path android:fillColor="#2F80ED"
+        android:pathData="M54,33l6.2,12.6 13.9,2 -10.05,9.8 2.37,13.85L54,64.7l-12.42,6.55 2.37,-13.85L33.9,47.6l13.9,-2z" />
+</vector>

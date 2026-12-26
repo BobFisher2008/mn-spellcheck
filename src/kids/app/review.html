@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дуу шалгах</title>
+<style>
+body { font: 18px/1.5 system-ui, sans-serif; margin: 0 auto; max-width: 860px; padding: 20px 16px 80px; color: #2b2350; background: #fbf6ea; }
+h1 { font-size: 26px; margin: 0 0 8px; } h2 { font-size: 20px; margin: 32px 0 8px; }
+li { display: grid; grid-template-columns: 56px 1fr auto; gap: 12px; align-items: center; padding: 6px 0; border-top: 1px solid #e6dcc4; }
+ul { list-style: none; padding: 0; } button { font: inherit; min-width: 48px; min-height: 44px; border-radius: 10px; border: 2px solid #2b2350; background: #fff; color: inherit; cursor: pointer; }
+.bad { background: #ffe0d2; } .bad .no { background: #d93a4e; color: #fff; } .ok .yes { background: #2c7a44; color: #fff; }
+small { color: #5f587d; } textarea { width: 100%; height: 160px; font: 16px/1.5 monospace; }
+</style>
+</head>
+<body>
+<p><a href="index.html">← Нүүр</a></p>
+<h1>Дуу хоолойг шалгах</h1>
+<p>Бичлэг бүрийг сонсоод зөв бол ✓, буруу бол ✗ дарна уу. Хамгийн доор буруу бичлэгийн жагсаалт гарна.</p>
+<p lang="en"><small>For a native speaker: play every recording, press ✗ on any that is wrong. The list at the bottom names the files to record again.</small></p>
+<main></main>
+<h2>Дахин бичих</h2>
+<textarea readonly></textarea>
+<script src="review.js"></script>
+</body>
+</html>
