@@ -38,6 +38,7 @@ fonts/ pwa/
   them or change their meaning; add fields with defaults in `load()`. No names, ages or photos.
 - Sizes on the stage are shares of `--s` (the largest square that fits), so one layout serves all screens.
 - TypeScript that Node can run as it is (erasable syntax, `.ts` in imports). Comments say why.
+- **Mongolian only.** No page carries English, the adults' pages included; a test checks it.
 - Mongolian screen text is checked against the dictionary by `test/kids/content.test.ts`.
 
 ## Commands

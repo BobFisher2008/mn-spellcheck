@@ -56,7 +56,6 @@ export const template = () => `<section id="welcome" hidden>
         <button class="btn alt small" id="replace">Түвшин дахин тогтоох</button>
         <button class="btn alt small" id="reset">Бүгдийг эхнээс нь</button>
       </div>
-      <p lang="en">Spelling game for ages 3–8: 10 levels from letters to spelling rules, with a placement test. Every answer is checked by the Mongolian spellchecker. Works offline; progress is kept on this device only.</p>
       <footer>Толь: dict-mn (MPL-2.0)-ийг 2018 оны журамласан толийн дагуу тохируулсан. <a href="licenses/THIRD_PARTY_NOTICES.md">Лицензүүд</a></footer>
     </details>
   </main>

@@ -105,6 +105,10 @@ test("screen text in the kids' app is spelled correctly", async () => {
   assert.deepEqual(bad, []);
 });
 
+test("the app speaks one language: no English text on any page", () => {
+  for (const f of readdirSync(KIDS, { recursive: true, encoding: "utf8" })) if (/\.(ts|html)$/.test(f)) assert.doesNotMatch(readFileSync(join(KIDS, f), "utf8"), /lang="en"/, f);
+});
+
 test("letter names follow the alphabet table, and names differ from sounds for consonants", () => {
   for (const l of ALPHABET.filter((x) => x.kind === "consonant")) assert.notEqual(letter(l.id).name, l.id);
 });

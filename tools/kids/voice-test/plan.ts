@@ -63,7 +63,8 @@ export function tally(children: readonly Child[]): Tally {
 export type Verdict = Voice | "few" | "none";
 export const verdict = (t: Tally): Verdict => (chance(t.A, t.B) < 0.05 ? (t.A > t.B ? "A" : "B") : t.A + t.B < 20 ? "few" : "none");
 
+const SEX: Record<Sex, string> = { girl: "охин", boy: "хүү", "": "" }, yes = (b: boolean) => (b ? "тийм" : "үгүй");
 export const csv = (children: readonly Child[], rehearsal: boolean): string => [
-  "child,age,sex,first,set,scarf,left,A_extra,B_extra,A_replays,B_replays,A_right,B_right,A_seconds,B_seconds,picks,complete,rehearsal",
-  ...children.map((c) => [c.n, c.age, c.sex, c.first, c.set + 1, c.scarf + 1, c.left, ...(["extra", "replays", "right", "seconds"] as const).flatMap((f) => VOICES.map((v) => c.rounds[v]?.[f] ?? "")), c.picks.join(""), complete(c) ? 1 : 0, rehearsal ? 1 : 0].join(",")),
+  ["хүүхэд", "нас", "хүйс", "эхний хоолой", "зургийн багц", "А хоолойн ороолт", "зүүн талд", ...["дахин дарсан", "дахин сонссон", "шууд олсон", "секунд"].flatMap((x) => VOICES.map((v) => `${NAME[v]} ${x}`)), "сонголт", "дууссан", "бэлтгэл"].join(","),
+  ...children.map((c) => [c.n, c.age, SEX[c.sex], NAME[c.first], c.set + 1, c.scarf ? "улбар шар" : "ногоон", NAME[c.left], ...(["extra", "replays", "right", "seconds"] as const).flatMap((f) => VOICES.map((v) => c.rounds[v]?.[f] ?? "")), c.picks.map((v) => NAME[v]).join(""), yes(complete(c)), yes(rehearsal)].join(",")),
 ].join("\n");

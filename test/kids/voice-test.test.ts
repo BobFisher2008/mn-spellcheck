@@ -62,6 +62,7 @@ test("the result never claims more than the numbers show", () => {
   assert.equal(verdict(tally(some(5, 19))), "B");
   assert.deepEqual([tally([child("AA"), child("AABB"), child("AAAA")])].map((t) => [t.children, t.A, t.B, t.level]), [[2, 1, 0, 1]], "a child who stopped is not counted");
   assert.equal(csv([child("AABA")], true).split("\n")[1]!.split(",").length, csv([], true).split(",").length);
+  assert.doesNotMatch(csv([child("AABB", { sex: "girl" })], true), /[a-z]/i, "the results are in Mongolian");
 });
 
 test("recordings are sorted by speaker, whichever keyboard named them", () => {
@@ -71,8 +72,8 @@ test("recordings are sorted by speaker, whichever keyboard named them", () => {
 test("everything printed or shown is spelled correctly", async () => {
   const engine = await loadEngine();
   const screens = [...readFileSync(new URL("../../tools/kids/voice-test/page.ts", import.meta.url), "utf8").matchAll(/["`>«]([^"`<>]*[а-яёөү]{2}[^"`<>]*)/gi)].map((m) => m[1]).join(" ");
-  const text = `${speakers()} ${guide()}`.replace(/<style>[\s\S]*?<\/style>/g, "").replace(/<td class="h">.*?<\/td>/g, "") + screens;
-  const known = ["см", "эм", "Ботго", "Ботготой", "Ботгыг"];
+  const text = `${speakers()} ${guide()}`.replace(/<style>[\s\S]*?<\/style>/g, "").replace(/<td class="h">.*?<\/td>/g, "") + `${screens} ` + csv([child("AABB", { sex: "girl" }), child("A", { sex: "boy", scarf: 1 })], true);
+  const known = ["см", "эм", "Ботго", "Ботготой", "Ботгыг", "ААББ"];
   const bad = [...new Set(text.match(/[а-яёөү]{2,}/gi))].filter((w) => !known.includes(w) && !engine.spell(w) && !engine.spell(w.toLowerCase()));
   engine.dispose();
   assert.deepEqual(bad, []);
