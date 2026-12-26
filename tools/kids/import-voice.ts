@@ -19,7 +19,8 @@ export type Found = { cuts: Cut[] } | { problem: string };
 
 /**
  * Finds `n` spoken lines by the longest pauses between them. A line may hold shorter pauses of its
- * own ("Сайн уу! Би Ботго."), so the pauses between lines must stand out clearly from the rest.
+ * own ("Сайн уу! Би Ботго."), so the pauses between lines must stand out clearly from the rest, and be
+ * much alike: otherwise a breath inside one line could stand in for a line that was skipped.
  */
 export function findLines(w: Float32Array, n: number): Found {
   const e: number[] = [];
@@ -40,8 +41,9 @@ export function findLines(w: Float32Array, n: number): Found {
   const gaps = said.slice(1).map((t, i) => ({ i: i + 1, len: t.from - said[i]!.to })).sort((a, b) => b.len - a.len);
   const between = gaps.slice(0, n - 1), next = gaps[n - 1]?.len ?? 0, least = between[between.length - 1]?.len ?? Infinity;
   if (n > 1 && least < 60) return { problem: `fewer than ${n} lines, or the pauses between them are too short` };
-  if (least < next * 1.3) {
-    const real = gaps.filter((g) => g.len >= 100).length + 1;
+  const usual = between[Math.floor(between.length / 2)]?.len ?? 0;
+  if (least < next * 1.3 || least < usual * 0.6) {
+    const real = gaps.filter((g) => g.len >= usual * 0.6).length + 1;
     return { problem: `pauses are unclear: about ${real} lines found, ${n} expected` };
   }
   const starts = [0, ...between.map((g) => g.i).sort((a, b) => a - b)];
@@ -58,15 +60,16 @@ const ffmpeg = (args: string[], input?: Buffer) => {
   return r.stdout;
 };
 
-function main(folder: string, out: string, script: Page[]): boolean {
-  const files = readdirSync(folder).filter((f) => /\.(m4a|mp3|wav|aac|ogg|opus|amr|3gp|flac|mp4|webm)$/i.test(f) && statSync(join(folder, f)).isFile());
+/** `mine` picks the files to use, for a folder that holds more than one speaker. True if nothing has to be recorded again. */
+export function importPages(folder: string, out: string, script: Page[], mine: (file: string) => boolean = () => true): boolean {
+  const files = readdirSync(folder).filter((f) => /\.(m4a|mp3|wav|aac|ogg|opus|amr|3gp|flac|mp4|webm)$/i.test(f) && mine(f) && statSync(join(folder, f)).isFile());
   const seen = new Map<number, string>();
   const redo: string[] = [];
   let written = 0;
   mkdirSync(out, { recursive: true });
   for (const f of files.sort()) {
     const no = Number(/\d+/.exec(basename(f))?.[0] ?? NaN), page = script.find((p) => p.page === no);
-    if (!page) { redo.push(`${f}: no page number from 1 to ${script.length} in the name`); continue; }
+    if (!page) { redo.push(`${f}: none of the page numbers ${script.map((p) => p.page).join(", ")} in the name`); continue; }
     if (seen.has(no)) { redo.push(`page ${no}: two recordings, ${seen.get(no)} and ${f}; keep one`); continue; }
     seen.set(no, f);
     const raw = ffmpeg(["-i", join(folder, f), "-ac", "1", "-ar", String(RATE), "-af", "highpass=f=70", "-f", "f32le", "-"]);
@@ -97,5 +100,5 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
   if (!process.argv[2]) { console.error("node tools/kids/import-voice.ts <folder with the recordings> [output folder]"); process.exit(2); }
   const script = JSON.parse(readFileSync(join(root, "docs", "kids", "voice-script.json"), "utf8")) as Page[];
-  process.exitCode = main(process.argv[2], process.argv[3] ?? join(root, "src", "kids", "audio", "recorded"), script) ? 0 : 1;
+  process.exitCode = importPages(process.argv[2], process.argv[3] ?? join(root, "src", "kids", "audio", "recorded"), script) ? 0 : 1;
 }

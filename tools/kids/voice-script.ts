@@ -36,7 +36,7 @@ export function pages(): Page[] {
   return out;
 }
 
-const RULES = [
+export const RULES = [
   "Чимээгүй өрөөнд, утасныхаа дуу бичигчээр бичнэ үү. Утсаа амнаасаа хорин см орчим зайд барина.",
   "Хуудас бүрийг тусад нь бичнэ. Файлын нэр нь хуудасны дугаар байна: 1, 2, 3.",
   "Мөрийн дугаарыг уншихгүй. Зөвхөн том үсгээр бичсэнийг уншина.",
@@ -47,13 +47,10 @@ const RULES = [
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 /** The app's own font inside the page, so it prints the same everywhere. */
-const fonts = () => (readFileSync(join(ROOT, "src", "kids", "app", "kids.css"), "utf8").match(/@font-face\s*\{[^}]*\}/g) ?? []).join("\n")
+export const fonts = () => (readFileSync(join(ROOT, "src", "kids", "app", "kids.css"), "utf8").match(/@font-face\s*\{[^}]*\}/g) ?? []).join("\n")
   .replace(/url\(["']?(?:[^"')]*\/)?([^"'/)]+\.woff2)["']?\)/g, (_, f: string) => `url(data:font/woff2;base64,${readFileSync(join(ROOT, "src", "kids", "fonts", f)).toString("base64")})`);
 
-export function html(all: Page[]): string {
-  const part = (k: string) => PARTS.find((p) => p.kind === k)!;
-  return `<!doctype html><html lang="mn"><head><meta charset="utf-8"><title>Дуу бичих хуудас</title><style>
-${fonts()}
+export const printCss = () => `${fonts()}
 @page { size: A4; margin: 16mm 18mm; } * { box-sizing: border-box; }
 body { font: 15px/1.5 "Andika", "Noto Sans", "DejaVu Sans", sans-serif; color: #1d1a33; margin: 0; }
 section { break-after: page; } section:last-child { break-after: auto; } h1 { font-size: 30px; margin: 0 0 6px; } h2 { font-size: 24px; margin: 0 0 4px; }
@@ -61,10 +58,16 @@ header { display: flex; justify-content: space-between; align-items: baseline; b
 .no { font-size: 24px; font-weight: 700; } ol.rules li { margin: 10px 0; font-size: 18px; } p.how { margin: 0 0 8px; }
 table { width: 100%; border-collapse: collapse; } td { border-bottom: 1px solid #ccc6da; padding: 5px 6px; } td:first-child { width: 42px; color: #6a6580; }
 td.t { font-size: 23px; font-weight: 700; line-height: 1.3; } .line td.t { font-size: 20px; } td.h { width: 32%; color: #6a6580; text-align: right; }
-.sign p { font-size: 18px; margin: 34px 0; }
+.sign p { font-size: 18px; margin: 34px 0; }`;
+export const table = (p: Page): string => `<table>${p.lines.map((l, i) => `<tr><td>${i + 1}</td><td class="t">${l.text}</td>${l.hint ? `<td class="h">${l.hint}</td>` : ""}</tr>`).join("")}</table>`;
+export const howTo = (kind: Page["kind"]) => PARTS.find((p) => p.kind === kind)!;
+
+export function html(all: Page[]): string {
+  return `<!doctype html><html lang="mn"><head><meta charset="utf-8"><title>Дуу бичих хуудас</title><style>
+${printCss()}
 </style></head><body>
 <section><h1>Ботгод дуу хоолойгоо өгнө үү</h1><p style="font-size:18px">Нийт ${all.length} хуудас, ${all.reduce((n, p) => n + p.lines.length, 0)} мөр. Ойролцоогоор нэг цаг болно.</p><ol class="rules">${RULES.map((r) => `<li>${r}</li>`).join("")}</ol></section>
-${all.map((p) => `<section class="${p.kind}"><header><h2>${part(p.kind).title}</h2><span class="no">${p.page}-р хуудас</span></header><p class="how">${part(p.kind).how}</p><table>${p.lines.map((l, i) => `<tr><td>${i + 1}</td><td class="t">${l.text}</td>${l.hint ? `<td class="h">${l.hint}</td>` : ""}</tr>`).join("")}</table></section>`).join("\n")}
+${all.map((p) => `<section class="${p.kind}"><header><h2>${howTo(p.kind).title}</h2><span class="no">${p.page}-р хуудас</span></header><p class="how">${howTo(p.kind).how}</p>${table(p)}</section>`).join("\n")}
 <section class="sign"><h2>Зөвшөөрөл</h2><p>Миний уншсан бичлэгийг «Зөв бичье!» тоглоомд болон түүний дараагийн хувилбаруудад ашиглахыг зөвшөөрч байна.</p><p>Нэр: ______________________________</p><p>Гарын үсэг: ________________________</p><p>Огноо: ____________________________</p></section>
 </body></html>`;
 }

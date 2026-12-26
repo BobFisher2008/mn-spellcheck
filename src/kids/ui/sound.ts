@@ -18,6 +18,10 @@ export const setTalker = (f: (talking: boolean) => void) => { onTalk = f; };
 
 export function hush() { turn++; player?.pause(); finish(); onTalk(false); }
 
+/** Where a recording is found. The narrator test (tools/kids/voice-test) plays two voices from one page. */
+let source = (id: string): string => `audio/${fileOf(id)}.mp3`;
+export const setSource = (f: (id: string) => string) => { source = f; };
+
 /** Ends the recording being played, if any. Only one can be: they share the element. */
 let finish: () => void = () => {};
 
@@ -52,7 +56,7 @@ export async function say(...ids: string[]): Promise<void> {
   onTalk(true);
   for (const id of ids) {
     if (mine !== turn) return;
-    await playOne(`audio/${fileOf(id)}.mp3`);
+    await playOne(source(id));
   }
   if (mine === turn) onTalk(false);
 }

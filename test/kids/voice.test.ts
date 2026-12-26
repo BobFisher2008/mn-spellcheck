@@ -48,5 +48,9 @@ test("a page with a missing, an extra or a run-together line is refused, never g
   assert.ok("problem" in findLines(tape(good), 3), "one line was read twice");
   assert.ok("problem" in findLines(tape([-1, 0.5, -0.2, 0.5, -2, 0.5, -1]), 3), "no pause between two lines");
   assert.ok("problem" in findLines(tape([-5]), 3), "silence");
+  // A long breath between two sentences of one line must not stand in for the line that was skipped
+  const breath = [-1, 0.6, -1.1, 0.5, -2.1, 0.5, -0.7, 0.6, -2, 0.5, -2.2, 0.4, -1];
+  assert.ok("cuts" in findLines(tape(breath), 4));
+  assert.ok("problem" in findLines(tape(breath), 5), "one line was skipped, and another holds a long pause");
   assert.ok("problem" in findLines(tape(good, 0.5), 4), "a noisy room");
 });

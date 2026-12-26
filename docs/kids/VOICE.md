@@ -36,6 +36,27 @@ new script; import recordings made from the old one first. One clip can also be 
 
 Keep the signed permission outside the repository: it holds a person's name.
 
+## Choosing between two speakers
+
+Before anyone records all 225 lines, children can choose. Two people read the same two pages (36 lines, about ten
+minutes): page 1 of the script, and page 20, made for the test from sentences and words of the app. Page 1 holds
+single sounds: good for checking pronunciation and the recording, useless for telling which voice a child likes.
+
+1. `node tools/kids/voice-test/pack.ts sheets` writes what to print into `dist/voice-test/`: `speakers.html` (both
+   speakers, with permission forms) and `guide.html` (how to run it, the parents' permission).
+2. `node tools/kids/voice-test/pack.ts rehearsal` makes the test with the computer voice, for the adult to practise.
+3. Put the recordings `А1`, `А20`, `Б1`, `Б20` in one folder outside the repository, then
+   `node tools/kids/voice-test/pack.ts page <folder>` makes `dist/voice-test/test.html`: one file, works offline.
+
+Each child plays two minutes with each voice, then chooses four times whom to play with. Which voice comes first, its
+pictures, its scarf and its side change from child to child, so that every eight children they even out; a child who
+always taps the same side ends level. No name, picture or voice of a child is recorded, and nothing is sent: the
+answers stay on the device until the adult copies them.
+
+The rule is fixed beforehand: a voice wins if so many children prefer it that chance alone would do so less than one
+time in twenty (18 of 24; those who chose evenly are left out). Otherwise there is no clear difference, and the
+speaker who can record everything is the right choice. The test finds big differences only.
+
 ## Checking
 
 Open `review.html` of a build (add `/review.html` to its address), play each line, mark ✓ or ✗; the list at the
