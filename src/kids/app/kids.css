@@ -155,7 +155,7 @@ svg { display: block; width: 100%; height: 100%; }
 @media (min-aspect-ratio: 11/10) { .meet .go { bottom: 8px; } }
 
 /* trace */
-.board { position: relative; height: min(100%, calc(var(--s) * 1.45)); aspect-ratio: 116/176; background: #fffdf7; border-radius: 26px; box-shadow: 0 8px 0 var(--felt-edge); }
+.board { position: relative; height: min(100%, calc(var(--s) * 1.45)); aspect-ratio: 116/184; background: #fffdf7; border-radius: 26px; box-shadow: 0 8px 0 var(--felt-edge); }
 .pad { touch-action: none; cursor: crosshair; }
 .pad path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .rule { stroke: #b9dcef; stroke-width: 1; }

@@ -64,11 +64,33 @@ test("strokes: every letter can be traced inside the board, in one to six stroke
     const ds = strokesOf(l.id, k);
     assert.ok(ds.length >= 1 && ds.length <= 6, `${l.id} ${k}: ${ds.length} strokes`);
     for (const d of ds) {
-      const pts = samples(d);
-      assert.ok(pts.length >= 1 && pts.every((p) => p.x >= -8 && p.x <= 108 && p.y >= -26 && p.y <= 150), `${l.id} ${k} ${d}`);
+      const pts = samples(d); // the path to follow is 19 wide (.ghost in kids.css) and must not be cut off
+      assert.ok(pts.length >= 1 && pts.every((p) => p.x - 9.5 >= -8 && p.x + 9.5 <= 108 && p.y - 9.5 >= -34 && p.y + 9.5 <= 150), `${l.id} ${k} ${d}`);
       for (let i = 1; i < pts.length; i++) assert.ok(Math.hypot(pts[i]!.x - pts[i - 1]!.x, pts[i]!.y - pts[i - 1]!.y) < 10, `${l.id} ${k}: gap in stroke`);
     }
   }
+});
+
+test("letters stand on the line and have the proportions of printed type", () => {
+  // Measured in seven typefaces: docs/kids/CONTENT-REVIEW.md, «Letter shapes»
+  const PEN = 13, all = (id: string, k: "upper" | "lower") => strokesOf(id, k).flatMap((d) => samples(d, 1));
+  const box = (id: string, k: "upper" | "lower") => { const p = all(id, k), x = p.map((q) => q.x), y = p.map((q) => q.y); return { w: Math.max(...x) - Math.min(...x) + PEN, low: Math.max(...y) }; };
+  for (const k of ["upper", "lower"] as const) {
+    const n = box("н", k).w;
+    for (const id of "дцщ") {
+      // The long bar lies on the line, and the tail hangs well below it
+      const ys = all(id, k).map((q) => Math.round(q.y)), bar = [...new Set(ys)].sort((a, b) => ys.filter((y) => y === b).length - ys.filter((y) => y === a).length)[0];
+      assert.equal(bar, 110, `${id} ${k}: the bar`);
+      assert.ok(box(id, k).low >= 128, `${id} ${k}: the tail ends at ${box(id, k).low}`);
+    }
+    for (const id of "абвгеёжзийклмноөпстхчшъыьэюя") assert.equal(Math.round(box(id, k).low), 110, `${id} ${k} stands on the line`);
+    // Marks above a letter do not touch it
+    const top = k === "upper" ? 10 : 45;
+    for (const id of "ёй") { const mark = strokesOf(id, k).slice(id === "й" ? -1 : -2).flatMap((d) => samples(d, 1)); assert.ok(top - Math.max(...mark.map((q) => q.y)) - PEN >= 5, `${id} ${k}: the mark touches the letter`); }
+    // Wide letters are wide, round ones are not wider than they are in print
+    for (const [id, from, to] of [["ж", 1.4, 1.75], ["ш", 1.25, 1.55], ["щ", 1.35, 1.7], ["д", 1.05, 1.32], ["ю", 1.38, 1.65], ["м", 1.1, 1.35], ["о", 1, 1.25], ["ө", 1, 1.25], ["у", 0.9, 1.2]] as const) { const w = box(id, k).w / n; assert.ok(w >= from && w <= to, `${id} ${k}: ${w.toFixed(2)} of н`); }
+  }
+  assert.ok(Math.max(...all("м", "upper").filter((q) => q.x > 48 && q.x < 52).map((q) => q.y)) >= 90, "the middle of м reaches down");
 });
 
 test("a letter begins at the top or left, as handwriting is taught", () => {
