@@ -113,6 +113,20 @@ test("voice: every line has its own recording, small enough for a phone", () => 
   }
 });
 
+test("Android: this version has its own release text, spelled correctly", async () => {
+  const read = (f: string) => readFileSync(join(KIDS, "..", "..", f), "utf8");
+  const version = read("android/app/build.gradle.kts").match(/versionName = "([^"]+)"/)![1]!;
+  const news: Record<string, string> = JSON.parse(read("android/whats-new.json"));
+  assert.ok(news[version], `android/whats-new.json says nothing about ${version}`);
+  assert.equal(new Set(Object.values(news)).size, Object.keys(news).length, "a text is used for one version only");
+  assert.ok(read("docs/ANDROID.md").includes(`| ${version} |`), "docs/ANDROID.md, «Versions»");
+  const engine = await loadEngine();
+  const text = [news[version]!, ...read("build/publish-android.mjs").split("\n").filter((l) => l.startsWith("const notes"))].join(" ").replace(/«[^»]*»/g, "");
+  const bad = (text.match(/[а-яёөү]{2,}/gi) ?? []).filter((w) => !engine.spell(w) && !engine.spell(w.toLowerCase()));
+  engine.dispose();
+  assert.deepEqual(bad, []);
+});
+
 test("screen text in the kids' app is spelled correctly", async () => {
   const engine = await loadEngine();
   // Letter names in lists, weekday abbreviations and letters used as samples are not words

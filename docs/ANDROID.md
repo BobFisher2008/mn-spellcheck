@@ -79,7 +79,7 @@ download page and the releases:
   https://github.com/BobFisher2008/zov-biche-app/releases/latest/download/zov-biche.apk
 
 To publish a new version, raise `versionCode` and `versionName` in `android/app/build.gradle.kts`,
-then:
+say what is new in `android/whats-new.json` (Mongolian, shown on the release page), then:
 
 ```powershell
 npm run release:android   # signed release build -> GitHub release v<versionName> with zov-biche.apk
@@ -113,6 +113,7 @@ their copy the next time the game is opened online; nothing to bump by hand. In 
 
 | Version | Code | What is new |
 |---|---|---|
+| 2.0.1 | 4 | 17 letters redrawn to match printed type ([kids/CONTENT-REVIEW.md](kids/CONTENT-REVIEW.md), «Letter shapes»); all texts in Mongolian |
 | 2.0.0 | 3 | Letter Learning (35 letters), four small games, stickers, page for parents and teachers. Silent for now |
 | 1.1.0 | 2 | Spelling game, 10 levels |
 

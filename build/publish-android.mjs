@@ -5,8 +5,8 @@
 // <owner of origin>/zov-biche-app, or ZOV_BICHE_REPO=owner/name), whose page links to
 //   https://github.com/<repo>/releases/latest/download/zov-biche.apk
 // so the install link never changes. Each release needs a new versionCode / versionName in
-// android/app/build.gradle.kts, and the same keystore (android/keystore.properties), or phones
-// will refuse to install the update over the old version.
+// android/app/build.gradle.kts, its news in android/whats-new.json, and the same keystore
+// (android/keystore.properties), or phones will refuse to install the update over the old version.
 import { copyFileSync, existsSync, readFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { dirname, join, resolve } from "node:path";
@@ -27,6 +27,9 @@ const version = gradle.match(/versionName\s*=\s*"([^"]+)"/)?.[1];
 const code = gradle.match(/versionCode\s*=\s*(\d+)/)?.[1];
 if (!version || !code) throw new Error("versionName / versionCode not found in android/app/build.gradle.kts");
 
+const news = JSON.parse(readFileSync(join(ROOT, "android", "whats-new.json"), "utf8"))[version];
+if (!news) throw new Error(`android/whats-new.json says nothing about ${version}`);
+
 const origin = spawnSync("git", ["remote", "get-url", "origin"], { cwd: ROOT, encoding: "utf8" }).stdout.trim();
 const owner = origin.match(/github\.com[:/]([^/]+)\//)?.[1];
 const repo = process.env.ZOV_BICHE_REPO ?? (owner && `${owner}/zov-biche-app`);
@@ -40,6 +43,6 @@ run(process.execPath, [join(ROOT, "build", "build-android.mjs"), "release"]);
 const apk = join(ROOT, "dist", "android", "zov-biche.apk");
 copyFileSync(join(ROOT, "dist", "android", "zov-biche-release.apk"), apk);
 
-const notes = `«Зөв бичье!» ${version} (код ${code}). Android 7.0 ба түүнээс шинэ утсанд. Интернэт хэрэггүй.\n\nШинэ зүйл: монгол 35 үсэг таних, бичих хичээл, жижиг тоглоомууд, наалт, эцэг эх, багш нарын хуудас. Зөв бичгийн тоглоомын оноо хэвээр үлдэнэ.\n\nСуулгах: zov-biche.apk файлыг утсандаа татаж аваад нээнэ.`;
+const notes = `«Зөв бичье!» ${version} (код ${code}). Android 7.0 ба түүнээс шинэ утсанд. Интернэт хэрэггүй.\n\nШинэ зүйл: ${news}\n\nСуулгах: zov-biche.apk файлыг утсандаа татаж аваад нээнэ. Хуучин хувилбарыг бүү устгаарай: устгавал цуглуулсан од арилна.`;
 run("gh", ["release", "create", tag, apk, "--repo", repo, "--title", `Зөв бичье! ${version}`, "--notes", notes, "--latest"]);
 console.log(`published: https://github.com/${repo}/releases/latest/download/zov-biche.apk`);
